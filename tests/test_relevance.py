@@ -12,16 +12,29 @@ VARIANTS = ["Data Analyst", "Senior Data Analyst", "Junior Data Analyst"]
 
 @pytest.mark.parametrize("title", ["Sr. Data Analyst", "Data Analyst II", "Data Analyst", "SENIOR DATA ANALYST",
                                    "Data Analyst - III", "Associate Data Analyst", "Lead Data Analyst",
-                                   "Data_Analyst", "Analyst, Data"])
+                                   "Data_Analyst", "Analyst, Data",
+                                   # phrase match: the variant appears as a whole phrase
+                                   "Data Analyst- Finance", "AI Data Analyst",
+                                   "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+                                   "Clinical Data Analyst", "Data Analyst Manager", "DATA ANALYST L3"])
 def test_auto_relevant(title):
     assert title_match(title, VARIANTS), title
 
 
-@pytest.mark.parametrize("title", ["Data Engineer", "Data Scientist", "Business Analyst",
-                                   "Clinical Data Analyst", "Data Analyst Manager", "Data Analytics Consultant",
+@pytest.mark.parametrize("title", ["Data Engineer", "Data Analytics Engineer", "Data Scientist",
+                                   "Business Analyst", "Data Analytics Consultant", "Metadata Analyst",
                                    "Senior", ""])
 def test_not_auto_relevant(title):
     assert not title_match(title, VARIANTS), title
+
+
+def test_contains_phrase_respects_word_boundaries():
+    from scout.analysis.relevance import contains_phrase
+
+    assert contains_phrase("ai data analyst", "data analyst")
+    assert contains_phrase("data analyst", "data analyst")
+    assert not contains_phrase("data analytics engineer", "data analyst")
+    assert not contains_phrase("bigdata analyst", "data analyst")
 
 
 def test_normalise_title():

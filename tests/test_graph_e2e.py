@@ -240,7 +240,7 @@ def test_too_few_relevant_after_analysis_broadens_without_reanalysing(world):
     and never send the same posting to the model twice."""
     primary, board, calls = world
     # 20 exact titles (relevant by title match) + 68 borderline titles the model rejects
-    first = [posting(i) if i < 20 else posting(i, title="Data Analyst Consultant") for i in range(88)]
+    first = [posting(i) if i < 20 else posting(i, title="Data Analytics Consultant") for i in range(88)]
     board[("Data Analyst", "Bangalore")] = first
     board[("Data Analyst", "")] = first[:40] + [posting(i, where="Whole") for i in range(200, 205)]
     relevant = {p["id"] for p in first[:20]}
@@ -314,7 +314,7 @@ def test_clarified_request_applies_excludes_to_titles_only(world):
 def test_relevance_source_in_outputs(world, tmp_path):
     primary, board, _ = world
     board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(35)] + [
-        posting(i, title="Data Analyst Consultant") for i in range(35, 40)]
+        posting(i, title="Data Analytics Consultant") for i in range(35, 40)]
     log = cli.RunLog()
     state = cli.run("Data Analyst, Bangalore", graph=new_graph(), run_log=log)
     assert state["brief"].run_notes.relevance == "35 relevant by title match, 5 by model judgement"
@@ -322,4 +322,4 @@ def test_relevance_source_in_outputs(world, tmp_path):
     cli.write_outputs(tmp_path, state, log)
     rows = json.loads((tmp_path / "postings.json").read_text(encoding="utf-8"))
     sources = {r["title"]: r["relevance_source"] for r in rows}
-    assert sources == {"Data Analyst": "title_match", "Data Analyst Consultant": "llm"}
+    assert sources == {"Data Analyst": "title_match", "Data Analytics Consultant": "llm"}

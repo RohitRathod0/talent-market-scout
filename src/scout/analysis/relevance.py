@@ -1,5 +1,5 @@
 """Deterministic relevance by title: a posting whose title is the role (ignoring seniority words and
-punctuation) is relevant without asking the model. Only borderline titles rely on the model's judgement,
+punctuation), or contains a plan variant as a whole phrase, is relevant without asking the model. Only borderline titles rely on the model's judgement,
 which varies between runs."""
 
 from __future__ import annotations
@@ -21,10 +21,20 @@ def normalise_title(title: str | None) -> str:
     return " ".join(text.split())
 
 
+def contains_phrase(title: str, variant: str) -> bool:
+    """Whole-word phrase containment on normalised text: 'ai data analyst' contains 'data analyst',
+    'data analytics engineer' does not."""
+    return re.search(rf"(?<!\S){re.escape(variant)}(?!\S)", title) is not None
+
+
 def title_match(title: str | None, variants: list[str]) -> bool:
+    """Auto-relevant if the normalised title contains a normalised variant as a whole phrase, or is close
+    to one (token_sort_ratio >= TITLE_MATCH_RATIO)."""
     t = normalise_title(title)
     if not t:
         return False
     return any(
-        fuzz.token_sort_ratio(t, v) >= TITLE_MATCH_RATIO for v in {normalise_title(x) for x in variants} if v
+        contains_phrase(t, v) or fuzz.token_sort_ratio(t, v) >= TITLE_MATCH_RATIO
+        for v in {normalise_title(x) for x in variants}
+        if v
     )
