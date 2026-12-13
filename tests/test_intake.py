@@ -152,3 +152,13 @@ def test_normalise_answers_shapes():
     assert normalise_answers(qs, ["x", "y"]) == ["x", "y"]
     assert normalise_answers(qs, "same") == ["same", "same"]
     assert normalise_answers(qs, None) == ["", ""]
+
+
+def test_country_name_from_model_is_normalised(fake_models):
+    primary, _ = fake_models
+    primary.respond(HiringRequest, lambda m: HiringRequest(raw_text="", role="Welder", location="Houston",
+                                                           country_code="USA", location_scope="city"))
+    primary.respond(ClarityAssessment, lambda m: ClarityAssessment(is_clear=True))
+    out = mini_graph().invoke({"raw_request": "Welder, Houston"}, cfg())
+    assert out["request"].country_code == "us"
+    assert "__interrupt__" not in out and not out.get("unsupported_country")

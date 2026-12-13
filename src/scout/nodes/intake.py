@@ -98,14 +98,13 @@ def _apply_defaults(req: HiringRequest, raw: str) -> list[str]:
 def intake(state: ScoutState) -> dict:
     rounds = state.get("clarify_rounds", 0)
     req, errors = _parse(state)
+    req.country_code = config.normalise_country(req.country_code)  # "USA" -> "us" before any guard
     assumptions = _apply_preferences(req, state.get("preferences") or {}, _user_text(state))
     clarity, errs = _assess(state, req)
     errors += errs
 
     # deterministic guards on top of the LLM
     questions = list(clarity.questions)
-    if req.country_code:
-        req.country_code = req.country_code.lower()
     unsupported = bool(req.country_code) and req.country_code not in config.SUPPORTED_COUNTRIES
     if not req.role:
         clarity.is_clear = False

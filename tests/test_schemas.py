@@ -110,3 +110,18 @@ def test_provider_keys_exported_to_environment(monkeypatch):
     config.export_provider_keys(config.Settings(_env_file=None, groq_api_key="g", google_api_key="from-file"))
     assert os.environ["GROQ_API_KEY"] == "g"
     assert os.environ["GOOGLE_API_KEY"] == "from-env"  # a real environment variable wins
+
+
+@pytest.mark.parametrize("raw,code", [
+    ("USA", "us"), ("US", "us"), ("U.S.", "us"), ("United States", "us"), ("united states of america", "us"),
+    ("UK", "gb"), ("United Kingdom", "gb"), ("England", "gb"), ("GB", "gb"),
+    ("India", "in"), ("IN", "in"), ("Germany", "de"), ("Australia", "au"), ("new zealand", "nz"),
+    (" Nigeria ", "nigeria"), ("", None), (None, None),
+])
+def test_normalise_country(raw, code):
+    assert config.normalise_country(raw) == code
+
+
+def test_every_supported_country_has_its_name():
+    targets = set(config.COUNTRY_ALIASES.values())
+    assert targets == set(config.SUPPORTED_COUNTRIES)

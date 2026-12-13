@@ -7,6 +7,7 @@ Each constant carries the reason for its value. The confidence thresholds (R18) 
 from __future__ import annotations
 
 import os
+import re
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -150,3 +151,42 @@ def convert_currency(amount: float, from_ccy: str, to_ccy: str) -> float:
     if from_ccy == to_ccy:
         return amount
     return amount * FX_TO_USD[from_ccy] / FX_TO_USD[to_ccy]
+
+
+# Names and common codes a model or user may give instead of Adzuna's two-letter code.
+COUNTRY_ALIASES: dict[str, str] = {
+    "usa": "us", "us": "us", "u s": "us", "u s a": "us", "united states": "us",
+    "united states of america": "us", "america": "us",
+    "uk": "gb", "gb": "gb", "gbr": "gb", "u k": "gb", "united kingdom": "gb", "great britain": "gb",
+    "britain": "gb", "england": "gb", "scotland": "gb", "wales": "gb", "northern ireland": "gb",
+    "in": "in", "ind": "in", "india": "in", "bharat": "in",
+    "ca": "ca", "can": "ca", "canada": "ca",
+    "au": "au", "aus": "au", "australia": "au",
+    "de": "de", "deu": "de", "germany": "de", "deutschland": "de",
+    "fr": "fr", "fra": "fr", "france": "fr",
+    "es": "es", "esp": "es", "spain": "es", "espana": "es",
+    "it": "it", "ita": "it", "italy": "it", "italia": "it",
+    "nl": "nl", "nld": "nl", "netherlands": "nl", "the netherlands": "nl", "holland": "nl",
+    "at": "at", "aut": "at", "austria": "at",
+    "be": "be", "bel": "be", "belgium": "be",
+    "sg": "sg", "sgp": "sg", "singapore": "sg",
+    "nz": "nz", "nzl": "nz", "new zealand": "nz",
+    "za": "za", "zaf": "za", "south africa": "za",
+    "br": "br", "bra": "br", "brazil": "br", "brasil": "br",
+    "mx": "mx", "mex": "mx", "mexico": "mx",
+    "pl": "pl", "pol": "pl", "poland": "pl", "polska": "pl",
+    "ch": "ch", "che": "ch", "switzerland": "ch",
+}
+
+
+def normalise_country(value: str | None) -> str | None:
+    """'USA', 'United States', 'U.S.' -> 'us'; 'UK', 'England' -> 'gb'; 'India' -> 'in'.
+
+    Unknown values are returned lower-cased and trimmed, so the unsupported-country guard still sees them.
+    """
+    if value is None:
+        return None
+    key = " ".join(re.sub(r"[^a-z]+", " ", value.lower()).split())
+    if not key:
+        return None
+    return COUNTRY_ALIASES.get(key, key)
