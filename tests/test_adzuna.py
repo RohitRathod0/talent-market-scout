@@ -112,3 +112,50 @@ def test_cache_hits_on_second_call(client):
     cached = list(client.cache_dir.glob("*.json"))
     assert len(cached) == 1
     assert "key" not in cached[0].name
+
+
+@respx.mock
+def test_parallel_tool_calls_share_one_client_and_are_throttled(monkeypatch, tmp_path):
+    """Five parallel search_jobs calls (as ToolNode runs them) build one client and leave >= the
+    minimum interval between real HTTP requests."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from scout import config
+
+    interval = 0.2
+    monkeypatch.setattr(config, "MIN_REQUEST_INTERVAL_S", interval)
+    settings = config.Settings(_env_file=None, adzuna_app_id="id", adzuna_app_key="key", adzuna_cache=False)
+    monkeypatch.setattr(config, "get_settings", lambda: settings)
+    adzuna.set_client(None)
+    if hasattr(adzuna, "THROTTLE"):
+        adzuna.THROTTLE.last_request_time = 0.0
+
+    created = []
+    real_init = AdzunaClient.__init__
+
+    def slow_init(self, *a, **kw):
+        time.sleep(0.05)  # widen the race window: without the lock several threads would build clients
+        real_init(self, *a, **kw)
+        created.append(self)
+
+    monkeypatch.setattr(AdzunaClient, "__init__", slow_init)
+    stamps: list[float] = []
+
+    def respond(request):
+        stamps.append(time.monotonic())
+        return httpx.Response(200, json=PAGE)
+
+    respx.get(url__startswith="https://api.adzuna.com/").mock(side_effect=respond)
+    try:
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            msgs = list(pool.map(lambda pg: _call_tool(page=pg), range(1, 6)))
+    finally:
+        adzuna.set_client(None)
+
+    assert len(created) == 1
+    assert all(len(m.artifact) == 3 for m in msgs)
+    stamps.sort()
+    gaps = [b - a for a, b in zip(stamps, stamps[1:], strict=False)]
+    assert len(stamps) == 5
+    assert min(gaps) >= interval - 0.005, gaps  # 5 ms slack for OS timer granularity

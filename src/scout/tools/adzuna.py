@@ -91,6 +91,25 @@ def normalise(result: dict, query_title: str = "") -> Posting:
     )
 
 
+class _Throttle:
+    """Process-wide request spacing: one lock and one last-request time shared by every client and thread."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.last_request_time = 0.0
+
+    def wait(self, min_interval: float, sleep: Callable[[float], None]) -> None:
+        # The lock is held while sleeping, so parallel callers queue up and leave min_interval apart.
+        with self.lock:
+            delay = min_interval - (time.monotonic() - self.last_request_time)
+            if delay > 0:
+                sleep(delay)
+            self.last_request_time = time.monotonic()
+
+
+THROTTLE = _Throttle()
+
+
 class AdzunaClient:
     """Thin client for ``GET /jobs/{country}/search/{page}`` with retries, throttle and disk cache."""
 
@@ -103,7 +122,7 @@ class AdzunaClient:
         cache_dir: str | Path = ".cache/adzuna",
         timeout: float = config.HTTP_TIMEOUT_S,
         max_retries: int = config.HTTP_MAX_RETRIES,
-        min_interval: float = config.MIN_REQUEST_INTERVAL_S,
+        min_interval: float | None = None,
         sleep: Callable[[float], None] = time.sleep,
         transport: httpx.BaseTransport | None = None,
     ):
@@ -112,11 +131,9 @@ class AdzunaClient:
         self.cache_enabled = cache_enabled
         self.cache_dir = Path(cache_dir)
         self.max_retries = max_retries
-        self.min_interval = min_interval
+        self.min_interval = config.MIN_REQUEST_INTERVAL_S if min_interval is None else min_interval
         self.sleep = sleep
         self._http = httpx.Client(timeout=timeout, transport=transport)
-        self._lock = threading.Lock()
-        self._last_request = 0.0
         self.calls_made = 0  # real HTTP calls (cache misses), for logging and tests
 
     # -------------------------------------------------------------- cache
@@ -143,11 +160,7 @@ class AdzunaClient:
 
     # -------------------------------------------------------------- http
     def _throttle(self) -> None:
-        with self._lock:
-            wait = self.min_interval - (time.monotonic() - self._last_request)
-            if wait > 0:
-                self.sleep(wait)
-            self._last_request = time.monotonic()
+        THROTTLE.wait(self.min_interval, self.sleep)
 
     def _wait(self, rs: RetryCallState) -> float:
         exc = rs.outcome.exception() if rs.outcome else None
@@ -228,20 +241,26 @@ class AdzunaClient:
 
 # ------------------------------------------------------------------ module-level client for the tool
 _client: AdzunaClient | None = None
+_client_lock = threading.Lock()
 
 
 def get_client() -> AdzunaClient:
+    """The one client per process. ToolNode runs parallel tool calls in threads, so creation is locked
+    (double-checked) to stop two threads each building their own client."""
     global _client
     if _client is None:
-        s = config.get_settings()
-        _client = AdzunaClient(s.adzuna_app_id, s.adzuna_app_key, cache_enabled=s.adzuna_cache)
+        with _client_lock:
+            if _client is None:
+                s = config.get_settings()
+                _client = AdzunaClient(s.adzuna_app_id, s.adzuna_app_key, cache_enabled=s.adzuna_cache)
     return _client
 
 
 def set_client(client: AdzunaClient | None) -> None:
     """Swap the client the tool uses (tests, Streamlit secrets)."""
     global _client
-    _client = client
+    with _client_lock:
+        _client = client
 
 
 def run_search(
