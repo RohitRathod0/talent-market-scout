@@ -18,6 +18,7 @@ from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 from langchain_core.tools import tool
@@ -73,6 +74,15 @@ def _to_dt(v: Any) -> datetime | None:
         return None
 
 
+def clean_url(url: str) -> str:
+    """Drop utm_* tracking parameters. Adzuna sets utm_source to our app_id, which must not be published."""
+    if not url:
+        return ""
+    parts = urlsplit(url)
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if not k.lower().startswith("utm_")]
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
 def normalise(result: dict, query_title: str = "") -> Posting:
     """Map one Adzuna ``results[]`` item to a ``Posting``."""
     predicted = str(result.get("salary_is_predicted", "0")).strip().lower() in ("1", "true")
@@ -83,7 +93,7 @@ def normalise(result: dict, query_title: str = "") -> Posting:
         location=((result.get("location") or {}).get("display_name") or None),
         created=_to_dt(result.get("created")),
         description=(result.get("description") or "").strip(),
-        url=result.get("redirect_url") or "",
+        url=clean_url(result.get("redirect_url") or ""),
         salary_min=_to_float(result.get("salary_min")),
         salary_max=_to_float(result.get("salary_max")),
         salary_is_predicted=predicted,

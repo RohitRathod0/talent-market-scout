@@ -172,3 +172,14 @@ def test_what_exclude_is_never_sent(client):
     assert "what_exclude" not in route.calls[0].request.url.params
     assert "exclude" not in search_jobs.args
     assert "what_exclude" not in inspect.signature(AdzunaClient.search).parameters
+
+
+def test_posting_urls_drop_tracking_params_with_app_id():
+    from scout.tools.adzuna import clean_url
+
+    url = "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=myappid123"
+    assert clean_url(url) == "https://www.adzuna.in/details/6002220974"
+    assert clean_url("https://x.test/a?id=5&utm_source=k&se=2") == "https://x.test/a?id=5&se=2"
+    assert clean_url("") == ""
+    p = normalise(PAGE["results"][0] | {"redirect_url": url})
+    assert "myappid123" not in p.url and p.url.endswith("/6002220974")
