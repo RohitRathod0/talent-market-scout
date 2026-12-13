@@ -1,6 +1,8 @@
 """Adzuna job-search client and the ``search_jobs`` LangChain tool.
 
 Only the ``/search`` endpoint is used, for raw postings. Every statistic is computed in our own code.
+``what_exclude`` is never sent: Adzuna matches it against the whole posting text, which silently drops
+relevant postings that merely mention a word. Exclusions are applied to titles in our title prefilter.
 """
 
 from __future__ import annotations
@@ -197,7 +199,6 @@ class AdzunaClient:
         where: str = "",
         max_days_old: int = config.DEFAULT_MAX_DAYS_OLD,
         page: int = 1,
-        what_exclude: str = "",
         results_per_page: int = config.ADZUNA_PAGE_SIZE,
     ) -> dict:
         """Return the raw JSON of one search page. Raises AdzunaAuthError / AdzunaError."""
@@ -215,8 +216,6 @@ class AdzunaClient:
         }
         if where:
             params["where"] = where
-        if what_exclude:
-            params["what_exclude"] = what_exclude
 
         cache_path = self._cache_path(url, params)
         cached = self._cache_get(cache_path)
@@ -264,7 +263,7 @@ def set_client(client: AdzunaClient | None) -> None:
 
 
 def run_search(
-    title: str, where: str, country_code: str, max_days_old: int = 30, page: int = 1, exclude: str = ""
+    title: str, where: str, country_code: str, max_days_old: int = 30, page: int = 1
 ) -> tuple[str, list[dict]]:
     """Call Adzuna and return (compact summary, normalised posting dicts).
 
@@ -278,7 +277,6 @@ def run_search(
             where=where,
             max_days_old=max_days_old,
             page=page,
-            what_exclude=exclude,
         )
     except AdzunaAuthError:
         raise
@@ -300,7 +298,7 @@ def run_search(
 
 @tool(response_format="content_and_artifact")
 def search_jobs(
-    title: str, where: str, country_code: str, max_days_old: int = 30, page: int = 1, exclude: str = ""
+    title: str, where: str, country_code: str, max_days_old: int = 30, page: int = 1
 ) -> tuple[str, list[dict]]:
     """Search live job postings on Adzuna. Returns a short summary; full postings are attached as artifact.
 
@@ -310,6 +308,5 @@ def search_jobs(
         country_code: Two-letter lowercase Adzuna country code, e.g. "in", "us", "gb".
         max_days_old: Only postings created within this many days.
         page: Result page, starting at 1. Each page holds up to 50 postings.
-        exclude: Space-separated words; postings containing them are excluded.
     """
-    return run_search(title, where, country_code, max_days_old, page, exclude)
+    return run_search(title, where, country_code, max_days_old, page)

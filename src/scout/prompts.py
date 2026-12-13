@@ -60,8 +60,9 @@ Output contract: a SearchPlan.
 - where: the city or region to search; an empty string means the whole country.
 - country_code: the Adzuna country code given below.
 - max_days_old: {max_days_old}. target_postings: {target_postings}.
-- exclude_keywords: words that mark a different discipline when the role was disambiguated
-  (e.g. for a software engineer: civil, mechanical, electrical). Empty if not needed.
+- exclude_keywords: leave empty unless clarifying answers narrowed an ambiguous role to one
+  discipline; then list title words of the other disciplines (e.g. "Engineer" clarified as software:
+  civil, mechanical, electrical). They are matched against job titles only.
 - rationale: one sentence.
 
 Request: {request}"""
@@ -77,7 +78,7 @@ FETCH_AGENT_SYSTEM = """You collect job postings by calling the search_jobs tool
 Plan:
 - title variants: {titles}
 - where: "{where}" (empty means the whole country), country_code: {country_code}
-- max_days_old: {max_days_old}, exclude: "{exclude}"
+- max_days_old: {max_days_old}
 - target: about {target} postings in total; each page holds up to {page_size}.
 
 Instructions:

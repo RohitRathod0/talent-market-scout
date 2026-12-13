@@ -7,7 +7,13 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from scout import config, prompts
 from scout.llm import LLMStructuredOutputError, structured_call
 from scout.nodes.collect import found_label
-from scout.nodes.plan import MAX_TITLE_VARIANTS, clamp_plan, plan_summary, strip_seniority
+from scout.nodes.plan import (
+    MAX_TITLE_VARIANTS,
+    apply_exclude_policy,
+    clamp_plan,
+    plan_summary,
+    strip_seniority,
+)
 from scout.schemas import SearchPlan
 from scout.state import ScoutState
 
@@ -71,6 +77,9 @@ def broaden(state: ScoutState) -> dict:
         proposed = old
         errors.append(f"Broaden planner failed ({e}); widened in code.")
     new = clamp_plan(enforce_ladder(old, proposed, attempt), state.get("request"))
+    new, note = apply_exclude_policy(new, state)
+    if note:
+        errors.append(note)
 
     n = found_label(state)
     if attempt == 1:

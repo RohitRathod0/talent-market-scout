@@ -72,6 +72,15 @@ def clamp_plan(plan: SearchPlan, req: HiringRequest | None = None) -> SearchPlan
     )
 
 
+def apply_exclude_policy(p: SearchPlan, state: ScoutState) -> tuple[SearchPlan, str | None]:
+    """Exclude keywords are allowed only when the request went through clarification (qa_log non-empty);
+    otherwise the model is guessing at a disambiguation the user never asked for."""
+    if p.exclude_keywords and not state.get("qa_log"):
+        dropped = ", ".join(p.exclude_keywords)
+        return p.model_copy(update={"exclude_keywords": []}), f"Ignored exclude keywords ({dropped}): request was not clarified."
+    return p, None
+
+
 def plan_summary(plan: SearchPlan) -> str:
     where = plan.where or f"all of {plan.country_code.upper()}"
     excl = f", excluding {', '.join(plan.exclude_keywords)}" if plan.exclude_keywords else ""
@@ -101,6 +110,9 @@ def plan(state: ScoutState, config: RunnableConfig) -> dict:
         p = default_plan(req, target)
         errors.append(f"Planner failed ({e}); used a default plan.")
     p = clamp_plan(p, req)
+    p, note = apply_exclude_policy(p, state)
+    if note:
+        errors.append(note)
     update = {
         "plan": p,
         "attempt": 0,

@@ -20,7 +20,7 @@ def _safety_net(state: ScoutState) -> tuple[list[Posting], list[str]]:
     postings: list[Posting] = []
     errors = ["Model made no tool calls; executed plan directly."]
     for title in p.title_variants:
-        content, artifact = run_search(title, p.where, p.country_code, p.max_days_old, 1, " ".join(p.exclude_keywords))
+        content, artifact = run_search(title, p.where, p.country_code, p.max_days_old, 1)
         if content.startswith("ERROR"):
             errors.append(f"search_jobs({title!r}) {content}")
         postings += [Posting.model_validate(d) for d in artifact]

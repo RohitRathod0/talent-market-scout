@@ -29,7 +29,6 @@ def _system(state: ScoutState) -> SystemMessage:
             where=p.where,
             country_code=p.country_code,
             max_days_old=p.max_days_old,
-            exclude=" ".join(p.exclude_keywords),
             target=p.target_postings,
             page_size=config.ADZUNA_PAGE_SIZE,
             max_calls=config.MAX_TOOL_CALLS_PER_ATTEMPT,

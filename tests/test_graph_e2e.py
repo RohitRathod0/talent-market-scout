@@ -271,3 +271,34 @@ def test_enough_relevant_after_analysis_skips_broaden(world):
     state = cli.run("Data Analyst, Bangalore", graph=new_graph(), run_log=log)
     assert not any("broaden" in line for line in log.lines)
     assert state["brief"].run_notes.insufficient_data is False
+
+
+def _plan_with_excludes(messages):
+    plan = plan_for(messages)
+    return plan.model_copy(update={"exclude_keywords": ["civil", "mechanical"]})
+
+
+def test_clear_request_never_gets_excludes(world):
+    primary, board, calls = world
+    primary.respond(SearchPlan, _plan_with_excludes)  # the model tries to add excludes anyway
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(40)] + [
+        posting(99, title="Data Analyst - Civil Infrastructure")]
+    state = cli.run("Data Analyst, Bangalore", graph=new_graph())
+    assert state["plan"].exclude_keywords == []
+    assert any("Ignored exclude keywords (civil, mechanical)" in e for e in state["brief"].run_notes.errors)
+    assert "Ban99" in {p.id for p in state["postings"]}  # nothing was excluded
+
+
+def test_clarified_request_applies_excludes_to_titles_only(world):
+    primary, board, calls = world
+    primary.respond(SearchPlan, _plan_with_excludes)
+    software = [posting(i, "Software Engineer", "Austin") for i in range(40)]
+    civil_title = posting(50, "Civil Engineer", "Austin") | {"query_title": "Software Engineer"}
+    mentions_civil = posting(51, "Software Engineer", "Austin") | {
+        "company": "Bridgeworks", "description": "Build software for civil and mechanical engineering clients"}
+    board[("Software Engineer", "Austin")] = software + [civil_title, mentions_civil]
+    state = cli.run("Engineer, Texas", answers=["Software", "Austin"], graph=new_graph())
+    assert state["plan"].exclude_keywords == ["civil", "mechanical"]
+    ids = {p.id for p in state["postings"]}
+    assert "Aus50" not in ids  # "Civil Engineer" title excluded in code
+    assert "Aus51" in ids  # a software title whose description mentions civil is kept

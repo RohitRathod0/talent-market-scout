@@ -159,3 +159,14 @@ def test_parallel_tool_calls_share_one_client_and_are_throttled(monkeypatch, tmp
     gaps = [b - a for a, b in zip(stamps, stamps[1:], strict=False)]
     assert len(stamps) == 5
     assert min(gaps) >= interval - 0.005, gaps  # 5 ms slack for OS timer granularity
+
+
+@respx.mock
+def test_what_exclude_is_never_sent(client):
+    import inspect
+
+    route = respx.get(URL).mock(return_value=httpx.Response(200, json=PAGE))
+    _call_tool()
+    assert "what_exclude" not in route.calls[0].request.url.params
+    assert "exclude" not in search_jobs.args
+    assert "what_exclude" not in inspect.signature(AdzunaClient.search).parameters
