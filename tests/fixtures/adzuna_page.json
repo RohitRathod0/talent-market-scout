@@ -1,0 +1,48 @@
+{
+  "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+  "count": 1234,
+  "mean": 812345.67,
+  "results": [
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "4901234567",
+      "title": "Data Analyst",
+      "company": {"__CLASS__": "Adzuna::API::Response::Company", "display_name": "Acme Analytics Pvt Ltd"},
+      "location": {"__CLASS__": "Adzuna::API::Response::Location", "display_name": "Bangalore, Karnataka", "area": ["India", "Karnataka", "Bangalore"]},
+      "created": "2026-12-10T08:15:00Z",
+      "description": "We are hiring a Data Analyst skilled in SQL, Excel and Power BI. Python is a plus.",
+      "redirect_url": "https://www.adzuna.in/land/ad/4901234567",
+      "salary_min": 600000,
+      "salary_max": 900000,
+      "salary_is_predicted": "0",
+      "contract_time": "full_time",
+      "contract_type": "permanent",
+      "category": {"__CLASS__": "Adzuna::API::Response::Category", "label": "IT Jobs", "tag": "it-jobs"},
+      "latitude": 12.97,
+      "longitude": 77.59
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "4901234568",
+      "title": "Senior Data Analyst",
+      "company": {"__CLASS__": "Adzuna::API::Response::Company", "display_name": "Globex"},
+      "location": {"__CLASS__": "Adzuna::API::Response::Location", "display_name": "Bengaluru"},
+      "created": "2026-12-01T10:00:00Z",
+      "description": "Senior analyst with Tableau, Postgres and stakeholder reporting experience.",
+      "redirect_url": "https://www.adzuna.in/land/ad/4901234568",
+      "salary_min": 1450000,
+      "salary_max": 1450000,
+      "salary_is_predicted": "1",
+      "category": {"label": "IT Jobs", "tag": "it-jobs"}
+    },
+    {
+      "__CLASS__": "Adzuna::API::Response::Job",
+      "id": "4901234569",
+      "title": "Business Data Analyst",
+      "location": {"display_name": "Bangalore"},
+      "created": "2026-11-20T09:00:00Z",
+      "description": "Excel, SQL.",
+      "redirect_url": "https://www.adzuna.in/land/ad/4901234569"
+    }
+  ]
+}
