@@ -15,6 +15,7 @@ dependencies = [
     "langchain-anthropic",
     "langchain-openai",
     "langchain-google-genai",
+    "langchain-groq",
     "langgraph-checkpoint-sqlite",
     "pydantic>=2",
     "pydantic-settings>=2",
