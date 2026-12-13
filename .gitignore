@@ -1,0 +1,30 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# assessment material: never commit
+*.pdf
+PRD.md
+
+# runtime data
+.cache/
+runs/
+*.sqlite
+*.sqlite-*
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

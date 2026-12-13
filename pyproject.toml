@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talent-market-scout"
+version = "0.1.0"
+description = "Human-in-the-loop LangGraph agent that turns a hiring request into a market brief built from real job postings."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.4",
+    "langchain>=0.3",
+    "langchain-core>=0.3",
+    "langchain-anthropic",
+    "langchain-openai",
+    "langchain-google-genai",
+    "langgraph-checkpoint-sqlite",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+    "python-dotenv",
+    "httpx",
+    "tenacity",
+    "rapidfuzz",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-mock", "respx", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
