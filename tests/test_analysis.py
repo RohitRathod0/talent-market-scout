@@ -1,0 +1,245 @@
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from scout.analysis import confidence as conf
+from scout.analysis.dedupe import dedupe, title_prefilter
+from scout.analysis.facts import build_facts, format_money
+from scout.analysis.number_guard import check, check_draft
+from scout.analysis.outlook import rule_outlook
+from scout.analysis.salary import compensation_facts, detect_period
+from scout.analysis.skills import canonicalise, count_skills
+from scout.analysis.stats import clean_company, demand_stats
+from scout.schemas import (
+    BriefDraft,
+    CompFacts,
+    DemandFacts,
+    FactsSheet,
+    HiringRequest,
+    InsightDraft,
+    PayMention,
+    Posting,
+    PostingExtraction,
+    SkillCount,
+    SkillFacts,
+)
+
+NOW = datetime(2026, 12, 13, tzinfo=UTC)
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def P(id, title="Data Analyst", company="Acme", location="Bangalore", days=1, **kw):
+    return Posting(id=id, title=title, company=company, location=location, created=NOW - timedelta(days=days), **kw)
+
+
+def E(id, skills=(), relevant=True, pay=None):
+    return PostingExtraction(posting_id=id, is_relevant=relevant, skills=list(skills), pay_in_text=pay)
+
+
+# ------------------------------------------------------------------ dedupe
+def test_dedupe_exact_and_near_duplicates():
+    postings = [
+        P("1", days=5),
+        P("1", days=5),  # same id
+        P("2", title="Data Analyst!", days=3),  # same normalised key as 1
+        P("3", title="Data Analyst - Bangalore", days=2),  # newest near-dup of 1 and 2: the one kept
+        P("4", company="Globex"),  # different company
+        P("5", location="Pune"),  # same company, other city: kept
+        P("6", title="Python Developer"),  # different job
+    ]
+    kept, removed = dedupe(postings)
+    ids = {p.id for p in kept}
+    assert ids == {"3", "4", "5", "6"}
+    assert removed == 3
+
+
+def test_title_prefilter_with_exclusions():
+    ps = [P("1", "Software Engineer"), P("2", "Civil Engineer"), P("3", "Nurse"), P("4", "Senior Software Engineer")]
+    kept, dropped = title_prefilter(ps, ["software engineer"], ["civil"])
+    assert [p.id for p in kept] == ["1", "4"]
+    assert dropped == 2
+
+
+# ------------------------------------------------------------------ salary
+def _messy():
+    rows = json.loads((FIXTURES / "salary_messy.json").read_text(encoding="utf-8"))
+    postings, ext = [], {}
+    for r in rows:
+        p = Posting(**r["posting"])
+        postings.append(p)
+        ext[p.id] = E(p.id, pay=PayMention(**r["pay_in_text"]) if r["pay_in_text"] else None)
+    return postings, ext
+
+
+def test_salary_mixed_periods_normalised():
+    postings, ext = _messy()
+    facts, assumptions = compensation_facts(postings, ext, "USD", "USD", "annual")
+    assert facts.n_predicted_excluded == 1  # s4
+    assert facts.n_outliers_removed == 1  # s7 at 1,000,000
+    assert facts.n_with_pay == 5  # s1 s2 s3 s5 s6
+    assert facts.n_converted_hourly == 1 and facts.n_converted_monthly == 2
+    # values: 90000, 93600, 90000, 90000, 96000
+    assert facts.median == pytest.approx(90000)
+    assert facts.p25 == pytest.approx(90000) and facts.p75 == pytest.approx(93600)
+    assert facts.disclosure_share == pytest.approx(5 / 8)
+    assert any("predicted" in a for a in assumptions)
+
+
+def test_salary_none_is_insufficient():
+    postings = [P(str(i)) for i in range(10)]
+    facts, assumptions = compensation_facts(postings, {}, "INR", "INR")
+    assert facts.n_with_pay == 0 and facts.median is None and facts.p25 is None
+    assert any("no median" in a for a in assumptions)
+
+
+def test_salary_currency_conversion_and_inr_periods():
+    assert detect_period(1500, "INR") == "hourly"
+    assert detect_period(50_000, "INR") == "monthly"
+    assert detect_period(900_000, "INR") == "annual"
+    assert detect_period(150, "USD") == "hourly"
+    postings = [P(str(i), salary_min=1_000_000, salary_max=1_000_000) for i in range(5)]
+    facts, assumptions = compensation_facts(postings, {}, "INR", "USD")
+    assert facts.n_currency_converted == 5
+    assert facts.median == pytest.approx(1_000_000 * 0.0118)
+
+
+# ------------------------------------------------------------------ skills
+def test_skill_variants_counted_once_per_posting():
+    ext = [
+        E("1", ["Postgres", "PostgreSQL", "postgresql", "SQL"]),
+        E("2", ["postgres", "Power BI"]),
+        E("3", ["PowerBI", "python3"]),
+        E("4", ["Postgres"], relevant=False),
+    ]
+    facts = count_skills(ext)
+    counts = {s.skill: s.count for s in facts.top_skills}
+    assert counts["PostgreSQL"] == 2
+    assert counts["Power BI"] == 2
+    assert counts["Python"] == 1
+    assert facts.n_analysed == 3
+    assert {"postgres", "postgresql"} <= set(facts.merged_variants["PostgreSQL"])
+
+
+def test_canonicalise_aliases_and_fuzzy():
+    assert canonicalise("React.js") == "React"
+    assert canonicalise("node js") == "Node.js"
+    assert canonicalise("k8s") == "Kubernetes"
+    assert canonicalise("S3") == "S3"
+    facts = count_skills([E("1", ["Stakeholder Management"]), E("2", ["stakeholder managment"])])
+    assert facts.top_skills[0].count == 2
+
+
+# ------------------------------------------------------------------ stats
+def test_demand_stats():
+    ps = [
+        P("1", company="Acme Pvt Ltd", days=2),
+        P("2", company="ACME", days=10),
+        P("3", company="Globex Inc.", days=20),
+        P("4", company=None, days=40),
+    ]
+    d = demand_stats(ps, n_fetched=10, duplicates_removed=3, now=NOW)
+    assert d.n_relevant == 4
+    assert d.recency == {"<=7d": 1, "8-14d": 1, "15-30d": 1, ">30d": 1, "unknown": 0}
+    assert d.distinct_employers == 2
+    assert d.top_employers[0].name == "Acme" and d.top_employers[0].count == 2
+    assert d.top5_share == pytest.approx(3 / 4)
+    assert d.fresh_share_14d == pytest.approx(0.5)
+    assert clean_company("  ") == "Undisclosed"
+
+
+# ------------------------------------------------------------------ confidence
+def _facts(n_relevant=0, n_pay=0, med=None, p25=None, p75=None, n_analysed=0, top_count=0, **demand):
+    return FactsSheet(
+        demand=DemandFacts(n_relevant=n_relevant, **demand),
+        comp=CompFacts(currency="INR", n_with_pay=n_pay, median=med, p25=p25, p75=p75),
+        skills=SkillFacts(
+            n_analysed=n_analysed,
+            top_skills=[SkillCount(skill="SQL", count=top_count, share=0.5)] if top_count else [],
+        ),
+    )
+
+
+@pytest.mark.parametrize("n,label", [(14, "Low"), (15, "Medium"), (49, "Medium"), (50, "High")])
+def test_demand_confidence_boundaries(n, label):
+    assert conf.confidence("demand", _facts(n_relevant=n), "demand.n_relevant")[0] == label
+
+
+def test_comp_confidence_boundaries():
+    tight = dict(med=100, p25=80, p75=140)  # spread 0.6 exactly -> still tight
+    assert conf.confidence("compensation", _facts(n_pay=30, **tight), "comp.median")[0] == "High"
+    assert conf.confidence("compensation", _facts(n_pay=29, **tight), "comp.median")[0] == "Medium"
+    wide = dict(med=100, p25=50, p75=150)
+    assert conf.confidence("compensation", _facts(n_pay=40, **wide), "comp.median")[0] == "Medium"
+    assert conf.confidence("compensation", _facts(n_pay=10, **tight), "comp.median")[0] == "Medium"
+    assert conf.confidence("compensation", _facts(n_pay=9, **tight), "comp.median")[0] == "Low"
+    assert conf.confidence("compensation", _facts(), "comp.median")[0] == "Low"
+
+
+def test_skills_confidence_boundaries_and_downgrade():
+    assert conf.confidence("skills", _facts(n_analysed=40, top_count=15), "skills.top.0")[0] == "High"
+    assert conf.confidence("skills", _facts(n_analysed=40, top_count=14), "skills.top.0")[0] == "Medium"
+    assert conf.confidence("skills", _facts(n_analysed=15, top_count=5), "skills.top.0")[0] == "Medium"
+    assert conf.confidence("skills", _facts(n_analysed=14, top_count=5), "skills.top.0")[0] == "Low"
+    label, reason, n = conf.confidence("skills", _facts(n_analysed=40, top_count=15), "skills.top.0", True)
+    assert label == "Medium" and "downgraded" in reason and n == 15
+    assert conf.confidence("demand", _facts(n_relevant=20), "x", True)[0] == "Low"
+
+
+# ------------------------------------------------------------------ outlook
+def test_outlook_rules():
+    assert rule_outlook(_facts(n_relevant=10), insufficient_data=True)[0] == "Hard to fill"
+    hot = _facts(n_relevant=120, med=100, p25=60, p75=120, fresh_share_14d=0.6, distinct_employers=40)
+    assert rule_outlook(hot, False)[0] == "Hard to fill"
+    comp = _facts(n_relevant=80, med=100, p25=80, p75=120, fresh_share_14d=0.6, distinct_employers=30)
+    assert rule_outlook(comp, False)[0] == "Competitive"
+    label, signals = rule_outlook(_facts(n_relevant=40, distinct_employers=10), False)
+    assert label == "Favourable" and "rule" in signals
+
+
+# ------------------------------------------------------------------ formatting & number guard
+def test_format_money():
+    assert format_money(850_000, "INR") == "₹8.5 LPA"
+    assert format_money(85_000, "USD") == "$85k"
+    assert format_money(25, "USD", "hourly") == "$25/hr"
+    assert format_money(95_000, "CHF") == "CHF 95k"
+
+
+def _guard_facts():
+    postings = [P(str(i), salary_min=800_000 + i * 10_000, salary_max=900_000 + i * 10_000) for i in range(6)]
+    ext = [E(str(i), ["SQL", "Excel"]) for i in range(6)]
+    req = HiringRequest(raw_text="x", role="Data Analyst", country_code="in")
+    facts, _ = build_facts(
+        postings, ext, req, country_code="in", n_fetched=10, duplicates_removed=4, max_days_old=30, now=NOW
+    )
+    return facts
+
+
+def test_number_guard_accepts_facts_and_catches_inventions():
+    facts = _guard_facts()
+    median = facts.formatted["comp.median"]
+    assert median == "₹8.8 LPA"
+    ok = f"Median pay is {median} across {facts.formatted['comp.n_with_pay']} postings; SQL appears in 100% of them."
+    assert check(ok, facts) == []
+    assert check("Median pay is ₹8.8L, P25 and P75 shown.", facts) == []
+    assert check("Median pay is ₹12 LPA.", facts) == ["₹12 LPA"]
+    assert check("About 37 employers are hiring.", facts) == ["37"]
+    assert check("Postings rose 55%.", facts) == ["55%"]
+
+
+def test_check_draft_reports_fields():
+    facts = _guard_facts()
+    draft = BriefDraft(
+        summary="There are 6 relevant postings.",
+        insights=[
+            InsightDraft(dimension="demand", fact_key="demand.n_relevant", finding="6 postings."),
+            InsightDraft(dimension="compensation", fact_key="comp.median", finding="Median ₹99 LPA."),
+            InsightDraft(dimension="skills", fact_key="skills.top.0", finding="SQL leads."),
+        ],
+        recommended_title="Data Analyst",
+        lead_skills=["SQL", "Excel", "Python"],
+        outlook_label="Favourable",
+        outlook_reason="Only 6 postings.",
+    )
+    assert check_draft(draft, facts) == {"insights[1]": ["₹99 LPA"]}

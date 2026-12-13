@@ -1,0 +1,10 @@
+[
+  {"posting": {"id": "s1", "title": "Data Analyst", "salary_min": 80000, "salary_max": 100000, "salary_is_predicted": false}, "pay_in_text": null},
+  {"posting": {"id": "s2", "title": "Data Analyst", "salary_min": 40, "salary_max": 50, "salary_is_predicted": false}, "pay_in_text": null},
+  {"posting": {"id": "s3", "title": "Data Analyst", "salary_min": 7000, "salary_max": 8000, "salary_is_predicted": false}, "pay_in_text": null},
+  {"posting": {"id": "s4", "title": "Data Analyst", "salary_min": 95000, "salary_max": 95000, "salary_is_predicted": true}, "pay_in_text": null},
+  {"posting": {"id": "s5", "title": "Data Analyst"}, "pay_in_text": {"min": 85000, "max": 95000, "currency": "USD", "period": "annual"}},
+  {"posting": {"id": "s6", "title": "Data Analyst"}, "pay_in_text": {"min": 8000, "max": null, "currency": null, "period": "monthly"}},
+  {"posting": {"id": "s7", "title": "Data Analyst", "salary_min": 1000000, "salary_max": 1000000, "salary_is_predicted": false}, "pay_in_text": null},
+  {"posting": {"id": "s8", "title": "Data Analyst"}, "pay_in_text": null}
+]
