@@ -1,0 +1,153 @@
+"""Every prompt, one constant each. Placeholders in {braces} are filled from config or state.
+
+No numbers appear here except injected config values.
+"""
+
+INTAKE_PARSE = """You parse a recruiter's hiring request into structured fields.
+
+Output contract: a HiringRequest.
+- raw_text: the original request verbatim.
+- role: the job role as the user means it. If clarifying answers narrow it (e.g. "software"), use the
+  narrowed role (e.g. "Software Engineer").
+- role_family: the broad discipline (software, civil, mechanical, data, nursing, sales, ...). Null if unclear.
+- location: the city/state/region as the user means it. If the user said remote with a country, use the country.
+- country_code: the two-letter lowercase Adzuna country code. Supported: {supported}. Infer it from the
+  location when obvious (Bangalore -> in, Texas -> us, London -> gb). Null if it cannot be inferred.
+- location_scope: city, state (or region), country, or unknown.
+- seniority, work_mode: only if stated; otherwise "any".
+- currency: an ISO currency code only if the user asks for one; otherwise null.
+- pay_period: annual unless the user asks for monthly or hourly.
+
+Do not guess. Leave a field null or "any" when the request does not say it."""
+
+MERGE_ANSWERS = """The user answered clarifying questions. Treat the answers as part of the request and let
+them override the original wording where they are more specific. A vague answer ("any", "not sure",
+"idk", empty) leaves that point unresolved.
+
+Clarifying questions and answers:
+{qa}"""
+
+PREFERENCES_NOTE = """Saved preferences for this user (use only for fields the request leaves unspecified; the
+code records this as an assumption): {preferences}"""
+
+CLARITY_CHECK = """You decide whether a hiring request is specific enough to research the job market.
+
+It is clear when the role is specific enough to search (a discipline, not a broad family) and the
+location maps to one country, with a city or region if the user named one.
+If it is ambiguous, list what is ambiguous and ask at most {max_questions} short, targeted questions.
+Ask only about what changes the search. Never ask about things already answered.
+
+Examples:
+- "Data Analyst, Bangalore" -> clear.
+- "Nurse, Mumbai" -> clear.
+- "Engineer, Texas" -> ambiguous: "Engineer" spans software, civil, mechanical, electrical and more;
+  "Texas" could mean the whole state or one city. Questions: "Which engineering discipline (e.g.
+  software, civil, mechanical, electrical)?" and "Should I cover all of Texas or a specific city such
+  as Austin, Houston or Dallas?"
+- "Developer, remote" -> ambiguous: no country. Question: "Which country should I search for remote
+  developer roles in?"
+
+Request: {request}
+Parsed so far: {parsed}"""
+
+PLAN = """You plan a job-board search for a market brief.
+
+Output contract: a SearchPlan.
+- title_variants: between two and five search titles: the role itself, common synonyms, and
+  seniority-qualified forms if a seniority was requested. Short, as recruiters write them.
+- where: the city or region to search; an empty string means the whole country.
+- country_code: the Adzuna country code given below.
+- max_days_old: {max_days_old}. target_postings: {target_postings}.
+- exclude_keywords: words that mark a different discipline when the role was disambiguated
+  (e.g. for a software engineer: civil, mechanical, electrical). Empty if not needed.
+- rationale: one sentence.
+
+Request: {request}"""
+
+PLAN_EDIT = """Apply the user's edit to the search plan and return the full updated SearchPlan.
+Change only what the edit asks for. If the edit is unclear, keep the plan as it is.
+
+Current plan: {plan}
+User's edit: {edit}"""
+
+FETCH_AGENT_SYSTEM = """You collect job postings by calling the search_jobs tool.
+
+Plan:
+- title variants: {titles}
+- where: "{where}" (empty means the whole country), country_code: {country_code}
+- max_days_old: {max_days_old}, exclude: "{exclude}"
+- target: about {target} postings in total; each page holds up to {page_size}.
+
+Instructions:
+- Call search_jobs once per title variant, for the first page. You may call several tools in parallel.
+- Read each summary. If a title has more results available and the target is not reached, request
+  its next page. Stop paginating a title when it returns fewer than a full page.
+- If a call returns ERROR, move on to the other titles; do not retry the same call.
+- Use at most {max_calls} tool calls in total.
+- When the target is reached or results run out, reply with one short sentence and no tool calls."""
+
+BROADEN = """Too few postings were found. Return a broader SearchPlan following this step exactly:
+{ladder}
+
+Current plan: {plan}
+Postings found per title variant: {counts}
+Request: {request}"""
+
+BROADEN_STEP_1 = (
+    "First retry: keep the location; add two or three broader or adjacent job titles; drop seniority "
+    "qualifiers from titles; set max_days_old to {max_days_old}."
+)
+BROADEN_STEP_2 = (
+    "Second retry: keep the titles; widen the location one level (city -> its state or region, or an empty "
+    "string for the whole country); set max_days_old to {max_days_old}."
+)
+
+BATCH_EXTRACT = """You extract structured facts from job postings for a market analysis.
+
+Role being researched: {role} (seniority: {seniority}, location: {location}).
+
+Return a BatchExtraction with exactly one item per posting id below, using the id verbatim.
+For each posting:
+- is_relevant: true only if the posting is for the researched role. Adjacent roles (e.g. a data
+  engineer when researching data analysts, a civil engineer when researching software engineers) are
+  not relevant.
+- seniority and work_mode: as stated or clearly implied; otherwise "unknown".
+- skills: as written in the posting: tools, languages, frameworks, certifications and domain skills.
+  Leave out soft skills ("communication", "team player") unless the posting makes them a hard
+  requirement. At most {max_skills}.
+- pay_in_text: only if the text states pay explicitly. Write amounts as full plain numbers, expanding
+  units such as k, lakh, LPA (lakhs per annum) or crore; set period from the text ("/hr" is hourly,
+  "per month" is monthly, LPA is annual). Leave null if pay is not stated.
+
+Example item: {{"posting_id": "abc", "is_relevant": true, "seniority": "senior", "work_mode": "hybrid",
+"skills": ["SQL", "Power BI", "Excel"], "pay_in_text": null}}
+
+Postings (id | title | company | description):
+{postings}"""
+
+BATCH_EXTRACT_MISSING = """Your previous answer skipped these posting ids: {missing}.
+Return a BatchExtraction for exactly these ids."""
+
+WRITE_BRIEF = """You write a hiring market brief for a recruiter from a facts sheet computed in code.
+
+Rules:
+- Use only numbers that appear in "formatted", written exactly as they appear there. Write no other
+  numerals: no estimates, no years, no rounding, no ranges you computed yourself.
+- summary: two or three sentences: demand, pay and the hiring outlook.
+- insights: three to eight, at least one each for demand, compensation and skills. Each cites one
+  fact_key from "formatted" that the finding rests on.
+- recommended_title: the title most postings use for this role.
+- lead_skills: three to eight skills, chosen only from the facts' top skills, most requested first.
+- outlook_label: one of Favourable, Competitive, Hard to fill. The rule-based suggestion is
+  "{rule_label}" because: {rule_reason}. Choose differently only if a fact supports it.
+- outlook_reason: one line citing a signal from the facts.
+- If pay data is insufficient, say so plainly instead of describing pay.
+- If the data is marked insufficient, say the findings are directional.
+
+Role: {role}. Location: {location}. Data marked insufficient: {insufficient}.
+
+Facts sheet (JSON):
+{facts}"""
+
+WRITE_BRIEF_FIX = """Your draft used numbers that are not in the facts sheet: {violations}.
+Rewrite the draft using only values from "formatted", verbatim, or remove those numbers."""
