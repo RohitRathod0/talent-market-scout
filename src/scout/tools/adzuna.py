@@ -13,6 +13,7 @@ import logging
 import random
 import threading
 import time
+from collections import deque
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
@@ -99,14 +100,18 @@ class _Throttle:
     def __init__(self) -> None:
         self.lock = threading.Lock()
         self.last_request_time = 0.0
+        self.releases: deque[float] = deque(maxlen=100)  # recent release times, for logging and tests
 
     def wait(self, min_interval: float, sleep: Callable[[float], None]) -> None:
         # The lock is held while sleeping, so parallel callers queue up and leave min_interval apart.
+        # perf_counter, not monotonic: on Windows monotonic ticks every 15.6 ms and under-waits.
         with self.lock:
-            delay = min_interval - (time.monotonic() - self.last_request_time)
-            if delay > 0:
+            delay = min_interval - (time.perf_counter() - self.last_request_time)
+            while delay > 0:  # sleep() may wake a little early; top up until the interval has passed
                 sleep(delay)
-            self.last_request_time = time.monotonic()
+                delay = min_interval - (time.perf_counter() - self.last_request_time)
+            self.last_request_time = time.perf_counter()
+            self.releases.append(self.last_request_time)
 
 
 THROTTLE = _Throttle()

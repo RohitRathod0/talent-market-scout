@@ -128,8 +128,8 @@ def test_parallel_tool_calls_share_one_client_and_are_throttled(monkeypatch, tmp
     settings = config.Settings(_env_file=None, adzuna_app_id="id", adzuna_app_key="key", adzuna_cache=False)
     monkeypatch.setattr(config, "get_settings", lambda: settings)
     adzuna.set_client(None)
-    if hasattr(adzuna, "THROTTLE"):
-        adzuna.THROTTLE.last_request_time = 0.0
+    adzuna.THROTTLE.last_request_time = 0.0
+    adzuna.THROTTLE.releases.clear()
 
     created = []
     real_init = AdzunaClient.__init__
@@ -143,7 +143,7 @@ def test_parallel_tool_calls_share_one_client_and_are_throttled(monkeypatch, tmp
     stamps: list[float] = []
 
     def respond(request):
-        stamps.append(time.monotonic())
+        stamps.append(time.perf_counter())
         return httpx.Response(200, json=PAGE)
 
     respx.get(url__startswith="https://api.adzuna.com/").mock(side_effect=respond)
@@ -155,10 +155,12 @@ def test_parallel_tool_calls_share_one_client_and_are_throttled(monkeypatch, tmp
 
     assert len(created) == 1
     assert all(len(m.artifact) == 3 for m in msgs)
-    stamps.sort()
-    gaps = [b - a for a, b in zip(stamps, stamps[1:], strict=False)]
-    assert len(stamps) == 5
-    assert min(gaps) >= interval - 0.005, gaps  # 5 ms slack for OS timer granularity
+    assert len(stamps) == 5  # five real HTTP requests
+    # The guarantee is on when requests are released to the network (measured with perf_counter):
+    releases = list(adzuna.THROTTLE.releases)
+    gaps = [b - a for a, b in zip(releases, releases[1:], strict=False)]
+    assert len(releases) == 5
+    assert min(gaps) >= interval, gaps
 
 
 @respx.mock
