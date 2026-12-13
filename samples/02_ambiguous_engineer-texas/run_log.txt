@@ -1,0 +1,85 @@
+19:46:59 NODE    load_preferences
+19:47:01 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:02 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:02 INFO    scout.llm: structured_call intake_parse answered by google_genai:gemini-2.5-flash in 3.9s
+19:47:02 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:04 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:04 INFO    scout.llm: structured_call clarity_check answered by google_genai:gemini-2.5-flash in 1.7s
+19:47:04 NODE    intake
+19:47:04 NODE    resume clarification: {"Which engineering discipline (e.g. software, civil, mechanical, electrical)?": "Software engineering", "Should I cover all of Texas or a specific city such as Austin, Houston, or Dallas?": "Austin"}
+19:47:04 NODE    clarify
+19:47:04 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:05 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:05 INFO    scout.llm: structured_call intake_parse answered by google_genai:gemini-2.5-flash in 1.2s
+19:47:05 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:06 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:06 INFO    scout.llm: structured_call clarity_check answered by google_genai:gemini-2.5-flash in 1.0s
+19:47:06 NODE    intake
+19:47:06 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:07 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:07 INFO    scout.llm: structured_call plan answered by google_genai:gemini-2.5-flash in 1.1s
+19:47:07 NODE    plan
+19:47:09 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:09 NODE    fetch_agent
+19:47:09 NODE      tool call search_jobs({"title": "Software Engineer", "page": 1, "max_days_old": 30, "country_code": "us", "where": "Austin"})
+19:47:09 NODE      tool call search_jobs({"max_days_old": 30, "where": "Austin", "page": 1, "title": "Software Developer", "country_code": "us"})
+19:47:09 NODE      tool call search_jobs({"max_days_old": 30, "title": "Senior Software Engineer", "where": "Austin", "country_code": "us", "page": 1})
+19:47:09 NODE      tool call search_jobs({"page": 1, "max_days_old": 30, "where": "Austin", "title": "Backend Engineer", "country_code": "us"})
+19:47:12 NODE    tools
+19:47:14 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:14 NODE    fetch_agent
+19:47:14 NODE      tool call search_jobs({"where": "Austin", "country_code": "us", "title": "Software Engineer", "max_days_old": 30, "page": 2})
+19:47:14 NODE      tool call search_jobs({"where": "Austin", "country_code": "us", "title": "Software Developer", "page": 2, "max_days_old": 30})
+19:47:14 NODE      tool call search_jobs({"page": 2, "country_code": "us", "where": "Austin", "title": "Senior Software Engineer", "max_days_old": 30})
+19:47:14 NODE      tool call search_jobs({"country_code": "us", "title": "Backend Engineer", "max_days_old": 30, "where": "Austin", "page": 2})
+19:47:19 NODE    tools
+19:47:20 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:20 NODE    fetch_agent
+19:47:20 NODE      tool call search_jobs({"max_days_old": 30, "page": 3, "where": "Austin", "title": "Software Engineer", "country_code": "us"})
+19:47:20 NODE      tool call search_jobs({"title": "Software Developer", "max_days_old": 30, "page": 3, "where": "Austin", "country_code": "us"})
+19:47:23 NODE    tools
+19:47:24 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:24 NODE    fetch_agent
+19:47:24 NODE    collect
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:24 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:25 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+19:47:25 INFO    google_genai._api_client: Retrying google.genai._api_client.BaseApiClient._request_once in 1.28 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+19:47:25 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+19:47:25 INFO    google_genai._api_client: Retrying google.genai._api_client.BaseApiClient._request_once in 1.14 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+19:47:27 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:27 INFO    scout.llm: structured_call batch_6 answered by google_genai:gemini-2.5-flash in 3.2s
+19:47:29 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+19:47:29 INFO    google_genai._api_client: Retrying google.genai._api_client.BaseApiClient._request_once in 2.39 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+19:47:30 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:30 INFO    scout.llm: structured_call batch_2 answered by google_genai:gemini-2.5-flash in 5.8s
+19:47:30 NODE    analyse_batch
+19:47:30 NODE    analyse_batch
+19:47:30 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:30 INFO    scout.llm: structured_call batch_1 answered by google_genai:gemini-2.5-flash in 5.9s
+19:47:30 NODE    analyse_batch
+19:47:30 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:30 INFO    scout.llm: structured_call batch_5 answered by google_genai:gemini-2.5-flash in 6.6s
+19:47:30 NODE    analyse_batch
+19:47:32 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:32 INFO    scout.llm: structured_call batch_4 answered by google_genai:gemini-2.5-flash in 7.8s
+19:47:32 NODE    analyse_batch
+19:47:32 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:32 INFO    scout.llm: structured_call batch_3 answered by google_genai:gemini-2.5-flash in 8.5s
+19:47:32 NODE    analyse_batch
+19:47:37 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:37 INFO    scout.llm: structured_call batch_0 answered by google_genai:gemini-2.5-flash in 13.4s
+19:47:37 NODE    analyse_batch
+19:47:37 NODE    merge_analysis
+19:47:37 NODE    compute_facts
+19:47:37 INFO    google_genai.models: AFC is enabled with max remote calls: 10.
+19:47:39 INFO    httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+19:47:39 INFO    scout.llm: structured_call write_brief answered by google_genai:gemini-2.5-flash in 1.7s
+19:47:39 NODE    write_brief
+19:47:39 NODE    finalize
+19:47:39 NODE    save_preferences

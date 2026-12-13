@@ -1,0 +1,108 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13T14:16:55.821733Z",
+  "summary": "There is moderate demand with 41 relevant job postings from a distinct set of 36 employers. Pay data is insufficient as only 10% of listings disclose compensation. The hiring outlook is favourable due to steady employer activity and fresh postings.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "There are 41 relevant job postings within the 30 days window.",
+      "confidence": "Medium",
+      "confidence_reason": "41 relevant postings (15-49)",
+      "supporting_postings": 41,
+      "evidence_posting_ids": [
+        "6002220974",
+        "6002218969",
+        "6001429083",
+        "6000814523",
+        "6000805333"
+      ]
+    },
+    {
+      "dimension": "compensation",
+      "finding": "Pay data is insufficient as only 10% of postings disclose compensation.",
+      "confidence": "Low",
+      "confidence_reason": "only 4 postings disclose pay",
+      "supporting_postings": 4,
+      "evidence_posting_ids": [
+        "5997996462",
+        "5987233012",
+        "5967974292",
+        "5964494066"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "Business intelligence is the most requested skill appearing in 10% of listings.",
+      "confidence": "Low",
+      "confidence_reason": "4 of 41 analysed postings mention it; directional",
+      "supporting_postings": 4,
+      "evidence_posting_ids": [
+        "6002220974",
+        "5988869393",
+        "5988869388",
+        "5982300432"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "min": null,
+      "max": null,
+      "currency": "INR",
+      "period": "annual",
+      "basis": "insufficient data"
+    },
+    "top_skills": [
+      "Business intelligence",
+      "Data Analysis",
+      "AI",
+      "Data Modeling",
+      "SQL",
+      "Application Development",
+      "Data Warehousing",
+      "Power BI"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Favourable",
+    "reason": "Moderate demand from a distinct set of 36 employers."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "plan_review": null,
+    "search_attempts": [
+      {
+        "attempt": 0,
+        "plan_summary": "Data Analyst / Senior Data Analyst / Junior Data Analyst / Data Analytics Specialist in Bangalore, last 30 days, target 300",
+        "tool_calls": 7,
+        "fetched": 228,
+        "new_unique": 111,
+        "title_filter_dropped": 84,
+        "per_title": {
+          "Data Analyst": 200,
+          "Senior Data Analyst": 18,
+          "Junior Data Analyst": 3,
+          "Data Analytics Specialist": 7
+        }
+      }
+    ],
+    "retries_used": 0,
+    "insufficient_data": false,
+    "postings_fetched": 228,
+    "duplicates_removed": 33,
+    "postings_analysed": 111,
+    "date_range": "last 30 days (2026-11-13 to 2026-12-13)",
+    "assumptions": [
+      "Adzuna returns ~500-char description snippets, so skill counts are lower bounds.",
+      "Only 4 of 41 postings disclose pay; Adzuna-estimated salaries excluded; no salary band given."
+    ],
+    "errors": [
+      "Ignored exclude keywords (Engineer, Scientist, Business): request was not clarified."
+    ],
+    "rule_outlook": "Favourable: moderate demand from a limited set of employers",
+    "data_source": "Adzuna job search API",
+    "model": "google_genai:gemini-2.5-flash (fallback: groq:openai/gpt-oss-120b)"
+  }
+}
