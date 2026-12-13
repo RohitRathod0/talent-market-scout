@@ -1,0 +1,152 @@
+import re
+
+import pytest
+
+from conftest import load_fixture
+from scout.analysis.number_guard import check
+from scout.nodes.brief import compute_facts, finalize, write_brief
+from scout.schemas import (
+    BriefDraft,
+    HiringRequest,
+    InsightDraft,
+    MarketBrief,
+    Posting,
+    PostingExtraction,
+    SearchPlan,
+)
+
+REQ = HiringRequest(raw_text="Data Analyst, Bangalore", role="Data Analyst", location="Bangalore", country_code="in")
+PLAN = SearchPlan(title_variants=["Data Analyst"], where="Bangalore", country_code="in", max_days_old=30,
+                  target_postings=150)
+SKILLS = ["SQL", "Excel", "Power BI", "Tableau", "Python", "Postgres", "PostgreSQL"]
+
+
+def base_state(n=450):
+    postings = [Posting.model_validate(d) for d in load_fixture("postings_450.json")[:n]]
+    ext = [PostingExtraction(posting_id=p.id, is_relevant=(i % 10 != 0),
+                             skills=[s for s in SKILLS if s.lower() in p.description.lower()])
+           for i, p in enumerate(postings)]
+    return {
+        "raw_request": REQ.raw_text, "request": REQ, "plan": PLAN, "postings": postings,
+        "raw_postings": postings, "duplicates_removed": 12, "batch_results": ext, "n_analysed": len(postings),
+        "attempt": 0, "qa_log": [], "assumptions": [], "errors": [],
+    }
+
+
+def merge(state, update):
+    for k, v in update.items():
+        state[k] = state.get(k, []) + v if k in ("assumptions", "errors") else v
+    return state
+
+
+def good_draft(f):
+    return BriefDraft(
+        summary=f"There are {f['demand.n_relevant']} relevant postings and median pay is {f['comp.median']}. "
+                f"Demand is broad.",
+        insights=[
+            InsightDraft(dimension="demand", fact_key="demand.n_relevant",
+                         finding=f"{f['demand.n_relevant']} relevant postings in the last {f['demand.window_days']}."),
+            InsightDraft(dimension="demand", fact_key="demand.distinct_employers",
+                         finding=f"{f['demand.distinct_employers']} employers are hiring."),
+            InsightDraft(dimension="compensation", fact_key="comp.median",
+                         finding=f"Median pay is {f['comp.median']}, middle half {f['comp.band']}."),
+            InsightDraft(dimension="skills", fact_key="skills.top.0",
+                         finding=f"{f['skills.top.0']} appears in {f['skills.top.0.share']} of postings."),
+            InsightDraft(dimension="skills", fact_key="skills.top.99", finding="Made-up key."),
+        ],
+        recommended_title="Data Analyst",
+        lead_skills=[f["skills.top.0"], f["skills.top.1"], "Underwater Basket Weaving"],
+        outlook_label="Competitive",
+        outlook_reason=f"{f['demand.distinct_employers']} employers compete for talent.",
+    )
+
+
+@pytest.fixture
+def state_with_facts(fake_models):
+    s = base_state()
+    return merge(s, compute_facts(s))
+
+
+def run_brief(state):
+    merge(state, write_brief(state))
+    merge(state, finalize(state))
+    return state
+
+
+def prose_sections(md: str) -> str:
+    """Summary, outlook, recommendations, top skills and the insight findings: everything the model wrote
+    or that is derived from facts. Run notes hold run metadata (dates, thresholds) and are excluded."""
+    keep = []
+    for name in ("Summary", "Hiring outlook", "Recommendations"):
+        m = re.search(rf"## {name}\n(.*?)(?=\n## )", md, re.S)
+        keep.append(m.group(1))
+    insights = re.search(r"## Insights\n(.*?)(?=\n## )", md, re.S).group(1)
+    for row in insights.splitlines()[3:]:
+        cells = [c.strip() for c in row.strip("|").split("|")]
+        if len(cells) >= 4:
+            keep += [cells[0], cells[3]]
+    return "\n".join(keep)
+
+
+def test_brief_numbers_all_trace_to_facts(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    primary.queue(BriefDraft, good_draft(s["facts"].formatted))
+    run_brief(s)
+    md = s["brief_markdown"]
+    assert check(prose_sections(md), s["facts"]) == []
+    for section in ("## Summary", "## Hiring outlook", "## Insights", "## Recommendations", "## Run notes"):
+        assert section in md
+    assert "## Evidence" in md
+
+
+def test_insights_confidence_and_support(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    primary.queue(BriefDraft, good_draft(s["facts"].formatted))
+    brief: MarketBrief = run_brief(s)["brief"]
+    assert len(brief.insights) == 4  # the unknown fact_key was dropped
+    assert any("unknown fact" in e for e in brief.run_notes.errors)
+    for i in brief.insights:
+        assert i.confidence in ("High", "Medium", "Low") and i.confidence_reason
+        assert i.supporting_postings > 0 and i.evidence_posting_ids
+    assert brief.recommendations.top_skills == [s["facts"].skills.top_skills[0].skill,
+                                                s["facts"].skills.top_skills[1].skill]
+    assert brief.recommendations.salary_band.min == s["facts"].comp.p25
+    assert brief.run_notes.rule_outlook
+    assert MarketBrief.model_validate_json(brief.model_dump_json()) == brief
+
+
+def test_invented_numbers_are_reasked_then_repaired(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    bad = good_draft(s["facts"].formatted)
+    real = {int(v[:-1]) for v in s["facts"].formatted.values() if re.fullmatch(r"\d+%", v)}
+    fake_pct = next(p for p in range(97, 0, -1) if not {p - 1, p, p + 1} & real)
+    bad.summary = f"Demand grew {fake_pct}% this quarter. " + bad.summary
+    bad.insights[2].finding = "Median pay is ₹99 LPA."
+    primary.queue(BriefDraft, bad, bad.model_copy(deep=True))  # the fix attempt repeats the mistakes
+    run_brief(s)
+    brief = s["brief"]
+    assert primary.count("BriefDraft") == 2
+    assert f"{fake_pct}%" not in brief.summary and "₹99" not in s["brief_markdown"]
+    assert any("Number guard" in e for e in brief.run_notes.errors)
+    assert check(prose_sections(s["brief_markdown"]), s["facts"]) == []
+
+
+def test_writer_failure_uses_template(state_with_facts):
+    s = state_with_facts  # nothing scripted: writer fails
+    brief = run_brief(s)["brief"]
+    assert {i.dimension for i in brief.insights} == {"demand", "compensation", "skills"}
+    assert any("code template" in e for e in brief.run_notes.errors)
+    assert check(prose_sections(s["brief_markdown"]), s["facts"]) == []
+
+
+def test_no_data_brief_is_low_confidence(fake_models):
+    s = base_state(0)
+    merge(s, compute_facts(s))
+    brief = run_brief(s)["brief"]
+    assert all(i.confidence == "Low" and i.supporting_postings == 0 for i in brief.insights)
+    assert brief.recommendations.salary_band.basis == "insufficient data"
+    assert "No relevant postings" in brief.summary
+    assert fake_models[0].count("BriefDraft") == 0

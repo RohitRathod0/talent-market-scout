@@ -14,6 +14,7 @@ from langgraph.graph.message import add_messages
 
 from scout.schemas import (
     QA,
+    BriefDraft,
     ClarityAssessment,
     FactsSheet,
     HiringRequest,
@@ -56,6 +57,7 @@ class ScoutState(TypedDict, total=False):
     relevant_ids            Posting ids judged relevant after merge_analysis.
     n_analysed              Number of postings that went through LLM analysis.
     facts                   ``FactsSheet``: every number the brief may use, computed in code.
+    draft                   The writer model's ``BriefDraft`` (prose only), after the number guard.
     brief                   Final ``MarketBrief`` assembled in code.
     brief_markdown          ``brief`` rendered as Markdown.
     assumptions             Assumptions made along the way (defaults, conversions, widening), appended.
@@ -84,6 +86,7 @@ class ScoutState(TypedDict, total=False):
     relevant_ids: list[str]
     n_analysed: int
     facts: FactsSheet
+    draft: BriefDraft
     brief: MarketBrief
     brief_markdown: str
     assumptions: Annotated[list[str], operator.add]
