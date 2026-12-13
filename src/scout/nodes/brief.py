@@ -29,6 +29,20 @@ from scout.schemas import (
 from scout.state import ScoutState
 
 DIMENSIONS = ("demand", "compensation", "skills")
+ADZUNA_SNIPPET_NOTE = "Adzuna returns ~500-char description snippets, so skill counts are lower bounds."
+
+
+def data_limit_notes(facts: FactsSheet, data_source: str) -> list[str]:
+    """Limits of the data source, always stated in run notes (no new behaviour, just honesty)."""
+    notes = []
+    if data_source.lower().startswith("adzuna"):
+        notes.append(ADZUNA_SNIPPET_NOTE)
+    if facts.comp.n_with_pay < config.MIN_SALARY_SAMPLES:
+        notes.append(
+            f"Only {facts.comp.n_with_pay} of {facts.demand.n_relevant} postings disclose pay; "
+            "Adzuna-estimated salaries excluded; no salary band given."
+        )
+    return notes
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -236,7 +250,7 @@ def finalize(state: ScoutState) -> dict:
         duplicates_removed=state.get("duplicates_removed", 0),
         postings_analysed=state.get("n_analysed", 0),
         date_range=f"last {window} days ({today - timedelta(days=window)} to {today})",
-        assumptions=_unique(state.get("assumptions", [])),
+        assumptions=_unique(state.get("assumptions", []) + data_limit_notes(facts, RunNotes().data_source)),
         errors=_unique(state.get("errors", []) + errors),
         rule_outlook=f"{rule_label}: {signals['rule']}",
         model=llm.model_label(),

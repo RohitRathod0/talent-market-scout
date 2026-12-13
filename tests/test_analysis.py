@@ -91,7 +91,7 @@ def test_salary_none_is_insufficient():
     postings = [P(str(i)) for i in range(10)]
     facts, assumptions = compensation_facts(postings, {}, "INR", "INR")
     assert facts.n_with_pay == 0 and facts.median is None and facts.p25 is None
-    assert any("no median" in a for a in assumptions)
+    assert not any("disclose pay" in a for a in assumptions)  # stated once, by finalize
 
 
 def test_salary_currency_conversion_and_inr_periods():

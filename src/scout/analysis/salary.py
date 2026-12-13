@@ -162,8 +162,5 @@ def compensation_facts(
         assumptions.append(f"{n_outliers} pay outliers outside 0.2x-5x the median were dropped.")
     if n_unknown_ccy:
         assumptions.append(f"{n_unknown_ccy} pay values in an unrecognised currency were ignored.")
-    if n < config.MIN_SALARY_SAMPLES:
-        assumptions.append(
-            f"Fewer than {config.MIN_SALARY_SAMPLES} postings disclosed pay, so no median or band is reported."
-        )
+    # The "too few postings disclose pay" note is added by finalize, next to the other data-source limits.
     return facts, assumptions

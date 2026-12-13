@@ -150,3 +150,31 @@ def test_no_data_brief_is_low_confidence(fake_models):
     assert brief.recommendations.salary_band.basis == "insufficient data"
     assert "No relevant postings" in brief.summary
     assert fake_models[0].count("BriefDraft") == 0
+
+
+def test_data_limit_notes_always_present(state_with_facts, fake_models):
+    from scout.nodes.brief import ADZUNA_SNIPPET_NOTE
+
+    primary, _ = fake_models
+    s = state_with_facts
+    primary.queue(BriefDraft, good_draft(s["facts"].formatted))
+    notes = run_brief(s)["brief"].run_notes.assumptions
+    assert ADZUNA_SNIPPET_NOTE in notes
+    assert s["facts"].comp.n_with_pay >= 5
+    assert not any("disclose pay" in a for a in notes)  # enough pay data: no pay note
+
+
+def test_pay_note_when_too_few_disclose(fake_models):
+    from scout.nodes.brief import ADZUNA_SNIPPET_NOTE
+
+    s = base_state(30)
+    for p in s["postings"][3:]:
+        p.salary_min = p.salary_max = None
+    merge(s, compute_facts(s))
+    n_rel = s["facts"].demand.n_relevant
+    n_pay = s["facts"].comp.n_with_pay
+    assert n_pay < 5
+    notes = run_brief(s)["brief"].run_notes.assumptions
+    assert f"Only {n_pay} of {n_rel} postings disclose pay; Adzuna-estimated salaries excluded; no salary band given." in notes
+    assert notes.count(ADZUNA_SNIPPET_NOTE) == 1
+    assert "Adzuna returns ~500-char description snippets" in s["brief_markdown"]
