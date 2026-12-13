@@ -10,9 +10,12 @@
     "salary_max": 178350.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "hybrid",
-    "skills": [],
+    "skills": [
+      "data solutions"
+    ],
     "pay_in_text": null
   },
   {
@@ -26,11 +29,12 @@
     "salary_max": 121083.08,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "junior",
     "work_mode": "unknown",
     "skills": [
-      "AI tools",
-      "SaaS"
+      "SaaS",
+      "AI tools"
     ],
     "pay_in_text": null
   },
@@ -45,6 +49,7 @@
     "salary_max": 150495.16,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [
@@ -64,6 +69,7 @@
     "salary_max": 114000.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -80,9 +86,13 @@
     "salary_max": 141244.5,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "anti-tamper",
+      "security clearance"
+    ],
     "pay_in_text": null
   },
   {
@@ -96,10 +106,11 @@
     "salary_max": 267110.22,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "NVIDIA AI",
+      "AI software",
       "generative AI",
       "large language models"
     ],
@@ -116,10 +127,11 @@
     "salary_max": 133983.81,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Oracle Cloud Infrastructure"
+      "cloud services"
     ],
     "pay_in_text": null
   },
@@ -134,11 +146,13 @@
     "salary_max": 209600.44,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "GPU",
-      "artificial intelligence"
+      "AI compute",
+      "infrastructure",
+      "platforms"
     ],
     "pay_in_text": null
   },
@@ -153,9 +167,13 @@
     "salary_max": 224601.83,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "AI",
+      "processors"
+    ],
     "pay_in_text": null
   },
   {
@@ -169,9 +187,13 @@
     "salary_max": 104997.74,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "semiconductor test technology",
+      "software solutions"
+    ],
     "pay_in_text": null
   },
   {
@@ -185,11 +207,12 @@
     "salary_max": 247359.06,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "GPU",
-      "Compiler"
+      "compiler"
     ],
     "pay_in_text": null
   },
@@ -204,9 +227,12 @@
     "salary_max": 102300.45,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "AI"
+    ],
     "pay_in_text": null
   },
   {
@@ -220,9 +246,13 @@
     "salary_max": 131926.1,
     "salary_is_predicted": true,
     "relevant": false,
-    "seniority": "unknown",
+    "relevance_source": "llm",
+    "seniority": "mid",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "anti-tamper",
+      "security clearance"
+    ],
     "pay_in_text": null
   },
   {
@@ -236,10 +266,12 @@
     "salary_max": 194400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [
-      "mobile development"
+      "mobile development",
+      "logistics systems"
     ],
     "pay_in_text": null
   },
@@ -253,13 +285,15 @@
     "salary_min": 163000.0,
     "salary_max": 200000.0,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
       "ETL pipelines",
       "backend services",
-      "cloud workflows"
+      "cloud workflows",
+      "system design"
     ],
     "pay_in_text": null
   },
@@ -274,9 +308,11 @@
     "salary_max": 196724.02,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
+      "Full Stack",
       "Kubernetes",
       "APIs",
       "Trino",
@@ -296,9 +332,14 @@
     "salary_max": 200000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "infrastructure",
+      "cloud-based systems",
+      "on-prem systems"
+    ],
     "pay_in_text": null
   },
   {
@@ -312,9 +353,13 @@
     "salary_max": 127700.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "civil engineering",
+      "structural engineering"
+    ],
     "pay_in_text": null
   },
   {
@@ -328,9 +373,14 @@
     "salary_max": 184800.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "data center design",
+      "network switch",
+      "power system"
+    ],
     "pay_in_text": null
   },
   {
@@ -344,9 +394,13 @@
     "salary_max": 137702.05,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "Product Management",
+      "Customer Support"
+    ],
     "pay_in_text": null
   },
   {
@@ -360,10 +414,13 @@
     "salary_max": 98156.65,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Java"
+      "Java",
+      "automated test scripts",
+      "architectural diagrams"
     ],
     "pay_in_text": null
   },
@@ -378,11 +435,13 @@
     "salary_max": 186874.25,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
       "Salesforce",
-      "APEX"
+      "APEX",
+      "enterprise applications"
     ],
     "pay_in_text": null
   },
@@ -397,14 +456,15 @@
     "salary_max": 127000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "junior",
     "work_mode": "remote",
     "skills": [
       "SQL",
       "Python",
+      "cloud",
       "Spark",
-      "Cloud",
-      "HackerRank"
+      "full-stack"
     ],
     "pay_in_text": null
   },
@@ -419,6 +479,7 @@
     "salary_max": 176800.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "onsite",
     "skills": [
@@ -437,9 +498,13 @@
     "salary_max": 101848.28,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "hybrid",
-    "skills": [],
+    "skills": [
+      "project management",
+      "IT program management"
+    ],
     "pay_in_text": null
   },
   {
@@ -453,11 +518,13 @@
     "salary_max": 100000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [
       "Microsoft Power Platform",
-      "Power Apps"
+      "Power Apps",
+      "web-based JMS"
     ],
     "pay_in_text": null
   },
@@ -471,10 +538,13 @@
     "salary_min": 191399.64,
     "salary_max": 191399.64,
     "salary_is_predicted": true,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "cloud infrastructure"
+    ],
     "pay_in_text": null
   },
   {
@@ -488,10 +558,13 @@
     "salary_max": 90183.2,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Java"
+      "Java",
+      "automated test scripts",
+      "architectural documentation"
     ],
     "pay_in_text": null
   },
@@ -506,10 +579,13 @@
     "salary_max": 218679.3,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
-      "AI"
+      "AI platforms",
+      "application architecture",
+      "cloud infrastructure"
     ],
     "pay_in_text": null
   },
@@ -524,11 +600,14 @@
     "salary_max": 275098.16,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
-      "Kubernetes",
-      "generative AI"
+      "platform engineering",
+      "generative AI",
+      "cloud-native",
+      "Kubernetes"
     ],
     "pay_in_text": null
   },
@@ -543,9 +622,15 @@
     "salary_max": 277528.25,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "distributed systems",
+      "data plane platforms",
+      "load-shedding",
+      "throttling"
+    ],
     "pay_in_text": null
   },
   {
@@ -559,9 +644,14 @@
     "salary_max": 264056.72,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "lead",
+    "relevance_source": "llm",
+    "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "distributed systems",
+      "data plane platforms",
+      "replication"
+    ],
     "pay_in_text": null
   },
   {
@@ -575,10 +665,13 @@
     "salary_max": 133547.14,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "SDKs"
+      "SDKs",
+      "integration frameworks",
+      "distributed services"
     ],
     "pay_in_text": null
   },
@@ -593,9 +686,15 @@
     "salary_max": 197724.83,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "lead",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "platform engineering",
+      "cloud infrastructure",
+      "distributed systems",
+      "healthcare workflow"
+    ],
     "pay_in_text": null
   },
   {
@@ -609,9 +708,13 @@
     "salary_max": 242481.5,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "cloud infrastructure",
+      "Cross Domain Solutions"
+    ],
     "pay_in_text": null
   },
   {
@@ -624,10 +727,13 @@
     "salary_min": 211215.75,
     "salary_max": 211215.75,
     "salary_is_predicted": true,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "cloud infrastructure"
+    ],
     "pay_in_text": null
   },
   {
@@ -641,10 +747,14 @@
     "salary_max": 233619.56,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Confluent"
+      "Confluent",
+      "Product Security",
+      "Access Management",
+      "cloud-native"
     ],
     "pay_in_text": null
   },
@@ -659,11 +769,13 @@
     "salary_max": 217039.39,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "hybrid cloud",
+      "ML",
       "AI",
+      "hybrid cloud",
       "Red Hat"
     ],
     "pay_in_text": null
@@ -679,13 +791,15 @@
     "salary_max": 201022.69,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "React",
       "Node.js",
       "PostgreSQL",
-      "Kafka"
+      "Kafka",
+      "Full Stack"
     ],
     "pay_in_text": null
   },
@@ -700,9 +814,13 @@
     "salary_max": 199948.34,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "mid",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "Data Security",
+      "Supply Chain"
+    ],
     "pay_in_text": null
   },
   {
@@ -716,6 +834,7 @@
     "salary_max": 124954.08,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "junior",
     "work_mode": "unknown",
     "skills": [
@@ -735,6 +854,7 @@
     "salary_max": 97401.23,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "remote",
     "skills": [
@@ -758,11 +878,12 @@
     "salary_max": 156676.56,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "mid",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "Generative AI",
-      "analytics"
+      "advanced analytics"
     ],
     "pay_in_text": null
   },
@@ -777,10 +898,12 @@
     "salary_max": 156086.58,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [
-      ".NET"
+      ".NET",
+      "Testing"
     ],
     "pay_in_text": null
   },
@@ -795,6 +918,7 @@
     "salary_max": 205587.36,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [
@@ -813,11 +937,13 @@
     "salary_max": 130221.59,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "mid",
+    "relevance_source": "llm",
+    "seniority": "unknown",
     "work_mode": "onsite",
     "skills": [
       "Java",
-      "Python"
+      "Python",
+      "Backend Development"
     ],
     "pay_in_text": null
   },
@@ -832,10 +958,11 @@
     "salary_max": 89483.43,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "remote",
     "skills": [
-      "AI solutions"
+      "AI Solutions"
     ],
     "pay_in_text": {
       "min": 130000.0,
@@ -855,12 +982,12 @@
     "salary_max": 165656.81,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "unknown",
+    "relevance_source": "llm",
+    "seniority": "lead",
     "work_mode": "remote",
     "skills": [
-      "Dashboard Framework",
-      "data visualization",
-      "analytics"
+      "Data Visualization",
+      "Analytics"
     ],
     "pay_in_text": null
   },
@@ -875,9 +1002,11 @@
     "salary_max": 172446.16,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
+      "Software Architecture",
       "SDLC"
     ],
     "pay_in_text": null
@@ -893,10 +1022,11 @@
     "salary_max": 227400.0,
     "salary_is_predicted": false,
     "relevant": true,
-    "seniority": "senior",
+    "relevance_source": "llm",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "embedded software"
+      "Embedded Software"
     ],
     "pay_in_text": null
   },
@@ -911,11 +1041,10 @@
     "salary_max": 73067.34,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "telecom"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -929,6 +1058,7 @@
     "salary_max": 110834.27,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -937,7 +1067,7 @@
       "Spring",
       "REST",
       "SOAP",
-      "SQL"
+      "Relational Databases"
     ],
     "pay_in_text": null
   },
@@ -952,6 +1082,7 @@
     "salary_max": 148300.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
@@ -970,16 +1101,16 @@
     "salary_min": 133300.0,
     "salary_max": 180300.0,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
-    "work_mode": "onsite",
+    "work_mode": "unknown",
     "skills": [
-      "Quality Assurance",
-      "automation testing",
       "Java",
       "Python",
       "JavaScript",
-      "CI/CD"
+      "CI/CD",
+      "Quality Assurance"
     ],
     "pay_in_text": null
   },
@@ -993,12 +1124,13 @@
     "salary_min": 106700.0,
     "salary_max": 133400.0,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [
-      "sustaining engineering",
-      "troubleshooting"
+      "Sustaining Engineering",
+      "Troubleshooting"
     ],
     "pay_in_text": null
   },
@@ -1013,10 +1145,11 @@
     "salary_max": 158999.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [
-      "software architecture",
+      "Software Architecture",
       "QA"
     ],
     "pay_in_text": null
@@ -1031,12 +1164,13 @@
     "salary_min": 140500.0,
     "salary_max": 236826.0,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
-    "work_mode": "onsite",
+    "work_mode": "unknown",
     "skills": [
-      "identity security",
-      "zero-standing privilege"
+      "Identity Security",
+      "AI-powered platform"
     ],
     "pay_in_text": null
   },
@@ -1051,14 +1185,15 @@
     "salary_max": 218400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
       "Next.js",
       "TypeScript",
       "Python",
-      "LLM",
-      "Generative AI"
+      "Generative AI",
+      "LLM"
     ],
     "pay_in_text": null
   },
@@ -1073,11 +1208,13 @@
     "salary_max": 194400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "reporting software",
-      "AI"
+      "Agentic AI",
+      "Data Science",
+      "Reporting Software"
     ],
     "pay_in_text": null
   },
@@ -1092,11 +1229,12 @@
     "salary_max": 222400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
-    "work_mode": "remote",
+    "work_mode": "unknown",
     "skills": [
-      "SSO",
-      "identity lifecycle management"
+      "Identity Lifecycle Management",
+      "SSO"
     ],
     "pay_in_text": null
   },
@@ -1111,12 +1249,10 @@
     "salary_max": 195180.44,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "SonarQube",
-      "code governance"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -1130,11 +1266,12 @@
     "salary_max": 122698.5,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "embedded software",
-      "real-time audio algorithms"
+      "Real-time audio algorithms",
+      "Embedded Systems"
     ],
     "pay_in_text": null
   },
@@ -1149,10 +1286,12 @@
     "salary_max": 146641.23,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "senior",
+    "relevance_source": "title_match",
+    "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
-      "Agile"
+      "Agile",
+      "Software Development"
     ],
     "pay_in_text": null
   },
@@ -1161,17 +1300,19 @@
     "title": "Software Development Engineer, Workshop Studio",
     "company": "Workshop Studio ",
     "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/land/ad/6001190820?se=FFgW4__28RGmspHal_Tz0Q&v=11FE1CA2582CCD1A0BA0B5B869F8FEC3ACF6D129",
+    "url": "https://www.adzuna.com/land/ad/6001190820?se=Zg2U5f_28RGtX7yeciEipw&v=11FE1CA2582CCD1A0BA0B5B869F8FEC3ACF6D129",
     "created": "2026-12-12T07:55:59+00:00",
     "salary_min": 143700.0,
     "salary_max": 194400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
       "AWS",
-      "cloud infrastructure"
+      "Infrastructure",
+      "Content Catalog Service"
     ],
     "pay_in_text": null
   },
@@ -1186,11 +1327,12 @@
     "salary_max": 209500.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "Cloud Infrastructure",
-      "security"
+      "Core Infrastructure"
     ],
     "pay_in_text": null
   },
@@ -1204,12 +1346,13 @@
     "salary_min": 88156.04,
     "salary_max": 88156.04,
     "salary_is_predicted": true,
-    "relevant": false,
-    "seniority": "senior",
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
-      "digital banking",
-      "financial technology"
+      "Financial Technology",
+      "Digital Banking"
     ],
     "pay_in_text": null
   },
@@ -1224,10 +1367,11 @@
     "salary_max": 214700.0,
     "salary_is_predicted": false,
     "relevant": true,
-    "seniority": "mid",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "payments technology"
+      "Payments Technology"
     ],
     "pay_in_text": null
   },
@@ -1242,12 +1386,13 @@
     "salary_max": 145007.75,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "mid",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "AI-driven threat detection",
-      "cloud security",
-      "SaaS"
+      "Multi-cloud",
+      "Attack Signal Intelligence"
     ],
     "pay_in_text": null
   },
@@ -1262,7 +1407,8 @@
     "salary_max": 227400.0,
     "salary_is_predicted": false,
     "relevant": true,
-    "seniority": "senior",
+    "relevance_source": "llm",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
       "Agentic AI"
@@ -1280,11 +1426,12 @@
     "salary_max": 117724.75,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
       "Agentic Platform",
-      "options trading"
+      "Investment Tech"
     ],
     "pay_in_text": null
   },
@@ -1299,6 +1446,7 @@
     "salary_max": 234000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -1317,10 +1465,11 @@
     "salary_max": 194400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "audio advertising tech"
+      "Audio Advertising Tech"
     ],
     "pay_in_text": null
   },
@@ -1335,11 +1484,12 @@
     "salary_max": 135504.11,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "mid",
-    "work_mode": "onsite",
+    "relevance_source": "title_match",
+    "seniority": "lead",
+    "work_mode": "unknown",
     "skills": [
       "Terraform",
-      "AWS",
+      "Amazon Web Services (AWS)",
       "Enterprise Infrastructure"
     ],
     "pay_in_text": null
@@ -1355,11 +1505,13 @@
     "salary_max": 135462.62,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Autonomous Endpoint Management",
-      "Ivanti Neurons"
+      "Full-Stack",
+      "Ivanti Neurons",
+      "Endpoint Management"
     ],
     "pay_in_text": null
   },
@@ -1374,12 +1526,12 @@
     "salary_max": 138061.42,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "onsite",
     "skills": [
       "React",
-      "Frontend",
-      "JavaScript"
+      "Frontend Web Development"
     ],
     "pay_in_text": null
   },
@@ -1394,11 +1546,12 @@
     "salary_max": 142290.4,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "CPU performance",
-      "hardware"
+      "CPU Performance",
+      "Hardware"
     ],
     "pay_in_text": null
   },
@@ -1413,11 +1566,12 @@
     "salary_max": 210909.39,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "mid",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "Generative AI",
-      "analytics"
+      "Advanced Analytics"
     ],
     "pay_in_text": null
   },
@@ -1432,15 +1586,17 @@
     "salary_max": 120000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "remote",
     "skills": [
       ".NET",
       "C#",
-      "SQL Server",
-      "T-SQL",
+      "SQL",
       ".NET Core",
       "ASP.NET Core",
+      "SQL Server",
+      "T-SQL",
       "Entity Framework"
     ],
     "pay_in_text": {
@@ -1461,12 +1617,13 @@
     "salary_max": 242000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Infrastructure Solutions",
       "AI Platforms",
-      "Rack Scale Infrastructure"
+      "Rack Scale Infrastructure",
+      "Hardware and Software Integration"
     ],
     "pay_in_text": null
   },
@@ -1480,13 +1637,14 @@
     "salary_min": 113263.81,
     "salary_max": 113263.81,
     "salary_is_predicted": true,
-    "relevant": false,
-    "seniority": "senior",
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
-      "ATE",
-      "Automated Test Equipment",
-      "semiconductor products"
+      "Automated Test Equipment (ATE)",
+      "Analog and Mixed-Signal Products",
+      "Power Management ICs"
     ],
     "pay_in_text": null
   },
@@ -1501,6 +1659,7 @@
     "salary_max": 62158.16,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
@@ -1509,7 +1668,10 @@
       "4G LTE",
       "5G NR",
       "5G Advanced",
-      "Linux"
+      "Linux",
+      "Layer 1",
+      "Layer 2",
+      "Layer 3"
     ],
     "pay_in_text": null
   },
@@ -1524,6 +1686,7 @@
     "salary_max": 215174.66,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -1540,10 +1703,11 @@
     "salary_max": 136938.7,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
-      "Java",
+      "Core Java",
       "Spring Boot",
       "microservices",
       "React",
@@ -1568,12 +1732,13 @@
     "salary_max": 64283.62,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "junior",
     "work_mode": "unknown",
     "skills": [
-      "OnBase",
       "Computer Science",
-      "Information Systems"
+      "Information Systems",
+      "OnBase"
     ],
     "pay_in_text": null
   },
@@ -1588,6 +1753,7 @@
     "salary_max": 148741.12,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -1606,6 +1772,7 @@
     "salary_max": 131667.92,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [],
@@ -1622,11 +1789,12 @@
     "salary_max": 250207.08,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
       "RoCE",
-      "Ethernet switching",
+      "Ethernet",
       "routing"
     ],
     "pay_in_text": null
@@ -1642,6 +1810,7 @@
     "salary_max": 281713.25,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [
@@ -1661,6 +1830,7 @@
     "salary_max": 161565.25,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -1677,7 +1847,8 @@
     "salary_max": 190211.4,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "senior",
+    "relevance_source": "title_match",
+    "seniority": "mid",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -1693,11 +1864,11 @@
     "salary_max": 159448.3,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Microsoft SQL Server",
-      "Nutanix Database Service"
+      "Microsoft SQL Server"
     ],
     "pay_in_text": null
   },
@@ -1712,6 +1883,7 @@
     "salary_max": 90654.61,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "junior",
     "work_mode": "remote",
     "skills": [],
@@ -1728,6 +1900,7 @@
     "salary_max": 126197.88,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [],
@@ -1744,6 +1917,7 @@
     "salary_max": 131424.3,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -1760,6 +1934,7 @@
     "salary_max": 131327.44,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "remote",
     "skills": [],
@@ -1776,6 +1951,7 @@
     "salary_max": 121740.41,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
@@ -1798,7 +1974,8 @@
     "salary_min": 188711.38,
     "salary_max": 188711.38,
     "salary_is_predicted": true,
-    "relevant": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "onsite",
     "skills": [],
@@ -1815,10 +1992,11 @@
     "salary_max": 119522.44,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "onsite",
     "skills": [
-      ".NET"
+      ".Net"
     ],
     "pay_in_text": null
   },
@@ -1833,6 +2011,7 @@
     "salary_max": 167468.6,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [
@@ -1851,6 +2030,7 @@
     "salary_max": 162457.05,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [],
@@ -1867,6 +2047,7 @@
     "salary_max": 119234.52,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "junior",
     "work_mode": "remote",
     "skills": [],
@@ -1883,6 +2064,7 @@
     "salary_max": 167277.38,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "remote",
     "skills": [],
@@ -1899,6 +2081,7 @@
     "salary_max": 272125.34,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "remote",
     "skills": [],
@@ -1915,6 +2098,7 @@
     "salary_max": 130034.7,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "hybrid",
     "skills": [
@@ -1933,6 +2117,7 @@
     "salary_max": 92350.45,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "junior",
     "work_mode": "unknown",
     "skills": [],
@@ -1949,11 +2134,10 @@
     "salary_max": 247000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "junior",
     "work_mode": "unknown",
-    "skills": [
-      "Networking"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -1967,6 +2151,7 @@
     "salary_max": 146794.88,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -1983,6 +2168,7 @@
     "salary_max": 146791.52,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -1999,6 +2185,7 @@
     "salary_max": 260000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2015,28 +2202,11 @@
     "salary_max": 207800.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "AWS"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5999513747",
-    "title": "Senior Staff Engineer, Mobile Platform",
-    "company": "Realtor.com",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5999513747",
-    "created": "2026-12-11T06:33:19+00:00",
-    "salary_min": 161819.67,
-    "salary_max": 161819.67,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "lead",
-    "work_mode": "unknown",
-    "skills": [
-      "Mobile Platform"
     ],
     "pay_in_text": null
   },
@@ -2051,12 +2221,11 @@
     "salary_max": 325223.34,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "GPUs",
-      "AI",
-      "HPC"
+      "GPUs"
     ],
     "pay_in_text": null
   },
@@ -2071,6 +2240,7 @@
     "salary_max": 180300.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -2080,7 +2250,6 @@
       "HTML",
       "DNS",
       "Java",
-      "Shell Scripts",
       "Linux"
     ],
     "pay_in_text": null
@@ -2096,6 +2265,7 @@
     "salary_max": 171700.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2112,6 +2282,7 @@
     "salary_max": 128320.85,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "junior",
     "work_mode": "unknown",
     "skills": [],
@@ -2128,6 +2299,7 @@
     "salary_max": 121594.32,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2144,6 +2316,7 @@
     "salary_max": 148500.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2160,6 +2333,7 @@
     "salary_max": 172000.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
@@ -2178,12 +2352,12 @@
     "salary_max": 220000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
       "iOS",
-      "Android",
-      "Mobile SDKs"
+      "Android"
     ],
     "pay_in_text": null
   },
@@ -2198,6 +2372,7 @@
     "salary_max": 243700.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2213,8 +2388,9 @@
     "salary_min": 163300.0,
     "salary_max": 261600.0,
     "salary_is_predicted": false,
-    "relevant": true,
-    "seniority": "senior",
+    "relevant": false,
+    "relevance_source": "llm",
+    "seniority": "lead",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -2230,6 +2406,7 @@
     "salary_max": 134400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2246,6 +2423,7 @@
     "salary_max": 213400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2262,7 +2440,8 @@
     "salary_max": 134400.0,
     "salary_is_predicted": false,
     "relevant": false,
-    "seniority": "junior",
+    "relevance_source": "llm",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -2278,6 +2457,7 @@
     "salary_max": 213400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2294,22 +2474,7 @@
     "salary_max": 173400.0,
     "salary_is_predicted": false,
     "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5999249425",
-    "title": "Sr. Director, Software Engineering - Client Engineering",
-    "company": "Visa",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5999249425",
-    "created": "2026-12-11T03:19:48+00:00",
-    "salary_min": 204000.0,
-    "salary_max": 420000.0,
-    "salary_is_predicted": false,
-    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2326,6 +2491,24 @@
     "salary_max": 314000.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [],
+    "pay_in_text": null
+  },
+  {
+    "id": "5999249425",
+    "title": "Sr. Director, Software Engineering - Client Engineering",
+    "company": "Visa",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5999249425",
+    "created": "2026-12-11T03:19:48+00:00",
+    "salary_min": 204000.0,
+    "salary_max": 420000.0,
+    "salary_is_predicted": false,
+    "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2342,11 +2525,11 @@
     "salary_max": 213400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      ".NET",
-      "AI"
+      ".NET"
     ],
     "pay_in_text": null
   },
@@ -2361,6 +2544,7 @@
     "salary_max": 157586.31,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2377,6 +2561,7 @@
     "salary_max": 183600.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2393,6 +2578,7 @@
     "salary_max": 191100.0,
     "salary_is_predicted": false,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2409,6 +2595,7 @@
     "salary_max": 277200.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "lead",
     "work_mode": "unknown",
     "skills": [],
@@ -2425,12 +2612,10 @@
     "salary_max": 210300.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Middleware Automation"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2444,11 +2629,10 @@
     "salary_max": 314000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Database Architecture"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2462,6 +2646,7 @@
     "salary_max": 160246.48,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2478,6 +2663,7 @@
     "salary_max": 118100.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2494,6 +2680,7 @@
     "salary_max": 245900.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2510,6 +2697,7 @@
     "salary_max": 213400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2526,11 +2714,10 @@
     "salary_max": 171800.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2544,6 +2731,7 @@
     "salary_max": 456976.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -2563,11 +2751,11 @@
     "salary_max": 213400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Java",
-      "AI"
+      "Java"
     ],
     "pay_in_text": null
   },
@@ -2582,6 +2770,7 @@
     "salary_max": 173400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2598,6 +2787,7 @@
     "salary_max": 173400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2614,6 +2804,7 @@
     "salary_max": 173400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -2632,11 +2823,10 @@
     "salary_max": 73762.57,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "remote",
-    "skills": [
-      "AI coding tools"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2650,6 +2840,7 @@
     "salary_max": 108557.73,
     "salary_is_predicted": true,
     "relevant": false,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2666,6 +2857,7 @@
     "salary_max": 194400.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
@@ -2682,12 +2874,11 @@
     "salary_max": 197263.0,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "C++",
-      "networking",
-      "security",
       "VPN"
     ],
     "pay_in_text": null
@@ -2703,6 +2894,7 @@
     "salary_max": 99406.36,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -2726,11 +2918,12 @@
     "salary_max": 126806.4,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
       "Google Cloud Platform",
-      "Enterprise Integration Hub"
+      "Enterprise Integration Hub (EIH)"
     ],
     "pay_in_text": null
   },
@@ -2745,6 +2938,7 @@
     "salary_max": 118645.02,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
@@ -2765,12 +2959,13 @@
     "salary_max": 117208.43,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
       "C#",
       ".NET",
-      "Windows desktop applications"
+      "Windows"
     ],
     "pay_in_text": null
   },
@@ -2785,6 +2980,7 @@
     "salary_max": 141840.33,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2801,6 +2997,7 @@
     "salary_max": 321408.94,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2817,11 +3014,11 @@
     "salary_max": 112314.24,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "remote",
     "skills": [
-      "Java",
-      "AVOD"
+      "Java"
     ],
     "pay_in_text": null
   },
@@ -2836,6 +3033,7 @@
     "salary_max": 170327.58,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [],
@@ -2852,6 +3050,7 @@
     "salary_max": 196667.17,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2868,6 +3067,7 @@
     "salary_max": 233979.2,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -2886,6 +3086,7 @@
     "salary_max": 100174.16,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "mid",
     "work_mode": "unknown",
     "skills": [],
@@ -2902,11 +3103,10 @@
     "salary_max": 180000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "FinTech"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2920,6 +3120,7 @@
     "salary_max": 143465.23,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -2936,12 +3137,10 @@
     "salary_max": 245000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Cloud-native"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2955,61 +3154,8 @@
     "salary_max": 162325.11,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "Cloud-native"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5995781700",
-    "title": "Staff Agentic AI Engineer, MTS 2",
-    "company": "eBay",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5995781700?se=FFgW4__28RGmspHal_Tz0Q&v=6FA01B39378C9CDC66C67BDEE2D05FF65C5EEDEE",
-    "created": "2026-12-09T04:31:18+00:00",
-    "salary_min": 136000.0,
-    "salary_max": 228600.0,
-    "salary_is_predicted": false,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5995633171",
-    "title": "Sr. Software Engineer",
-    "company": "Care.com",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5995633171",
-    "created": "2026-12-09T01:31:33+00:00",
-    "salary_min": 134734.81,
-    "salary_max": 134734.81,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5995393927",
-    "title": "Lead / Staff Full Stack Developer",
-    "company": "TekWissen LLC",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5995393927",
-    "created": "2026-12-08T23:05:40+00:00",
-    "salary_min": 126276.0,
-    "salary_max": 126276.0,
-    "salary_is_predicted": false,
-    "relevant": true,
-    "seniority": "lead",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -3025,6 +3171,7 @@
     "salary_max": 214760.73,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [],
@@ -3041,6 +3188,7 @@
     "salary_max": 104850.75,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "remote",
     "skills": [
@@ -3055,27 +3203,6 @@
     "pay_in_text": null
   },
   {
-    "id": "5994795629",
-    "title": "Senior Golang & Python Backend Engineer",
-    "company": "McAfee, Inc.",
-    "location": "Frisco, Collin County",
-    "url": "https://www.adzuna.com/details/5994795629",
-    "created": "2026-12-08T11:47:36+00:00",
-    "salary_min": 220701.08,
-    "salary_max": 220701.08,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "Golang",
-      "Python",
-      "Microservices",
-      "APIs"
-    ],
-    "pay_in_text": null
-  },
-  {
     "id": "5994795492",
     "title": "Senior Software Engineer",
     "company": "Lumen",
@@ -3086,6 +3213,7 @@
     "salary_max": 152076.12,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3102,6 +3230,7 @@
     "salary_max": 183193.03,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [
@@ -3121,6 +3250,7 @@
     "salary_max": 204903.08,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3137,48 +3267,10 @@
     "salary_max": 162679.22,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5993502921",
-    "title": "Principal Software Engineer I - Platform Billing Core",
-    "company": "Elastic",
-    "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5993502921?se=FFgW4__28RGmspHal_Tz0Q&v=9A7F32B82F8081DB3C7555071562106C78A3BD3D",
-    "created": "2026-12-07T11:09:40+00:00",
-    "salary_min": 160510.78,
-    "salary_max": 160510.78,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5993502899",
-    "title": "iOS Developer",
-    "company": "Charles Schwab",
-    "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5993502899?se=FFgW4__28RGmspHal_Tz0Q&v=8A2FD8F97EB9D7E9AD6D842A74354B71386E6D76",
-    "created": "2026-12-07T11:09:40+00:00",
-    "salary_min": 174016.6,
-    "salary_max": 174016.6,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "unknown",
-    "work_mode": "onsite",
-    "skills": [
-      "iOS",
-      "Mobile technology"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3192,11 +3284,10 @@
     "salary_max": 172202.61,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3210,12 +3301,10 @@
     "salary_max": 117713.63,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Vector Search",
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3229,11 +3318,10 @@
     "salary_max": 117234.92,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3241,18 +3329,16 @@
     "title": "Senior Software Engineer - IAM - Control Plane - Platform",
     "company": "Elastic",
     "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5993502328?se=FFgW4__28RGmspHal_Tz0Q&v=4AC12E959452FCBA8D6283890BF36877E89153B7",
+    "url": "https://www.adzuna.com/land/ad/5993502328?se=sKTF5v_28RGqut2l1bi0fg&v=4AC12E959452FCBA8D6283890BF36877E89153B7",
     "created": "2026-12-07T11:09:03+00:00",
     "salary_min": 101979.78,
     "salary_max": 101979.78,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "IAM",
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3266,13 +3352,11 @@
     "salary_max": 139517.5,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Java",
-      "Distributed Systems",
-      "Serverless",
-      "AI"
+      "Java"
     ],
     "pay_in_text": null
   },
@@ -3281,18 +3365,16 @@
     "title": "Senior Software Engineer - Serverless - Platform Control Plane",
     "company": "Elastic",
     "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5993502250?se=FFgW4__28RGmspHal_Tz0Q&v=B075FECBF172DF683EFE8580E2ABE7C930079B34",
+    "url": "https://www.adzuna.com/land/ad/5993502250?se=sKTF5v_28RGqut2l1bi0fg&v=B075FECBF172DF683EFE8580E2ABE7C930079B34",
     "created": "2026-12-07T11:09:01+00:00",
     "salary_min": 105850.22,
     "salary_max": 105850.22,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Serverless",
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3306,11 +3388,10 @@
     "salary_max": 158043.7,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Cloud Security"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3324,11 +3405,10 @@
     "salary_max": 146600.55,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3342,6 +3422,7 @@
     "salary_max": 205851.44,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3358,6 +3439,7 @@
     "salary_max": 189181.31,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3374,54 +3456,10 @@
     "salary_max": 202000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5991794359",
-    "title": "Senior Systems Engineer – Angular / Node.js Full-Stack Developer",
-    "company": "Fathom Management LLC",
-    "location": "Travis Heights, Travis County",
-    "url": "https://www.adzuna.com/details/5991794359",
-    "created": "2026-12-05T20:17:23+00:00",
-    "salary_min": 110000.0,
-    "salary_max": 120000.0,
-    "salary_is_predicted": false,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "remote",
-    "skills": [
-      "Angular",
-      "Node.js",
-      "Full-Stack"
-    ],
-    "pay_in_text": {
-      "min": 110000.0,
-      "max": 120000.0,
-      "currency": "USD",
-      "period": "annual"
-    }
-  },
-  {
-    "id": "5991332221",
-    "title": "Principal Platform Software Engineer- Oracle Health- US citizenship Required",
-    "company": "Oracle",
-    "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5991332221",
-    "created": "2026-12-05T11:51:02+00:00",
-    "salary_min": 214299.8,
-    "salary_max": 214299.8,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "EHR"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3435,6 +3473,7 @@
     "salary_max": 263120.56,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3451,11 +3490,11 @@
     "salary_max": 180891.34,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Terraform",
-      "Cloud Infrastructure"
+      "Terraform"
     ],
     "pay_in_text": null
   },
@@ -3470,12 +3509,11 @@
     "salary_max": 146932.4,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [
-      "Java",
-      "API Security",
-      "Identity and Access Management"
+      "Java"
     ],
     "pay_in_text": null
   },
@@ -3490,12 +3528,11 @@
     "salary_max": 135461.72,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "onsite",
     "skills": [
-      "Java",
-      "API Security",
-      "Identity and Access Management"
+      "Java"
     ],
     "pay_in_text": null
   },
@@ -3510,6 +3547,7 @@
     "salary_max": 148726.94,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "onsite",
     "skills": [
@@ -3528,77 +3566,10 @@
     "salary_max": 117682.32,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5990439433",
-    "title": "Software Engineer - Front End/UI -",
-    "company": "Nexiva Inc",
-    "location": "Dessau, Travis County",
-    "url": "https://www.adzuna.com/details/5990439433",
-    "created": "2026-12-04T23:03:46+00:00",
-    "salary_min": 113856.54,
-    "salary_max": 113856.54,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "onsite",
-    "skills": [
-      "Angular",
-      "TypeScript",
-      "JavaScript",
-      "Front-End"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5990439424",
-    "title": "Software Engineer - Front End/UI - JS-",
-    "company": "Shree Narayani Networking Solutions Pvt Ltd",
-    "location": "Dessau, Travis County",
-    "url": "https://www.adzuna.com/details/5990439424",
-    "created": "2026-12-04T23:03:46+00:00",
-    "salary_min": 148104.6,
-    "salary_max": 148104.6,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "onsite",
-    "skills": [
-      "Angular",
-      "TypeScript",
-      "JavaScript",
-      "Front-End"
-    ],
-    "pay_in_text": {
-      "min": 50.0,
-      "max": 55.0,
-      "currency": "USD",
-      "period": "hourly"
-    }
-  },
-  {
-    "id": "5990071603",
-    "title": "Test Automation Engineer – Java Backend, REST API | Onsite - 72014",
-    "company": "PRIMUS Global Services Inc.",
-    "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5990071603?se=FFgW4__28RGmspHal_Tz0Q&v=2AEAAD30E9FA1F690939DD5EEE278EB510BE2E98",
-    "created": "2026-12-04T19:15:28+00:00",
-    "salary_min": 82370.46,
-    "salary_max": 82370.46,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "unknown",
-    "work_mode": "onsite",
-    "skills": [
-      "Java",
-      "REST API",
-      "Test Automation",
-      "AI-Powered Development Tools"
-    ],
     "pay_in_text": null
   },
   {
@@ -3612,37 +3583,11 @@
     "salary_max": 153715.64,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
-    "work_mode": "onsite",
-    "skills": [
-      "ERP",
-      "NetSuite"
-    ],
+    "work_mode": "unknown",
+    "skills": [],
     "pay_in_text": null
-  },
-  {
-    "id": "5989981267",
-    "title": "Sr. AI/ML Engineer (Ex- Apple)",
-    "company": "Aivanta Tech Inc",
-    "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5989981267?se=FFgW4__28RGmspHal_Tz0Q&v=9422994EA481E4B1A775424310594FFC62F9563D",
-    "created": "2026-12-04T15:19:10+00:00",
-    "salary_min": 116519.89,
-    "salary_max": 116519.89,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "onsite",
-    "skills": [
-      "AI",
-      "ML"
-    ],
-    "pay_in_text": {
-      "min": 60.0,
-      "max": null,
-      "currency": "USD",
-      "period": "hourly"
-    }
   },
   {
     "id": "5989969975",
@@ -3655,10 +3600,12 @@
     "salary_max": 71759.67,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "C/C++",
+      "C",
+      "C++",
       "Python",
       "Linux",
       "4G LTE",
@@ -3678,6 +3625,7 @@
     "salary_max": 100376.8,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3694,7 +3642,8 @@
     "salary_max": 147567.56,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "lead",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -3710,28 +3659,10 @@
     "salary_max": 126646.14,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5989786559",
-    "title": "Senior Lead Software Engineer - Java/Backend",
-    "company": "Charles Schwab",
-    "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5989786559",
-    "created": "2026-12-04T11:40:21+00:00",
-    "salary_min": 186905.98,
-    "salary_max": 186905.98,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "lead",
-    "work_mode": "onsite",
-    "skills": [
-      "Java",
-      "Backend"
-    ],
     "pay_in_text": null
   },
   {
@@ -3745,7 +3676,27 @@
     "salary_max": 157727.8,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
+    "work_mode": "onsite",
+    "skills": [
+      "Java"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5989786559",
+    "title": "Senior Lead Software Engineer - Java/Backend",
+    "company": "Charles Schwab",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5989786559",
+    "created": "2026-12-04T11:40:21+00:00",
+    "salary_min": 186905.98,
+    "salary_max": 186905.98,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "onsite",
     "skills": [
       "Java"
@@ -3763,11 +3714,10 @@
     "salary_max": 231770.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Full Stack"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3781,11 +3731,10 @@
     "salary_max": 126088.41,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3799,13 +3748,10 @@
     "salary_max": 220237.89,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "microservices",
-      "data modeling",
-      "machine learning"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3819,32 +3765,11 @@
     "salary_max": 194471.61,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "Kafka"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5988264055",
-    "title": "Full Stack Software Developer - Java & .NET",
-    "company": "Cognizant",
-    "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5988264055",
-    "created": "2026-12-03T11:39:30+00:00",
-    "salary_min": 124911.66,
-    "salary_max": 124911.66,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "unknown",
-    "work_mode": "unknown",
-    "skills": [
-      "Java",
-      ".NET",
-      "Spring Reactive",
-      "React JS",
-      "RESTful APIs"
     ],
     "pay_in_text": null
   },
@@ -3859,11 +3784,10 @@
     "salary_max": 136474.44,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3877,11 +3801,10 @@
     "salary_max": 98256.67,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "dbt"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -3895,12 +3818,11 @@
     "salary_max": 220000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
-      "AWS",
-      "AI",
-      "Cloud"
+      "AWS"
     ],
     "pay_in_text": null
   },
@@ -3915,6 +3837,7 @@
     "salary_max": 306000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [],
@@ -3931,10 +3854,14 @@
     "salary_max": 189185.66,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Embedded Software"
+      "AI",
+      "software technologies",
+      "analog",
+      "digital"
     ],
     "pay_in_text": null
   },
@@ -3949,11 +3876,14 @@
     "salary_max": 170500.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "RTOS",
-      "Embedded Software"
+      "embedded software",
+      "robotics",
+      "AI"
     ],
     "pay_in_text": null
   },
@@ -3968,10 +3898,14 @@
     "salary_max": 199973.52,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "middleware"
+      "middleware",
+      "distributed debugging",
+      "observability",
+      "SLOs"
     ],
     "pay_in_text": null
   },
@@ -3986,30 +3920,11 @@
     "salary_max": 187000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "ERP"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5986357325",
-    "title": "Senior TypeScript / Next.js Engineer",
-    "company": "Tektend LLC",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5986357325",
-    "created": "2026-12-02T09:08:30+00:00",
-    "salary_min": 135200.0,
-    "salary_max": 174720.0,
-    "salary_is_predicted": false,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "hybrid",
-    "skills": [
-      "TypeScript",
-      "Next.js",
-      "React"
     ],
     "pay_in_text": null
   },
@@ -4024,11 +3939,10 @@
     "salary_max": 306000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -4042,11 +3956,13 @@
     "salary_max": 113917.14,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
-      "SaaS",
-      "AI"
+      "TPRM",
+      "ESG",
+      "automation software"
     ],
     "pay_in_text": null
   },
@@ -4061,12 +3977,13 @@
     "salary_max": 241914.45,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "AI",
-      "Cloud",
-      "EHR"
+      "Electronic Health Records",
+      "generative AI",
+      "cloud technology"
     ],
     "pay_in_text": null
   },
@@ -4081,10 +3998,12 @@
     "salary_max": 219948.64,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "EHR"
+      "Electronic Health Records",
+      "natural language processing"
     ],
     "pay_in_text": null
   },
@@ -4099,47 +4018,11 @@
     "salary_max": 173834.81,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "ERP"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5984906435",
-    "title": "Backend Engineer, Central Integrity",
-    "company": "Meta",
-    "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5984906435",
-    "created": "2026-12-01T11:53:33+00:00",
-    "salary_min": 100352.02,
-    "salary_max": 100352.02,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "unknown",
-    "work_mode": "unknown",
-    "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5984813620",
-    "title": "Senior Backend Engineer",
-    "company": "TGI Sport Holdings Pty Limited",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5984813620",
-    "created": "2026-12-01T09:36:32+00:00",
-    "salary_min": 111608.57,
-    "salary_max": 111608.57,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "Backend",
-      "Cloud"
     ],
     "pay_in_text": null
   },
@@ -4154,12 +4037,13 @@
     "salary_max": 96336.92,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Grafana",
-      "Cloud",
-      "AI"
+      "Grafana Cloud",
+      "AI",
+      "observability"
     ],
     "pay_in_text": null
   },
@@ -4174,50 +4058,12 @@
     "salary_max": 202331.12,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5983861465",
-    "title": "Senior Backend Engineer - Databases Tempo",
-    "company": "Grafana Labs",
-    "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5983861465?se=FFgW4__28RGmspHal_Tz0Q&v=CD3D75330FCD7769A24F86D28B73E60E2E035730",
-    "created": "2026-11-30T22:48:48+00:00",
-    "salary_min": 149645.03,
-    "salary_max": 149645.03,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "Databases",
-      "Tempo",
-      "Grafana"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5983861150",
-    "title": "Senior Backend Engineer - Databases - Analytics",
-    "company": "Grafana Labs",
-    "location": "Bee Cave, Travis County",
-    "url": "https://www.adzuna.com/land/ad/5983861150?se=FFgW4__28RGmspHal_Tz0Q&v=6567C0031DA4BC4D656C7040EFB983D27F853A42",
-    "created": "2026-11-30T22:48:25+00:00",
-    "salary_min": 150950.38,
-    "salary_max": 150950.38,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "Databases",
-      "Analytics",
-      "Grafana"
+      "AI",
+      "platform infrastructure"
     ],
     "pay_in_text": null
   },
@@ -4232,6 +4078,7 @@
     "salary_max": 223762.23,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
@@ -4240,6 +4087,28 @@
       "Backend",
       "UI/UX",
       "Micro Front-end"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5983861150",
+    "title": "Senior Backend Engineer - Databases - Analytics",
+    "company": "Grafana Labs",
+    "location": "Bee Cave, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5983861150?se=sKTF5v_28RGqut2l1bi0fg&v=6567C0031DA4BC4D656C7040EFB983D27F853A42",
+    "created": "2026-11-30T22:48:25+00:00",
+    "salary_min": 150950.38,
+    "salary_max": 150950.38,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Databases",
+      "Analytics",
+      "AI",
+      "observability"
     ],
     "pay_in_text": null
   },
@@ -4254,42 +4123,53 @@
     "salary_max": 135000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
+      "AI coding agents"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5982311045",
+    "title": "Junior Software Engineer",
+    "company": "Modern Intelligence",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5982311045",
+    "created": "2026-11-28T23:17:34+00:00",
+    "salary_min": 100000.0,
+    "salary_max": 120000.0,
+    "salary_is_predicted": false,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "junior",
+    "work_mode": "unknown",
+    "skills": [
+      "Artificial Intelligence",
+      "unmanned systems",
       "AI"
     ],
     "pay_in_text": null
   },
   {
-    "id": "5981247370",
-    "title": "Backend Engineer - Spark, Python, Scala",
-    "company": "SRI Tech",
+    "id": "5981466620",
+    "title": "Senior Embedded Software Engineer",
+    "company": "Symbotic",
     "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5981247370",
-    "created": "2026-11-27T22:17:41+00:00",
-    "salary_min": 142963.3,
-    "salary_max": 142963.3,
-    "salary_is_predicted": true,
+    "url": "https://www.adzuna.com/details/5981466620",
+    "created": "2026-11-28T02:12:13+00:00",
+    "salary_min": 116250.0,
+    "salary_max": 170500.0,
+    "salary_is_predicted": false,
     "relevant": true,
-    "seniority": "unknown",
+    "relevance_source": "title_match",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Spark",
-      "Python",
-      "Scala",
-      "Java",
-      "SQL",
-      "Dataframes",
-      "AWS",
-      "GCP",
-      "MSK",
-      "Kafka",
-      "S3",
-      "Iceberg",
-      "RESTful API",
-      "Go",
-      "microservices"
+      "Linux",
+      "embedded software",
+      "robotics"
     ],
     "pay_in_text": null
   },
@@ -4304,9 +4184,11 @@
     "salary_max": 130000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "remote",
     "skills": [
+      "Oracle Application Developer",
       "Oracle Forms 19c",
       "Oracle Reports",
       "Oracle PL/SQL"
@@ -4319,107 +4201,257 @@
     }
   },
   {
-    "id": "5980524381",
-    "title": "Staff Data Engineer – Sustaining Engineering Group (SEG)",
-    "company": "Trend Micro",
+    "id": "5981042023",
+    "title": "Senior Software Engineer- Windows (Duo)",
+    "company": "CISCO Systems",
     "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5980524381",
-    "created": "2026-11-27T03:23:10+00:00",
-    "salary_min": 216576.45,
-    "salary_max": 216576.45,
-    "salary_is_predicted": true,
-    "relevant": false,
-    "seniority": "unknown",
-    "work_mode": "unknown",
-    "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5980497397",
-    "title": "Sr. Software Engineer – Sustaining Engineering Group (SEG)",
-    "company": "Trend Micro",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5980497397",
-    "created": "2026-11-27T02:50:46+00:00",
-    "salary_min": 209506.7,
-    "salary_max": 209506.7,
+    "url": "https://www.adzuna.com/details/5981042023",
+    "created": "2026-11-27T14:20:53+00:00",
+    "salary_min": 187095.02,
+    "salary_max": 187095.02,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5980347117",
-    "title": "Senior Data Engineer – Sustaining Engineering Group (SEG)",
-    "company": "Trend Micro",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5980347117",
-    "created": "2026-11-27T00:22:42+00:00",
-    "salary_min": 222004.61,
-    "salary_max": 222004.61,
-    "salary_is_predicted": true,
-    "relevant": false,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5978056467",
-    "title": "Staff Native Apps Engineer",
-    "company": "FloSports",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5978056467",
-    "created": "2026-11-25T02:35:24+00:00",
-    "salary_min": 170000.0,
-    "salary_max": 200000.0,
-    "salary_is_predicted": false,
-    "relevant": false,
-    "seniority": "unknown",
-    "work_mode": "unknown",
-    "skills": [],
-    "pay_in_text": null
-  },
-  {
-    "id": "5978026926",
-    "title": "Software Engineer, Backend - Device Analytics",
-    "company": "Base Power Company",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5978026926",
-    "created": "2026-11-25T02:23:47+00:00",
-    "salary_min": 154443.28,
-    "salary_max": 154443.28,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Backend"
+      "Windows",
+      "macOS",
+      "Zero Trust",
+      "multi-factor authentication"
     ],
     "pay_in_text": null
   },
   {
-    "id": "5975852240",
-    "title": "Senior Backend Cloud Engineer",
-    "company": "Halcyon",
+    "id": "5981040697",
+    "title": "Senior Software Engineer (Full-Stack / AI-Native)",
+    "company": "Zinda Law Group",
     "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5975852240",
-    "created": "2026-11-23T01:39:46+00:00",
-    "salary_min": 140000.0,
-    "salary_max": 200000.0,
-    "salary_is_predicted": false,
+    "url": "https://www.adzuna.com/details/5981040697",
+    "created": "2026-11-27T14:19:30+00:00",
+    "salary_min": 133969.5,
+    "salary_max": 133969.5,
+    "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Cloud",
-      "Security",
+      "Full-Stack",
       "AI",
-      "Ransomware"
+      "automation",
+      "workflows"
     ],
     "pay_in_text": null
+  },
+  {
+    "id": "5980236831",
+    "title": "Gen AI Senior Software Engineer",
+    "company": "CISCO Systems",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5980236831",
+    "created": "2026-11-26T22:16:07+00:00",
+    "salary_min": 156496.17,
+    "salary_max": 156496.17,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Gen AI",
+      "data insights"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5979976789",
+    "title": "Senior Staff Distributed Systems Software Engineer - Collectives",
+    "company": "AMD",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5979976789",
+    "created": "2026-11-26T14:19:37+00:00",
+    "salary_min": 160043.06,
+    "salary_max": 160043.06,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Distributed Systems",
+      "AI",
+      "processors"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5979973245",
+    "title": "Senior Software Engineer, Frontend",
+    "company": "Circle",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5979973245",
+    "created": "2026-11-26T14:18:47+00:00",
+    "salary_min": 172139.06,
+    "salary_max": 172139.06,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Frontend",
+      "blockchain",
+      "digital assets",
+      "USDC"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5979801180",
+    "title": "Engineer, Embedded",
+    "company": "Wayne Fueling Systems",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5979801180",
+    "created": "2026-11-26T10:22:08+00:00",
+    "salary_min": 79492.1,
+    "salary_max": 79492.1,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Embedded"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5979559990",
+    "title": "Senior Software Engineer - TPM (Technical Partner Management)",
+    "company": "Aspyr Media",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5979559990",
+    "created": "2026-11-26T06:56:46+00:00",
+    "salary_min": 133562.05,
+    "salary_max": 133562.05,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "onsite",
+    "skills": [
+      "Game Development"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5978737827",
+    "title": "Senior Software Engineer",
+    "company": "Renesas Electronics",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5978737827",
+    "created": "2026-11-25T13:22:23+00:00",
+    "salary_min": 130495.59,
+    "salary_max": 130495.59,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "IC design",
+      "firmware",
+      "silicon"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5977895373",
+    "title": "Senior Software Engineer, Agentic AI",
+    "company": "Invicti Security",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5977895373",
+    "created": "2026-11-25T00:56:47+00:00",
+    "salary_min": 140734.11,
+    "salary_max": 140734.11,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Agentic AI",
+      "AppSec"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5977334831",
+    "title": "Senior Software Developer | Oracle Database Platform Engineering",
+    "company": "Oracle",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5977334831",
+    "created": "2026-11-24T11:55:14+00:00",
+    "salary_min": 154776.97,
+    "salary_max": 154776.97,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Oracle Database",
+      "Platform Engineering"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5976267562",
+    "title": "Senior Principal Software Engineer, Core Infrastructure - GPU Systems and Manufacturing Software",
+    "company": "Oracle",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5976267562",
+    "created": "2026-11-23T12:08:21+00:00",
+    "salary_min": 256193.83,
+    "salary_max": 256193.83,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Core Infrastructure",
+      "GPU Systems",
+      "Manufacturing Software",
+      "OCI"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5975947797",
+    "title": "Software Engineer",
+    "company": "Jobot",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5975947797?se=aFO1bQT38RGj6o5JssM-ew&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+    "created": "2026-11-23T03:56:45+00:00",
+    "salary_min": 120000.0,
+    "salary_max": 150000.0,
+    "salary_is_predicted": false,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "mid",
+    "work_mode": "unknown",
+    "skills": [
+      "TypeScript",
+      "Full-Stack Architecture"
+    ],
+    "pay_in_text": {
+      "min": 120000.0,
+      "max": 150000.0,
+      "currency": "USD",
+      "period": "annual"
+    }
   },
   {
     "id": "5975257758",
@@ -4432,91 +4464,278 @@
     "salary_max": 158759.58,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "MongoDB",
-      "IAM",
-      "Database"
+      "FedRAMP",
+      "Identity & Access Management"
     ],
     "pay_in_text": null
   },
   {
-    "id": "5974777505",
-    "title": "Software Engineer 3",
-    "company": "Truecar",
+    "id": "5975257766",
+    "title": "Senior Software Engineer, Cloud Payments",
+    "company": "MongoDB",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5975257766",
+    "created": "2026-11-22T11:59:01+00:00",
+    "salary_min": 152504.86,
+    "salary_max": 152504.86,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Cloud Payments",
+      "MongoDB",
+      "billing data"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5975247517",
+    "title": "Senior Java Software Engineer",
+    "company": "Charles Schwab",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5975247517",
+    "created": "2026-11-22T11:44:55+00:00",
+    "salary_min": 182077.8,
+    "salary_max": 182077.8,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "onsite",
+    "skills": [
+      "Java",
+      "Data Delivery"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5974992942",
+    "title": "Senior Infrastructure Software Engineer (Austin, TX)",
+    "company": "Exowatt",
     "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5974777505",
-    "created": "2026-11-22T01:51:25+00:00",
-    "salary_min": 106000.0,
-    "salary_max": 141000.0,
+    "url": "https://www.adzuna.com/details/5974992942",
+    "created": "2026-11-22T07:13:55+00:00",
+    "salary_min": 96126.39,
+    "salary_max": 96126.39,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Infrastructure",
+      "solar energy",
+      "AI infrastructure"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5974734991",
+    "title": "Senior System Software Engineer, GPU Performance Profiling",
+    "company": "NVIDIA",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5974734991",
+    "created": "2026-11-22T01:10:25+00:00",
+    "salary_min": 157500.0,
+    "salary_max": 299000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Ruby",
-      "Ruby on Rails",
-      "GraphQL",
-      "JavaScript",
-      "React"
+      "GPU",
+      "Performance Profiling",
+      "Automotive",
+      "VR",
+      "Deep Learning",
+      "High Performance Computing"
     ],
     "pay_in_text": null
   },
   {
-    "id": "5974050822",
+    "id": "5974341911",
+    "title": "Senior Production Engineer - Terraform",
+    "company": "IBM",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5974341911",
+    "created": "2026-11-21T11:52:30+00:00",
+    "salary_min": 208321.25,
+    "salary_max": 208321.25,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Terraform",
+      "AI",
+      "cloud-native"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5974338683",
+    "title": "Senior Software Engineering Manager",
+    "company": "Emerson",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5974338683",
+    "created": "2026-11-21T11:49:25+00:00",
+    "salary_min": 195421.45,
+    "salary_max": 195421.45,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "DevSecOps",
+      "cybersecurity",
+      "automation"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5974132821",
+    "title": "Senior Software Engineer - Home Energy",
+    "company": "GM",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5974132821",
+    "created": "2026-11-21T08:38:05+00:00",
+    "salary_min": 177417.97,
+    "salary_max": 177417.97,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Home Energy",
+      "battery systems",
+      "software"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5974028376",
+    "title": "Senior Software Engineer - Data Platform",
+    "company": "Trend Micro",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5974028376",
+    "created": "2026-11-21T07:09:49+00:00",
+    "salary_min": 160403.2,
+    "salary_max": 160403.2,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Data Platform",
+      "AI security"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5973842064",
+    "title": "Senior Software Engineer",
+    "company": "GM",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5973842064",
+    "created": "2026-11-21T03:04:52+00:00",
+    "salary_min": 154484.23,
+    "salary_max": 154484.23,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "hybrid",
+    "skills": [
+      "Data Engineering",
+      "battery data analytics"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5973696061",
+    "title": "Senior Software Engineering Manager",
+    "company": "Emerson",
+    "location": "Balcones, Travis County",
+    "url": "https://www.adzuna.com/details/5973696061",
+    "created": "2026-11-21T02:13:09+00:00",
+    "salary_min": 233015.89,
+    "salary_max": 233015.89,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "DevSecOps",
+      "cybersecurity"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5973283151",
+    "title": "Senior Platform Software Engineer",
+    "company": "Oracle Corporation",
+    "location": "Bee Cave, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5973283151?se=aFO1bQT38RGj6o5JssM-ew&v=57C5002DEFA5F7C2E6857BECFF919DC50276F9E4",
+    "created": "2026-11-20T18:03:15+00:00",
+    "salary_min": 128788.69,
+    "salary_max": 128788.69,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "cloud-native",
+      "microservices",
+      "distributed systems"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5973095546",
+    "title": "Senior Software Engineer, Engineering Productivity",
+    "company": "Google",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5973095546",
+    "created": "2026-11-20T11:52:40+00:00",
+    "salary_min": 275424.2,
+    "salary_max": 275424.2,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [],
+    "pay_in_text": null
+  },
+  {
+    "id": "5972431982",
     "title": "Sr. Engineering Manager",
-    "company": "Care.com",
+    "company": "Comply",
     "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5974050822",
-    "created": "2026-11-21T07:46:18+00:00",
-    "salary_min": 165073.3,
-    "salary_max": 165073.3,
+    "url": "https://www.adzuna.com/details/5972431982",
+    "created": "2026-11-19T23:20:08+00:00",
+    "salary_min": 161160.22,
+    "salary_max": 161160.22,
     "salary_is_predicted": true,
     "relevant": false,
-    "seniority": "senior",
+    "relevance_source": "llm",
+    "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "A/B Testing"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5972823826",
-    "title": "Staff Data Engineer - Data Platform",
-    "company": "Trend Micro",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5972823826",
-    "created": "2026-11-20T06:50:28+00:00",
-    "salary_min": 216592.77,
-    "salary_max": 216592.77,
-    "salary_is_predicted": true,
-    "relevant": false,
-    "seniority": "lead",
-    "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Data Platform"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5972491273",
-    "title": "Senior Data Engineer - Data Platform",
-    "company": "Trend Micro",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5972491273",
-    "created": "2026-11-20T00:45:55+00:00",
-    "salary_min": 216217.78,
-    "salary_max": 216217.78,
-    "salary_is_predicted": true,
-    "relevant": false,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Data Platform"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -4530,52 +4749,89 @@
     "salary_max": 162503.84,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Crypto",
-      "Equities",
-      "Derivatives",
-      "Stablecoins",
-      "AI"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
-    "id": "5971749645",
-    "title": "Data Engineer II, JVM",
-    "company": "PlayStation",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5971749645",
-    "created": "2026-11-19T09:28:15+00:00",
-    "salary_min": 150100.0,
-    "salary_max": 225100.0,
-    "salary_is_predicted": false,
-    "relevant": false,
-    "seniority": "mid",
-    "work_mode": "unknown",
-    "skills": [
-      "JVM"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5970531389",
-    "title": "Software Engineer III - AI SDLC Engineer (Remote)",
-    "company": "CrowdStrike",
+    "id": "5971847408",
+    "title": "Senior Software Engineer- Windows (Duo)",
+    "company": "Cisco",
     "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5970531389",
-    "created": "2026-11-18T11:41:50+00:00",
-    "salary_min": 147162.11,
-    "salary_max": 147162.11,
+    "url": "https://www.adzuna.com/details/5971847408",
+    "created": "2026-11-19T11:39:55+00:00",
+    "salary_min": 210709.75,
+    "salary_max": 210709.75,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
-    "work_mode": "remote",
+    "work_mode": "unknown",
     "skills": [
-      "AI",
-      "Distributed Systems",
-      "Cybersecurity"
+      "multi-factor authentication",
+      "Windows",
+      "macOS"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5971705855",
+    "title": "Senior Platform Software Engineer",
+    "company": "Oracle",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5971705855",
+    "created": "2026-11-19T08:33:23+00:00",
+    "salary_min": 92500.0,
+    "salary_max": 209500.0,
+    "salary_is_predicted": false,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "cloud-native",
+      "microservices"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5971200532",
+    "title": "Forward-Deployed Engineer, Full-Stack Software",
+    "company": "Noda Ai",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5971200532",
+    "created": "2026-11-19T01:26:45+00:00",
+    "salary_min": 154269.0,
+    "salary_max": 154269.0,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "unknown",
+    "work_mode": "hybrid",
+    "skills": [
+      "Full-Stack Software"
+    ],
+    "pay_in_text": null
+  },
+  {
+    "id": "5970544651",
+    "title": "[Agentic AI] Senior Software Engineer, AI Memory Systems & Resource Management",
+    "company": "HP Inc.",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5970544651",
+    "created": "2026-11-18T11:51:55+00:00",
+    "salary_min": 195191.23,
+    "salary_max": 195191.23,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [
+      "Agentic AI",
+      "Memory Management"
     ],
     "pay_in_text": null
   },
@@ -4590,12 +4846,44 @@
     "salary_max": 165069.52,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "title_match",
+    "seniority": "senior",
+    "work_mode": "unknown",
+    "skills": [],
+    "pay_in_text": null
+  },
+  {
+    "id": "5970527524",
+    "title": "Engineer, Software - Graduate Development Program",
+    "company": "Celestica",
+    "location": "Tarrytown, Travis County",
+    "url": "https://www.adzuna.com/details/5970527524",
+    "created": "2026-11-18T11:39:39+00:00",
+    "salary_min": 129161.88,
+    "salary_max": 129161.88,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "llm",
+    "seniority": "junior",
+    "work_mode": "unknown",
+    "skills": [],
+    "pay_in_text": null
+  },
+  {
+    "id": "5970355512",
+    "title": "Senior Software Engineer - Austin, TX",
+    "company": "TeamViewer Germany GmbH",
+    "location": "Travis Heights, Travis County",
+    "url": "https://www.adzuna.com/details/5970355512",
+    "created": "2026-11-18T08:36:41+00:00",
+    "salary_min": 95795.56,
+    "salary_max": 95795.56,
+    "salary_is_predicted": true,
+    "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Crypto",
-      "Equities",
-      "Derivatives",
       "AI"
     ],
     "pay_in_text": null
@@ -4611,113 +4899,47 @@
     "salary_max": 220000.0,
     "salary_is_predicted": false,
     "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "hybrid",
     "skills": [
-      "Distributed Systems",
-      "AI",
-      "Cybersecurity"
+      "distributed systems"
     ],
     "pay_in_text": null
   },
   {
-    "id": "5970130327",
-    "title": "Sr. Backend Engineer, AutoScaling & Balancing, NG-SIEM (Hybrid)",
-    "company": "CrowdStrike",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5970130327",
-    "created": "2026-11-18T05:44:01+00:00",
-    "salary_min": 165000.0,
-    "salary_max": 240000.0,
-    "salary_is_predicted": false,
-    "relevant": true,
-    "seniority": "senior",
-    "work_mode": "hybrid",
-    "skills": [
-      "Distributed Systems",
-      "AI",
-      "Cybersecurity"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5967656834",
-    "title": "Junior Full Stack Engineer",
-    "company": "Co-Intelligence Labs",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5967656834",
-    "created": "2026-11-16T05:46:04+00:00",
-    "salary_min": 73528.84,
-    "salary_max": 73528.84,
+    "id": "5969669082",
+    "title": "Engineer, Software - Graduate Development Program",
+    "company": "Celestica International LP",
+    "location": "Bee Cave, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5969669082?se=aFO1bQT38RGj6o5JssM-ew&v=7A3F61395DE75352D1C1214D5FB6AC3D57CB140A",
+    "created": "2026-11-17T22:05:12+00:00",
+    "salary_min": 123571.95,
+    "salary_max": 123571.95,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "junior",
     "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Healthcare"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
-    "id": "5967006976",
-    "title": "Lead Principal Platform Software Engineer",
-    "company": "Oracle",
+    "id": "5969227898",
+    "title": "Sr Software Engineer I",
+    "company": "EBSCO Information Services",
     "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5967006976",
-    "created": "2026-11-15T11:48:05+00:00",
-    "salary_min": 227492.64,
-    "salary_max": 227492.64,
+    "url": "https://www.adzuna.com/details/5969227898",
+    "created": "2026-11-17T11:40:00+00:00",
+    "salary_min": 130351.55,
+    "salary_max": 130351.55,
     "salary_is_predicted": true,
     "relevant": true,
-    "seniority": "lead",
-    "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Data Platform",
-      "Cloud",
-      "Generative AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5966094830",
-    "title": "Staff Engineer HashiCorp Vault Ecosystem",
-    "company": "IBM",
-    "location": "Tarrytown, Travis County",
-    "url": "https://www.adzuna.com/details/5966094830",
-    "created": "2026-11-14T11:56:32+00:00",
-    "salary_min": 134994.36,
-    "salary_max": 134994.36,
-    "salary_is_predicted": true,
-    "relevant": true,
+    "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "HashiCorp Vault",
-      "Cloud",
       "AI"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5964988857",
-    "title": "Software Engineer",
-    "company": "h2o.ai",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5964988857",
-    "created": "2026-11-13T17:25:12+00:00",
-    "salary_min": 238504.17,
-    "salary_max": 238504.17,
-    "salary_is_predicted": true,
-    "relevant": true,
-    "seniority": "unknown",
-    "work_mode": "unknown",
-    "skills": [
-      "Generative AI",
-      "Predictive AI",
-      "AI",
-      "Sovereign AI"
     ],
     "pay_in_text": null
   },
@@ -4732,33 +4954,12 @@
     "salary_max": 240652.1,
     "salary_is_predicted": true,
     "relevant": true,
+    "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "hybrid",
     "skills": [
-      "JavaScript",
-      "Web Applications",
+      "Full-Stack",
       "Front-End"
-    ],
-    "pay_in_text": null
-  },
-  {
-    "id": "5964285869",
-    "title": "Physical Design Engineer - Synth, Senior",
-    "company": "Positron",
-    "location": "Austin, Travis County",
-    "url": "https://www.adzuna.com/details/5964285869",
-    "created": "2026-11-13T03:17:29+00:00",
-    "salary_min": 200000.0,
-    "salary_max": 300000.0,
-    "salary_is_predicted": false,
-    "relevant": false,
-    "seniority": "senior",
-    "work_mode": "unknown",
-    "skills": [
-      "RTL",
-      "Synthesis",
-      "Physical Design",
-      "AI Accelerator"
     ],
     "pay_in_text": null
   }

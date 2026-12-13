@@ -1,15 +1,29 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-13T14:17:39.484012Z",
-  "summary": "There are 213 relevant openings from 101 distinct employers in the market. The median salary is $169k with a pay disclosure share of 32%, pointing to a competitive hiring outlook.",
+  "generated_at": "2026-12-13T14:50:34.063392Z",
+  "summary": "There are 226 relevant job openings across 105 distinct employers in the market. The median annual compensation is $169k with a disclosure share of 30%. The hiring outlook is competitive given the strong volume of postings and employer participation.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "There are 213 relevant postings active in the current window.",
+      "finding": "There are 226 relevant job openings currently tracked in the market.",
       "confidence": "High",
-      "confidence_reason": "213 relevant postings (>= 50)",
-      "supporting_postings": 213,
+      "confidence_reason": "226 relevant postings (>= 50)",
+      "supporting_postings": 226,
+      "evidence_posting_ids": [
+        "6002542882",
+        "6002497719",
+        "6002443309",
+        "6002442420",
+        "6002350218"
+      ]
+    },
+    {
+      "dimension": "demand",
+      "finding": "A total of 105 distinct employers are competing for talent.",
+      "confidence": "High",
+      "confidence_reason": "226 relevant postings (>= 50)",
+      "supporting_postings": 226,
       "evidence_posting_ids": [
         "6002542882",
         "6002497719",
@@ -20,56 +34,70 @@
     },
     {
       "dimension": "compensation",
-      "finding": "The median compensation for the role is $169k.",
+      "finding": "The median salary offered for the role is $169k.",
       "confidence": "High",
-      "confidence_reason": "68 postings disclose pay and the spread is tight (IQR/median 0.29)",
-      "supporting_postings": 68,
+      "confidence_reason": "67 postings disclose pay and the spread is tight (IQR/median 0.28)",
+      "supporting_postings": 67,
       "evidence_posting_ids": [
         "6002350218",
+        "6002289403",
         "6002285511",
         "6002045330",
-        "6002043567",
-        "6001906516"
+        "6002043567"
+      ]
+    },
+    {
+      "dimension": "compensation",
+      "finding": "Compensation is disclosed on 30% of postings.",
+      "confidence": "High",
+      "confidence_reason": "67 postings disclose pay and the spread is tight (IQR/median 0.28)",
+      "supporting_postings": 67,
+      "evidence_posting_ids": [
+        "6002350218",
+        "6002289403",
+        "6002285511",
+        "6002045330",
+        "6002043567"
       ]
     },
     {
       "dimension": "skills",
-      "finding": "AI is the top requested skill appearing in 19% of postings.",
+      "finding": "Java is the leading skill requested, appearing in 8% of postings.",
       "confidence": "High",
-      "confidence_reason": "41 of 213 analysed postings mention it",
-      "supporting_postings": 41,
+      "confidence_reason": "18 of 226 analysed postings mention it",
+      "supporting_postings": 18,
       "evidence_posting_ids": [
-        "6001449944",
-        "6001303317",
-        "5999513561",
-        "5999249385",
-        "5999248825"
+        "6002049412",
+        "6002043567",
+        "6001661055",
+        "6001431987",
+        "6001418879"
       ]
     }
   ],
   "recommendations": {
     "job_title": "Software Engineer",
     "salary_band": {
-      "min": 142485.375,
-      "max": 191900.0,
+      "min": 142750.0,
+      "max": 189500.0,
       "currency": "USD",
       "period": "annual",
-      "basis": "P25-P75 of 68 postings that disclose pay"
+      "basis": "P25-P75 of 67 postings that disclose pay"
     },
     "top_skills": [
-      "AI",
       "Java",
-      "Cloud",
+      "AI",
+      "Cloud infrastructure",
+      "Full Stack",
       ".NET",
-      "Python",
+      "Distributed systems",
       "Generative AI",
-      "React",
-      "AWS"
+      "Python"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "There are 213 postings from 101 distinct employers competing for talent."
+    "reason": "There are 226 relevant postings from 105 distinct employers competing."
   },
   "run_notes": {
     "questions_asked": [
@@ -79,7 +107,7 @@
         "round": 1
       },
       {
-        "question": "Should I cover all of Texas or a specific city such as Austin, Houston, or Dallas?",
+        "question": "Should I cover all of Texas or a specific city such as Austin, Houston or Dallas?",
         "answer": "Austin",
         "round": 1
       }
@@ -88,32 +116,33 @@
     "search_attempts": [
       {
         "attempt": 0,
-        "plan_summary": "Software Engineer / Software Developer / Senior Software Engineer / Backend Engineer in Austin, last 30 days, target 300, excluding civil, mechanical, electrical, hardware",
+        "plan_summary": "Software Engineer / Software Developer / Senior Software Engineer / Junior Software Engineer in Austin, last 30 days, target 300, excluding civil, mechanical, electrical, hardware",
         "tool_calls": 10,
-        "fetched": 468,
-        "new_unique": 258,
-        "title_filter_dropped": 66,
+        "fetched": 453,
+        "new_unique": 256,
+        "title_filter_dropped": 62,
         "per_title": {
           "Software Engineer": 150,
           "Software Developer": 150,
-          "Senior Software Engineer": 100,
-          "Backend Engineer": 68
+          "Senior Software Engineer": 150,
+          "Junior Software Engineer": 3
         }
       }
     ],
     "retries_used": 0,
     "insufficient_data": false,
-    "postings_fetched": 468,
-    "duplicates_removed": 144,
-    "postings_analysed": 258,
+    "postings_fetched": 453,
+    "duplicates_removed": 135,
+    "postings_analysed": 256,
     "date_range": "last 30 days (2026-11-13 to 2026-12-13)",
     "assumptions": [
-      "145 postings carried only Adzuna-predicted salaries; these were excluded from pay figures.",
+      "159 postings carried only Adzuna-predicted salaries; these were excluded from pay figures.",
       "Pay converted to annual: hourly x 2080 h/yr, monthly x 12, daily x 260 days/yr; periods not stated were inferred from magnitude.",
       "Adzuna returns ~500-char description snippets, so skill counts are lower bounds."
     ],
     "errors": [],
     "rule_outlook": "Competitive: >= 60 postings from >= 25 employers competing",
+    "relevance": "132 relevant by title match, 94 by model judgement",
     "data_source": "Adzuna job search API",
     "model": "google_genai:gemini-2.5-flash (fallback: groq:openai/gpt-oss-120b)"
   }
