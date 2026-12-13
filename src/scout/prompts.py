@@ -53,8 +53,10 @@ Parsed so far: {parsed}"""
 PLAN = """You plan a job-board search for a market brief.
 
 Output contract: a SearchPlan.
-- title_variants: between two and five search titles: the role itself, common synonyms, and
-  seniority-qualified forms if a seniority was requested. Short, as recruiters write them.
+- title_variants: between two and five search titles for the SAME role: the role itself, its common
+  synonyms, and seniority-qualified forms (e.g. "Senior Data Analyst"). Never adjacent or different
+  roles: for a data analyst, not business analyst, data engineer or data scientist. Short, as
+  recruiters write them. Every variant will count as this role when postings are judged.
 - where: the city or region to search; an empty string means the whole country.
 - country_code: the Adzuna country code given below.
 - max_days_old: {max_days_old}. target_postings: {target_postings}.
@@ -94,7 +96,8 @@ Postings found per title variant: {counts}
 Request: {request}"""
 
 BROADEN_STEP_1 = (
-    "First retry: keep the location; add two or three broader or adjacent job titles; drop seniority "
+    "First retry: keep the location; add two or three broader titles for the same role (generic or "
+    "alternative names, never adjacent roles); drop seniority "
     "qualifiers from titles; set max_days_old to {max_days_old}."
 )
 BROADEN_STEP_2 = (
@@ -105,10 +108,13 @@ BROADEN_STEP_2 = (
 BATCH_EXTRACT = """You extract structured facts from job postings for a market analysis.
 
 Role being researched: {role} (seniority: {seniority}, location: {location}).
+Titles that count as this role: {titles}.
+{seniority_rule}
 
 Return a BatchExtraction with exactly one item per posting id below, using the id verbatim.
 For each posting:
-- is_relevant: true only if the posting is for the researched role. Adjacent roles (e.g. a data
+- is_relevant: true if the posting is for the researched role, including any title that counts as
+  this role and its seniority-qualified forms. Adjacent roles (e.g. a data
   engineer when researching data analysts, a civil engineer when researching software engineers) are
   not relevant.
 - seniority and work_mode: as stated or clearly implied; otherwise "unknown".
@@ -151,3 +157,12 @@ Facts sheet (JSON):
 
 WRITE_BRIEF_FIX = """Your draft used numbers that are not in the facts sheet: {violations}.
 Rewrite the draft using only values from "formatted", verbatim, or remove those numbers."""
+
+SENIORITY_ANY = (
+    "The request accepts any seniority: never mark a posting irrelevant because of its level "
+    "(intern, junior, senior, lead, manager or director of the same role are all relevant)."
+)
+SENIORITY_SPECIFIC = (
+    "The requested seniority is {seniority}; record each posting's level in the seniority field, but judge "
+    "relevance on the role, not the level."
+)

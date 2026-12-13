@@ -99,8 +99,10 @@ class BatchState(TypedDict):
     batch        The postings in this batch.
     batch_index  Position of the batch, for logging.
     request      The hiring request, so relevance is judged against the right role.
+    titles       The plan's title variants: titles that count as this role when judging relevance.
     """
 
     batch: list[Posting]
     batch_index: int
     request: HiringRequest
+    titles: list[str]

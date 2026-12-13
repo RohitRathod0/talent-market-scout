@@ -20,10 +20,20 @@ def dispatch_batches(state: ScoutState) -> list[Send] | str:
     postings = state.get("postings", [])
     if not postings:
         return "merge_analysis"
+    titles = role_titles(state)
     return [
-        Send("analyse_batch", {"batch": batch, "batch_index": i, "request": state["request"]})
+        Send("analyse_batch", {"batch": batch, "batch_index": i, "request": state["request"], "titles": titles})
         for i, batch in enumerate(chunk(postings))
     ]
+
+
+def role_titles(state: ScoutState) -> list[str]:
+    """Titles that count as the researched role: the plan's variants (all the same role by construction)."""
+    plan = state.get("plan")
+    if plan:
+        return list(plan.title_variants)
+    req = state.get("request")
+    return [req.role] if req and req.role else []
 
 
 def _serialise(postings: list[Posting]) -> str:
@@ -36,13 +46,17 @@ def _serialise(postings: list[Posting]) -> str:
     )
 
 
-def _messages(req: HiringRequest, postings: list[Posting]) -> list:
+def _messages(req: HiringRequest, postings: list[Posting], titles: list[str]) -> list:
+    seniority_rule = (prompts.SENIORITY_ANY if req.seniority == "any"
+                      else prompts.SENIORITY_SPECIFIC.format(seniority=req.seniority))
     return [
         SystemMessage(
             prompts.BATCH_EXTRACT.format(
                 role=req.role or req.raw_text,
                 seniority=req.seniority,
                 location=req.location or "any",
+                titles=", ".join(f'"{t}"' for t in (titles or [req.role or req.raw_text])),
+                seniority_rule=seniority_rule,
                 max_skills=15,
                 postings=_serialise(postings),
             )
@@ -51,15 +65,18 @@ def _messages(req: HiringRequest, postings: list[Posting]) -> list:
     ]
 
 
-def _call(req: HiringRequest, postings: list[Posting], purpose: str) -> tuple[list[PostingExtraction], str | None]:
+def _call(
+    req: HiringRequest, postings: list[Posting], titles: list[str], purpose: str
+) -> tuple[list[PostingExtraction], str | None]:
     try:
-        return structured_call(BatchExtraction, _messages(req, postings), purpose=purpose).items, None
+        return structured_call(BatchExtraction, _messages(req, postings, titles), purpose=purpose).items, None
     except LLMStructuredOutputError as e:
         return [], str(e)
 
 
 def analyse_batch(state: BatchState) -> dict:
     batch, idx, req = state["batch"], state["batch_index"], state["request"]
+    titles = state.get("titles") or []
     ids = [p.id for p in batch]
     wanted = set(ids)
     errors: list[str] = []
@@ -70,13 +87,13 @@ def analyse_batch(state: BatchState) -> dict:
             if it.posting_id in wanted and it.posting_id not in got:
                 got[it.posting_id] = it
 
-    items, err = _call(req, batch, f"batch_{idx}")
+    items, err = _call(req, batch, titles, f"batch_{idx}")
     if err:
         errors.append(f"Batch {idx}: extraction failed ({err}).")
     absorb(items)
     if len(got) < config.BATCH_COVERAGE_MIN * len(ids):
         missing = [p for p in batch if p.id not in got]
-        items, err = _call(req, missing, f"batch_{idx}_missing")
+        items, err = _call(req, missing, titles, f"batch_{idx}_missing")
         if err:
             errors.append(f"Batch {idx}: re-ask for missing ids failed ({err}).")
         absorb(items)
