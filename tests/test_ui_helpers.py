@@ -1,0 +1,63 @@
+from datetime import UTC, datetime
+
+from scout.schemas import Posting
+from scout.ui_helpers import (
+    answers_payload,
+    evidence_rows,
+    load_secrets,
+    plan_edit_payload,
+    progress_label,
+    split_list,
+)
+
+PLAN = {"title_variants": ["Data Analyst", "BI Analyst"], "where": "Bangalore", "country_code": "in",
+        "max_days_old": 30, "target_postings": 150, "exclude_keywords": []}
+
+
+def test_plan_form_unchanged_is_approve():
+    form = {"title_variants": "Data Analyst, BI Analyst", "where": "Bangalore", "max_days_old": 30,
+            "target_postings": 150, "exclude_keywords": ""}
+    assert plan_edit_payload(PLAN, form) == {"action": "approve"}
+
+
+def test_plan_form_edits_only_changed_fields():
+    form = {"title_variants": "Data Analyst,\nReporting Analyst", "where": " Mumbai ", "max_days_old": 60,
+            "target_postings": 150, "exclude_keywords": "intern"}
+    assert plan_edit_payload(PLAN, form) == {
+        "action": "edit",
+        "plan": {"title_variants": ["Data Analyst", "Reporting Analyst"], "exclude_keywords": ["intern"],
+                 "where": "Mumbai", "max_days_old": 60},
+    }
+
+
+def test_answers_payload_and_split():
+    assert answers_payload(["a?", "b?"], [" x ", ""]) == {"a?": "x", "b?": ""}
+    assert answers_payload(["a?"], []) == {"a?": ""}
+    assert split_list(" a, ,b\nc ") == ["a", "b", "c"]
+
+
+def test_load_secrets_env_wins():
+    env = {"PRIMARY_MODEL": "local:model"}
+    copied = load_secrets({"PRIMARY_MODEL": "cloud:model", "ADZUNA_APP_ID": "abc", "UNRELATED": "x"}, env)
+    assert copied == ["ADZUNA_APP_ID"]
+    assert env == {"PRIMARY_MODEL": "local:model", "ADZUNA_APP_ID": "abc"}
+
+
+def test_load_secrets_tolerates_missing_secrets_file():
+    class Broken:
+        def get(self, key):
+            raise FileNotFoundError("no secrets.toml")
+
+    assert load_secrets(Broken(), {}) == []
+
+
+def test_evidence_rows_only_relevant():
+    ps = [Posting(id=str(i), title=f"T{i}", url=f"https://x/{i}", created=datetime(2026, 12, 1, tzinfo=UTC))
+          for i in range(3)]
+    rows = evidence_rows({"postings": ps, "relevant_ids": ["0", "2"]})
+    assert [r["Title"] for r in rows] == ["T0", "T2"] and rows[0]["Posted"] == "2026-12-01"
+
+
+def test_progress_label():
+    assert progress_label("broaden").startswith("Too few")
+    assert progress_label("unknown_node") == "unknown_node"
