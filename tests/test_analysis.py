@@ -243,3 +243,24 @@ def test_check_draft_reports_fields():
         outlook_reason="Only 6 postings.",
     )
     assert check_draft(draft, facts) == {"insights[1]": ["₹99 LPA"]}
+
+
+@pytest.mark.parametrize("title", [
+    "IND_Analyst_Statistical Modeling_Advance Quantitative Analysis",
+    "Data-Analyst",
+    "Analyst/Data Analyst",
+    "Data Analyst|Remote",
+    "Sr_Data_Analyst",
+])
+def test_title_prefilter_splits_separators(title):
+    from scout.analysis.dedupe import _norm
+
+    assert "_" not in _norm(title) and "|" not in _norm(title)
+    kept, dropped = title_prefilter([P("1", title)], ["Data Analyst", "Analyst"], [])
+    assert len(kept) == 1, title
+
+
+def test_underscored_title_was_the_real_case():
+    kept, _ = title_prefilter([P("1", "IND_Analyst_Statistical Modeling_Advance Quantitative Analysis")],
+                              ["Data Analyst", "Business Analyst", "Data Analytics Specialist", "BI Analyst"], [])
+    assert len(kept) == 1

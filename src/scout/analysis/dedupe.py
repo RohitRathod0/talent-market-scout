@@ -12,13 +12,15 @@ from scout.schemas import Posting
 NEAR_DUP_TITLE_RATIO = 92  # token_set_ratio at which two titles at one employer count as the same job
 TITLE_PREFILTER_RATIO = 60  # permissive on purpose: the LLM relevance check does the fine filtering
 
+_SEPARATORS = re.compile(r"[_\-/|]+")  # word separators in titles such as "IND_Analyst_Statistical"
 _PUNCT = re.compile(r"[^\w\s]")
 _SPACES = re.compile(r"\s+")
 _EPOCH = datetime.min.replace(tzinfo=UTC)
 
 
 def _norm(s: str | None) -> str:
-    return _SPACES.sub(" ", _PUNCT.sub(" ", (s or "").lower())).strip()
+    text = _SEPARATORS.sub(" ", (s or "").lower())
+    return _SPACES.sub(" ", _PUNCT.sub(" ", text)).strip()
 
 
 def _created(p: Posting) -> datetime:
