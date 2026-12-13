@@ -153,6 +153,12 @@ def test_clear_run_end_to_end(world, tmp_path):
     q = json.loads((tmp_path / "questions.json").read_text(encoding="utf-8"))
     assert q["questions"] == [] and "no pause" in q["note"]
     assert "tool call search_jobs" in (tmp_path / "run_log.txt").read_text(encoding="utf-8")
+    rows = json.loads((tmp_path / "postings.json").read_text(encoding="utf-8"))
+    assert len(rows) == 120 and all(r["skills"] for r in rows)
+    assert {"seniority", "work_mode", "pay_in_text", "relevant"} <= set(rows[0])
+    # the top skill count in the brief can be re-derived from postings.json alone
+    top = state["facts"].skills.top_skills[0]
+    assert sum(top.skill in r["skills"] for r in rows if r["relevant"]) == top.count
 
 
 def test_ambiguous_run_pauses_and_resumes(world):

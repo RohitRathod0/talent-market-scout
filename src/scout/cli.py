@@ -93,16 +93,26 @@ def ask_plan_review(payload: dict, auto_approve: bool) -> Any:
 
 
 def posting_rows(state: dict) -> list[dict]:
+    """The evidence trail: each analysed posting with what the model extracted from it, so every number
+    in the brief (pay median, skill counts) can be re-derived by hand from this file."""
     relevant = set(state.get("relevant_ids") or [])
-    return [
-        {
+    extractions = {}
+    for e in state.get("batch_results", []):
+        extractions.setdefault(e.posting_id, e)
+    rows = []
+    for p in state.get("postings", []):
+        e = extractions.get(p.id)
+        rows.append({
             "id": p.id, "title": p.title, "company": p.company, "location": p.location, "url": p.url,
             "created": p.created.isoformat() if p.created else None,
             "salary_min": p.salary_min, "salary_max": p.salary_max, "salary_is_predicted": p.salary_is_predicted,
             "relevant": p.id in relevant,
-        }
-        for p in state.get("postings", [])
-    ]
+            "seniority": e.seniority if e else None,
+            "work_mode": e.work_mode if e else None,
+            "skills": list(e.skills) if e else [],
+            "pay_in_text": e.pay_in_text.model_dump() if e and e.pay_in_text else None,
+        })
+    return rows
 
 
 def write_outputs(out_dir: Path, state: dict, run_log: RunLog) -> None:
