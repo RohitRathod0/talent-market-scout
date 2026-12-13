@@ -1,0 +1,103 @@
+"""Parallel batch analysis: dispatch_batches (Send fan-out), analyse_batch, merge_analysis (fan-in)."""
+
+from __future__ import annotations
+
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.types import Send
+
+from scout import config, prompts
+from scout.llm import LLMStructuredOutputError, structured_call
+from scout.schemas import BatchExtraction, HiringRequest, Posting, PostingExtraction
+from scout.state import BatchState, ScoutState
+
+
+def chunk(postings: list[Posting], size: int = config.ANALYSIS_BATCH_SIZE) -> list[list[Posting]]:
+    return [postings[i : i + size] for i in range(0, len(postings), size)]
+
+
+def dispatch_batches(state: ScoutState) -> list[Send] | str:
+    """One Send per batch of ANALYSIS_BATCH_SIZE postings; straight to merge_analysis if there are none."""
+    postings = state.get("postings", [])
+    if not postings:
+        return "merge_analysis"
+    return [
+        Send("analyse_batch", {"batch": batch, "batch_index": i, "request": state["request"]})
+        for i, batch in enumerate(chunk(postings))
+    ]
+
+
+def _serialise(postings: list[Posting]) -> str:
+    def clean(s: str | None) -> str:
+        return " ".join((s or "").replace("|", "/").split())
+
+    return "\n".join(
+        f"{p.id} | {clean(p.title)} | {clean(p.company) or 'unknown'} | {clean(p.description)[: config.DESC_CHAR_LIMIT]}"
+        for p in postings
+    )
+
+
+def _messages(req: HiringRequest, postings: list[Posting]) -> list:
+    return [
+        SystemMessage(
+            prompts.BATCH_EXTRACT.format(
+                role=req.role or req.raw_text,
+                seniority=req.seniority,
+                location=req.location or "any",
+                max_skills=15,
+                postings=_serialise(postings),
+            )
+        ),
+        HumanMessage("Extract one item per posting id."),
+    ]
+
+
+def _call(req: HiringRequest, postings: list[Posting], purpose: str) -> tuple[list[PostingExtraction], str | None]:
+    try:
+        return structured_call(BatchExtraction, _messages(req, postings), purpose=purpose).items, None
+    except LLMStructuredOutputError as e:
+        return [], str(e)
+
+
+def analyse_batch(state: BatchState) -> dict:
+    batch, idx, req = state["batch"], state["batch_index"], state["request"]
+    ids = [p.id for p in batch]
+    wanted = set(ids)
+    errors: list[str] = []
+    got: dict[str, PostingExtraction] = {}
+
+    def absorb(items: list[PostingExtraction]) -> None:
+        for it in items:
+            if it.posting_id in wanted and it.posting_id not in got:
+                got[it.posting_id] = it
+
+    items, err = _call(req, batch, f"batch_{idx}")
+    if err:
+        errors.append(f"Batch {idx}: extraction failed ({err}).")
+    absorb(items)
+    if len(got) < config.BATCH_COVERAGE_MIN * len(ids):
+        missing = [p for p in batch if p.id not in got]
+        items, err = _call(req, missing, f"batch_{idx}_missing")
+        if err:
+            errors.append(f"Batch {idx}: re-ask for missing ids failed ({err}).")
+        absorb(items)
+    still_missing = [i for i in ids if i not in got]
+    if still_missing:
+        errors.append(
+            f"Batch {idx}: {len(still_missing)} postings not analysed by the model; counted as relevant with no skills."
+        )
+        for i in still_missing:
+            got[i] = PostingExtraction(posting_id=i, is_relevant=True)
+    update: dict = {"batch_results": [got[i] for i in ids]}
+    if errors:
+        update["errors"] = errors
+    return update
+
+
+def merge_analysis(state: ScoutState) -> dict:
+    """The reducer already concatenated every batch's results; join them to postings by id."""
+    by_id: dict[str, PostingExtraction] = {}
+    for e in state.get("batch_results", []):
+        by_id.setdefault(e.posting_id, e)
+    postings = state.get("postings", [])
+    relevant = [p.id for p in postings if (e := by_id.get(p.id)) is None or e.is_relevant]
+    return {"relevant_ids": relevant, "n_analysed": sum(p.id in by_id for p in postings)}
