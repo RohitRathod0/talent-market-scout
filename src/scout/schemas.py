@@ -258,6 +258,7 @@ class RunNotes(BaseModel):
     assumptions: list[str] = Field(default_factory=list)
     errors: list[str] = Field(default_factory=list)
     rule_outlook: str = ""
+    relevance: str = Field("", description="How relevance was decided, e.g. '30 relevant by title match, 11 by model judgement'.")
     data_source: str = "Adzuna job search API"
     model: str = ""
 

@@ -60,6 +60,7 @@ def to_markdown(brief: MarketBrief, facts: FactsSheet | None = None, postings: l
         f"- Date range: {rn.date_range}",
         f"- Broadened searches used: {rn.retries_used}",
         f"- Rule-based outlook: {rn.rule_outlook}",
+        f"- Relevance: {rn.relevance or 'n/a'}",
         f"- Model: {rn.model}",
     ]
     for a in rn.search_attempts:

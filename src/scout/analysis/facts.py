@@ -47,12 +47,18 @@ def build_facts(
     duplicates_removed: int,
     max_days_old: int,
     now: datetime | None = None,
+    relevant_ids: list[str] | None = None,
 ) -> tuple[FactsSheet, list[str]]:
     """Compute demand, compensation and skill facts over the relevant postings."""
     assumptions: list[str] = []
     ext_by_id = {e.posting_id: e for e in extractions}
-    relevant = [p for p in postings if (e := ext_by_id.get(p.id)) is None or e.is_relevant]
-    relevant_ext = [ext_by_id[p.id] for p in relevant if p.id in ext_by_id]
+    if relevant_ids is None:  # no merge decision available: fall back to the model's verdicts
+        relevant = [p for p in postings if (e := ext_by_id.get(p.id)) is None or e.is_relevant]
+    else:
+        keep = set(relevant_ids)
+        relevant = [p for p in postings if p.id in keep]
+    # relevance was decided by merge_analysis (title match or model); mark the kept extractions relevant
+    relevant_ext = [ext_by_id[p.id].model_copy(update={"is_relevant": True}) for p in relevant if p.id in ext_by_id]
 
     market_ccy = config.currency_for(country_code) or "USD"
     target_ccy = (request.currency or market_ccy).upper()

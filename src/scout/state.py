@@ -55,6 +55,7 @@ class ScoutState(TypedDict, total=False):
     batch_results           Per-posting LLM extractions. Parallel ``Send`` branches each return a list
                             and ``operator.add`` concatenates them (the fan-in).
     relevant_ids            Posting ids judged relevant after merge_analysis.
+    relevance_source        Per posting id, how relevance was decided: "title_match" (rule) or "llm".
     n_analysed              Number of postings that went through LLM analysis.
     facts                   ``FactsSheet``: every number the brief may use, computed in code.
     draft                   The writer model's ``BriefDraft`` (prose only), after the number guard.
@@ -84,6 +85,7 @@ class ScoutState(TypedDict, total=False):
     insufficient_data: bool
     batch_results: Annotated[list[PostingExtraction], operator.add]
     relevant_ids: list[str]
+    relevance_source: dict[str, str]
     n_analysed: int
     facts: FactsSheet
     draft: BriefDraft

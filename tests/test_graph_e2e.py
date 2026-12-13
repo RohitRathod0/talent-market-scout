@@ -239,7 +239,8 @@ def test_too_few_relevant_after_analysis_broadens_without_reanalysing(world):
     """88 postings pass the fetch check but only 20 are relevant: broaden twice, flag insufficient,
     and never send the same posting to the model twice."""
     primary, board, calls = world
-    first = [posting(i) for i in range(88)]
+    # 20 exact titles (relevant by title match) + 68 borderline titles the model rejects
+    first = [posting(i) if i < 20 else posting(i, title="Data Analyst Consultant") for i in range(88)]
     board[("Data Analyst", "Bangalore")] = first
     board[("Data Analyst", "")] = first[:40] + [posting(i, where="Whole") for i in range(200, 205)]
     relevant = {p["id"] for p in first[:20]}
@@ -308,3 +309,17 @@ def test_clarified_request_applies_excludes_to_titles_only(world):
     ids = {p.id for p in state["postings"]}
     assert "Aus50" not in ids  # "Civil Engineer" title excluded in code
     assert "Aus51" in ids  # a software title whose description mentions civil is kept
+
+
+def test_relevance_source_in_outputs(world, tmp_path):
+    primary, board, _ = world
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(35)] + [
+        posting(i, title="Data Analyst Consultant") for i in range(35, 40)]
+    log = cli.RunLog()
+    state = cli.run("Data Analyst, Bangalore", graph=new_graph(), run_log=log)
+    assert state["brief"].run_notes.relevance == "35 relevant by title match, 5 by model judgement"
+    assert "Relevance: 35 relevant by title match, 5 by model judgement" in state["brief_markdown"]
+    cli.write_outputs(tmp_path, state, log)
+    rows = json.loads((tmp_path / "postings.json").read_text(encoding="utf-8"))
+    sources = {r["title"]: r["relevance_source"] for r in rows}
+    assert sources == {"Data Analyst": "title_match", "Data Analyst Consultant": "llm"}

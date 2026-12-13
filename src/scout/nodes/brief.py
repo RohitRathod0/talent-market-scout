@@ -14,6 +14,7 @@ from scout.analysis.facts import build_facts
 from scout.analysis.number_guard import check, check_draft
 from scout.analysis.outlook import rule_outlook
 from scout.llm import LLMStructuredOutputError, structured_call
+from scout.nodes.analyse import relevance_summary
 from scout.render import to_markdown
 from scout.schemas import (
     BriefDraft,
@@ -73,6 +74,7 @@ def compute_facts(state: ScoutState) -> dict:
         n_fetched=len(state.get("raw_postings", [])),
         duplicates_removed=state.get("duplicates_removed", 0),
         max_days_old=plan.max_days_old if plan else config.DEFAULT_MAX_DAYS_OLD,
+        relevant_ids=state.get("relevant_ids"),
     )
     return {"facts": facts, "assumptions": assumptions}
 
@@ -253,6 +255,7 @@ def finalize(state: ScoutState) -> dict:
         assumptions=_unique(state.get("assumptions", []) + data_limit_notes(facts, RunNotes().data_source)),
         errors=_unique(state.get("errors", []) + errors),
         rule_outlook=f"{rule_label}: {signals['rule']}",
+        relevance=relevance_summary(state),
         model=llm.model_label(),
     )
     req = state["request"]

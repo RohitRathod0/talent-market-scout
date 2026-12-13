@@ -6,6 +6,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import Send
 
 from scout import config, prompts
+from scout.analysis.relevance import title_match
 from scout.llm import LLMStructuredOutputError, structured_call
 from scout.schemas import BatchExtraction, HiringRequest, Posting, PostingExtraction
 from scout.state import BatchState, ScoutState
@@ -118,13 +119,34 @@ def analyse_batch(state: BatchState) -> dict:
 
 
 def merge_analysis(state: ScoutState) -> dict:
-    """The reducer already concatenated every batch's results; join them to postings by id."""
+    """The reducer already concatenated every batch's results; join them to postings by id and decide
+    relevance. A title that matches a plan title is relevant by rule ("title_match"); otherwise the
+    model's verdict decides ("llm"). The model's skills, pay and seniority are used either way."""
     by_id: dict[str, PostingExtraction] = {}
     for e in state.get("batch_results", []):
         by_id.setdefault(e.posting_id, e)
     postings = state.get("postings", [])
-    relevant = [p.id for p in postings if (e := by_id.get(p.id)) is None or e.is_relevant]
-    return {"relevant_ids": relevant, "n_analysed": sum(p.id in by_id for p in postings)}
+    variants = role_titles(state)
+    relevant: list[str] = []
+    source: dict[str, str] = {}
+    for p in postings:
+        if title_match(p.title, variants):
+            source[p.id] = "title_match"
+            relevant.append(p.id)
+        else:
+            source[p.id] = "llm"
+            e = by_id.get(p.id)
+            if e is None or e.is_relevant:
+                relevant.append(p.id)
+    return {"relevant_ids": relevant, "relevance_source": source, "n_analysed": sum(p.id in by_id for p in postings)}
+
+
+def relevance_summary(state: ScoutState) -> str:
+    """'N relevant by title match, M by model judgement' for run notes."""
+    source = state.get("relevance_source") or {}
+    rel = state.get("relevant_ids") or []
+    by_title = sum(source.get(i) == "title_match" for i in rel)
+    return f"{by_title} relevant by title match, {len(rel) - by_title} by model judgement"
 
 
 def route_after_merge(state: ScoutState) -> str:
