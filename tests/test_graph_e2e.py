@@ -227,3 +227,47 @@ def test_mermaid_export(tmp_path):
     text = export_mermaid(tmp_path / "graph.mmd")
     for node in ("intake", "clarify", "fetch_agent", "analyse_batch", "write_brief"):
         assert node in text
+
+
+def test_too_few_relevant_after_analysis_broadens_without_reanalysing(world):
+    """88 postings pass the fetch check but only 20 are relevant: broaden twice, flag insufficient,
+    and never send the same posting to the model twice."""
+    primary, board, calls = world
+    first = [posting(i) for i in range(88)]
+    board[("Data Analyst", "Bangalore")] = first
+    board[("Data Analyst", "")] = first[:40] + [posting(i, where="Whole") for i in range(200, 205)]
+    relevant = {p["id"] for p in first[:20]}
+    analysed: list[str] = []
+
+    def extract_20(messages):
+        ids = re.findall(r"^(\S+) \| ", messages[0].content, re.M)
+        analysed.extend(ids)
+        return BatchExtraction(items=[PostingExtraction(posting_id=i, is_relevant=i in relevant or i.startswith("Who"),
+                                                        skills=["SQL"]) for i in ids])
+
+    primary.respond(BatchExtraction, extract_20)
+    primary.script_tools(tool_calls(("Data Analyst", "Bangalore", 1), ("Data Analyst", "Bangalore", 2)))
+    log = cli.RunLog()
+    state = cli.run("Data Analyst, Bangalore", graph=new_graph(), run_log=log)
+
+    nodes = [line.split("NODE    ")[1] for line in log.lines if "NODE    " in line and "tool call" not in line]
+    assert nodes.count("broaden") == 2
+    assert nodes.count("merge_analysis") >= 3  # once per pass
+    assert len(analysed) == len(set(analysed)), "a posting was analysed twice"
+    assert set(analysed) == {p["id"] for p in first} | {f"Who{i}" for i in range(200, 205)}
+    brief = state["brief"]
+    assert brief.run_notes.insufficient_data is True
+    assert brief.run_notes.retries_used == 2
+    assert len(state["relevant_ids"]) == 25
+    assert any("Only 25 relevant postings found after 2 broadened searches" in a for a in brief.run_notes.assumptions)
+    assert any("Only 20 relevant postings found; search widened" in a for a in brief.run_notes.assumptions)
+    assert all(i.confidence != "High" for i in brief.insights)
+
+
+def test_enough_relevant_after_analysis_skips_broaden(world):
+    primary, board, _ = world
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(45)]
+    log = cli.RunLog()
+    state = cli.run("Data Analyst, Bangalore", graph=new_graph(), run_log=log)
+    assert not any("broaden" in line for line in log.lines)
+    assert state["brief"].run_notes.insufficient_data is False

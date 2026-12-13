@@ -6,6 +6,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from scout import config, prompts
 from scout.llm import LLMStructuredOutputError, structured_call
+from scout.nodes.collect import found_label
 from scout.nodes.plan import MAX_TITLE_VARIANTS, clamp_plan, plan_summary, strip_seniority
 from scout.schemas import SearchPlan
 from scout.state import ScoutState
@@ -71,16 +72,16 @@ def broaden(state: ScoutState) -> dict:
         errors.append(f"Broaden planner failed ({e}); widened in code.")
     new = clamp_plan(enforce_ladder(old, proposed, attempt), state.get("request"))
 
-    n = len(state.get("postings", []))
+    n = found_label(state)
     if attempt == 1:
         note = (
-            f"Only {n} postings found; search widened to titles {', '.join(new.title_variants)} "
+            f"Only {n} found; search widened to titles {', '.join(new.title_variants)} "
             f"and the last {new.max_days_old} days."
         )
     else:
         frm = old.where or f"all of {old.country_code.upper()}"
         to = new.where or f"all of {new.country_code.upper()}"
-        note = f"Still only {n} postings; search widened from {frm} to {to}, last {new.max_days_old} days."
+        note = f"Still only {n}; search widened from {frm} to {to}, last {new.max_days_old} days."
     update: dict = {
         "plan": new,
         "attempt": attempt,

@@ -15,7 +15,7 @@ from langgraph.store.base import BaseStore
 from langgraph.store.memory import InMemoryStore
 
 from scout import config, schemas
-from scout.nodes.analyse import analyse_batch, dispatch_batches, merge_analysis
+from scout.nodes.analyse import analyse_batch, dispatch_batches, merge_analysis, route_after_merge
 from scout.nodes.brief import compute_facts, finalize, write_brief
 from scout.nodes.broaden import broaden
 from scout.nodes.clarify import clarify
@@ -94,7 +94,7 @@ def builder() -> StateGraph:
     g.add_edge("broaden", "fetch_agent")
     g.add_conditional_edges("mark_insufficient", dispatch_batches, ["analyse_batch", "merge_analysis"])
     g.add_edge("analyse_batch", "merge_analysis")
-    g.add_edge("merge_analysis", "compute_facts")
+    g.add_conditional_edges("merge_analysis", route_after_merge, ["compute_facts", "broaden", "mark_insufficient"])
     g.add_edge("compute_facts", "write_brief")
     g.add_edge("write_brief", "finalize")
     g.add_edge("finalize", "save_preferences")

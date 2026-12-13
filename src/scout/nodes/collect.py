@@ -78,11 +78,19 @@ def route_after_collect(state: ScoutState):
     return "mark_insufficient"
 
 
+def found_label(state: ScoutState) -> str:
+    """'12 relevant postings' once the relevance check has run, else '12 postings'."""
+    if "relevant_ids" in state:
+        return f"{len(state['relevant_ids'])} relevant postings"
+    return f"{len(state.get('postings', []))} postings"
+
+
 def mark_insufficient(state: ScoutState) -> dict:
-    n = len(state.get("postings", []))
+    """Reached from collect (too few postings) or from merge_analysis (too few relevant ones)."""
     return {
         "insufficient_data": True,
         "assumptions": [
-            f"Only {n} postings found after {config.MAX_BROADEN_RETRIES} broadened searches; findings are directional."
+            f"Only {found_label(state)} found after {config.MAX_BROADEN_RETRIES} broadened searches; "
+            "findings are directional."
         ],
     }

@@ -15,9 +15,16 @@ def chunk(postings: list[Posting], size: int = config.ANALYSIS_BATCH_SIZE) -> li
     return [postings[i : i + size] for i in range(0, len(postings), size)]
 
 
+def pending_postings(state: ScoutState) -> list[Posting]:
+    """Postings with no extraction yet. ``batch_results`` accumulates across passes, so it is the cache:
+    after a broadened search only the new postings are sent to the model."""
+    done = {e.posting_id for e in state.get("batch_results", [])}
+    return [p for p in state.get("postings", []) if p.id not in done]
+
+
 def dispatch_batches(state: ScoutState) -> list[Send] | str:
-    """One Send per batch of ANALYSIS_BATCH_SIZE postings; straight to merge_analysis if there are none."""
-    postings = state.get("postings", [])
+    """One Send per batch of ANALYSIS_BATCH_SIZE not-yet-analysed postings; straight to merge_analysis if none."""
+    postings = pending_postings(state)
     if not postings:
         return "merge_analysis"
     titles = role_titles(state)
@@ -118,3 +125,13 @@ def merge_analysis(state: ScoutState) -> dict:
     postings = state.get("postings", [])
     relevant = [p.id for p in postings if (e := by_id.get(p.id)) is None or e.is_relevant]
     return {"relevant_ids": relevant, "n_analysed": sum(p.id in by_id for p in postings)}
+
+
+def route_after_merge(state: ScoutState) -> str:
+    """Sufficiency after relevance: enough relevant postings (or already flagged insufficient) -> facts;
+    too few with retries left -> broaden; retries used up -> mark_insufficient."""
+    if len(state.get("relevant_ids", [])) >= config.MIN_POSTINGS or state.get("insufficient_data"):
+        return "compute_facts"
+    if state.get("attempt", 0) < config.MAX_BROADEN_RETRIES:
+        return "broaden"
+    return "mark_insufficient"
