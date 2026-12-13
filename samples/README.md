@@ -40,7 +40,7 @@ python -m scout.cli "Engineer, Texas" --out samples/02_ambiguous_engineer-texas 
 - **Paused once** with two questions: which engineering discipline, and all of Texas or one city.
   Answers: "Software engineering" and "Austin". The run resumed on the same thread and searched for
   Software Engineer in Austin.
-- **Funnel:** 453 fetched → 135 duplicates removed → 256 analysed → **226 relevant** (132 by title match,
+- **Funnel:** 453 fetched → 135 duplicates removed → 62 dropped by the title filter → 256 analysed → **226 relevant** (132 by title match,
   94 by model judgement).
 - **Pay:** 67 postings disclose pay (65 in Adzuna's salary fields, 2 stated only in the description text);
   median $169k, P25–P75 $143k–$190k (annual). 159 postings carried only Adzuna-estimated salaries and
