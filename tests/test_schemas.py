@@ -100,3 +100,13 @@ def test_config_currency_and_fx():
     assert config.currency_for("xx") is None
     assert config.convert_currency(100, "USD", "USD") == 100
     assert config.convert_currency(1, "GBP", "USD") == pytest.approx(config.FX_TO_USD["GBP"])
+
+
+def test_provider_keys_exported_to_environment(monkeypatch):
+    import os
+
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setenv("GOOGLE_API_KEY", "from-env")
+    config.export_provider_keys(config.Settings(_env_file=None, groq_api_key="g", google_api_key="from-file"))
+    assert os.environ["GROQ_API_KEY"] == "g"
+    assert os.environ["GOOGLE_API_KEY"] == "from-env"  # a real environment variable wins

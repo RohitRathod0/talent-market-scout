@@ -57,6 +57,15 @@ def answers_for(questions: list[str], given: Any) -> list[str]:
     return normalise_answers(questions, given)
 
 
+def prompt(text: str) -> str:
+    """input() that treats a closed stdin (non-interactive run) as an empty answer."""
+    try:
+        return input(text).strip()
+    except EOFError:
+        print("(no input available; leaving it blank)")
+        return ""
+
+
 def ask_clarification(payload: dict, given: Any) -> dict[str, str]:
     questions = payload["questions"]
     print(f"\nI need a little more detail (round {payload['round']}):")
@@ -67,7 +76,7 @@ def ask_clarification(payload: dict, given: Any) -> dict[str, str]:
         return dict(zip(questions, answers, strict=True))
     out = {}
     for q in questions:
-        out[q] = input(f"  ? {q}\n  > ").strip()
+        out[q] = prompt(f"  ? {q}\n  > ")
     return out
 
 
@@ -79,7 +88,7 @@ def ask_plan_review(payload: dict, auto_approve: bool) -> Any:
     if auto_approve:
         print("  > approve")
         return {"action": "approve"}
-    text = input("Press Enter to approve, or describe a change (e.g. 'also search BI analyst'): ").strip()
+    text = prompt("Press Enter to approve, or describe a change (e.g. 'also search BI analyst'): ")
     return {"action": "approve"} if not text else text
 
 

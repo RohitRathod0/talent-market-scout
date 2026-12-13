@@ -6,6 +6,7 @@ Each constant carries the reason for its value. The confidence thresholds (R18) 
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -29,9 +30,22 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
 
+PROVIDER_KEY_ENV = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY")
+
+
+def export_provider_keys(settings: Settings) -> None:
+    """Provider SDKs read their keys from the environment, not from Settings; export any found in .env."""
+    for name in PROVIDER_KEY_ENV:
+        value = getattr(settings, name.lower())
+        if value and not os.environ.get(name):
+            os.environ[name] = value
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    export_provider_keys(s)
+    return s
 
 
 # ---------------------------------------------------------------- search & retry loop
