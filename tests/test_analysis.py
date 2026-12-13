@@ -44,7 +44,7 @@ def test_dedupe_exact_and_near_duplicates():
         P("1", days=5),
         P("1", days=5),  # same id
         P("2", title="Data Analyst!", days=3),  # same normalised key as 1
-        P("3", title="Data Analyst - Bangalore", days=2),  # newest near-dup of 1 and 2: the one kept
+        P("3", title="Data Analysts", days=2),  # newest near-dup of 1 and 2 (plural): the one kept
         P("4", company="Globex"),  # different company
         P("5", location="Pune"),  # same company, other city: kept
         P("6", title="Python Developer"),  # different job
@@ -264,3 +264,26 @@ def test_underscored_title_was_the_real_case():
     kept, _ = title_prefilter([P("1", "IND_Analyst_Statistical Modeling_Advance Quantitative Analysis")],
                               ["Data Analyst", "Business Analyst", "Data Analytics Specialist", "BI Analyst"], [])
     assert len(kept) == 1
+
+
+@pytest.mark.parametrize("kept_title,other_title", [
+    ("Senior IT Business Analyst", "SAP Senior Business Systems Analyst"),  # Zimmer Biomet, live run
+    ("BI Data Analyst - Power Platform", "BI Analyst"),
+    ("Data Analyst", "Senior Data Analyst"),
+    ("Data Analyst - Bangalore", "Data Analyst"),
+])
+def test_near_dupe_must_not_merge_distinct_titles(kept_title, other_title):
+    ps = [P("1", kept_title, company="Zimmer Biomet", days=1), P("2", other_title, company="Zimmer Biomet", days=2)]
+    kept, removed = dedupe(ps)
+    assert removed == 0 and len(kept) == 2
+
+
+@pytest.mark.parametrize("a,b", [("Data Analyst", "Analyst, Data"), ("Senior Data Analyst", "Senior Data Analysts")])
+def test_near_dupe_merges_reorders_and_plurals(a, b):
+    kept, removed = dedupe([P("1", a, days=1), P("2", b, days=2)])
+    assert removed == 1 and kept[0].id == "1"
+
+
+def test_near_dupe_needs_same_company_and_location():
+    assert dedupe([P("1", "Data Analysts"), P("2", "Data Analyst", company="Other")])[1] == 0
+    assert dedupe([P("1", "Data Analysts"), P("2", "Data Analyst", location="Pune")])[1] == 0

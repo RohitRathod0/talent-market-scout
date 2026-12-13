@@ -9,7 +9,10 @@ from rapidfuzz import fuzz
 
 from scout.schemas import Posting
 
-NEAR_DUP_TITLE_RATIO = 92  # token_set_ratio at which two titles at one employer count as the same job
+# token_sort_ratio at which two titles at the same employer and location count as the same job.
+# token_sort (not token_set): token_set scores 100 whenever one title's words are contained in the other's,
+# which merged distinct jobs such as "SAP Senior Business Systems Analyst" / "Senior IT Business Analyst".
+NEAR_DUP_TITLE_RATIO = 95
 TITLE_PREFILTER_RATIO = 60  # permissive on purpose: the LLM relevance check does the fine filtering
 
 _SEPARATORS = re.compile(r"[_\-/|]+")  # word separators in titles such as "IND_Analyst_Statistical"
@@ -34,9 +37,8 @@ def dedupe(postings: list[Posting]) -> tuple[list[Posting], int]:
 
     1. same Adzuna id;
     2. same normalised (title, company, location);
-    3. near-duplicates: same company and location, and title token_set_ratio >= 92.
-       (We also require the same location so one employer's openings in different cities stay
-       separate; the PRD's rule is otherwise unchanged.)
+    3. near-duplicates: same company AND same location AND title token_sort_ratio >= 95
+       (catches reposts that differ only in punctuation, plurals or word order).
     """
     ordered = sorted(postings, key=_created, reverse=True)
     seen_ids: set[str] = set()
@@ -53,7 +55,7 @@ def dedupe(postings: list[Posting]) -> tuple[list[Posting], int]:
             continue
         if company:
             titles = by_employer.setdefault((company, location), [])
-            if any(fuzz.token_set_ratio(title, t) >= NEAR_DUP_TITLE_RATIO for t in titles):
+            if any(fuzz.token_sort_ratio(title, t) >= NEAR_DUP_TITLE_RATIO for t in titles):
                 continue
             titles.append(title)
         seen_keys.add(key)
