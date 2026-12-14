@@ -16,7 +16,8 @@ SECRET_KEYS = (
     "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY",
     "ADZUNA_CACHE", "STORE_PATH", "LOG_LEVEL", "APP_PASSCODE",
 )
-CONFIDENCE_COLOURS = {"High": "#1b7f3b", "Medium": "#b26a00", "Low": "#b3261e"}
+# Teal market palette (see scout.ui.theme): high teal, medium amber, low grey.
+CONFIDENCE_COLOURS = {"High": "#0F766E", "Medium": "#D97706", "Low": "#9CA3AF"}
 OUTLOOK_COLOURS = {"Favourable": "#1b7f3b", "Competitive": "#b26a00", "Hard to fill": "#b3261e"}
 
 
@@ -80,16 +81,3 @@ def insight_rows(brief: MarketBrief) -> list[dict]:
         }
         for i in brief.insights
     ]
-
-
-def evidence_rows(state: Mapping[str, Any], limit: int = 50) -> list[dict]:
-    relevant = set(state.get("relevant_ids") or [])
-    rows = []
-    for p in state.get("postings", []):
-        if relevant and p.id not in relevant:
-            continue
-        rows.append({"Title": p.title, "Company": p.company or "", "Location": p.location or "",
-                     "Posted": p.created.date().isoformat() if p.created else "", "Link": p.url})
-        if len(rows) >= limit:
-            break
-    return rows

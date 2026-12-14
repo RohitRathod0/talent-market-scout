@@ -84,7 +84,7 @@ def _edit(plan: Mapping[str, Any], role: str | None) -> dict | None:
 def plan_card(plan: Mapping[str, Any], role: str | None) -> dict | None:
     """Render the card. Returns the resume value (approve or edit) once the user decides, else None."""
     with st.container(border=True):
-        st.subheader("Review the search plan")
+        st.subheader("Review the search plan", anchor=False)
         if st.session_state.get(EDIT_KEY):
             return _edit(plan, role)
         return _view(plan, role)

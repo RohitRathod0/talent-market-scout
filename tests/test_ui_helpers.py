@@ -1,9 +1,6 @@
-from datetime import UTC, datetime
 
-from scout.schemas import Posting
 from scout.ui_helpers import (
     answers_payload,
-    evidence_rows,
     load_secrets,
     plan_edit_payload,
     split_list,
@@ -49,12 +46,6 @@ def test_load_secrets_tolerates_missing_secrets_file():
 
     assert load_secrets(Broken(), {}) == []
 
-
-def test_evidence_rows_only_relevant():
-    ps = [Posting(id=str(i), title=f"T{i}", url=f"https://x/{i}", created=datetime(2026, 12, 1, tzinfo=UTC))
-          for i in range(3)]
-    rows = evidence_rows({"postings": ps, "relevant_ids": ["0", "2"]})
-    assert [r["Title"] for r in rows] == ["T0", "T2"] and rows[0]["Posted"] == "2026-12-01"
 
 
 

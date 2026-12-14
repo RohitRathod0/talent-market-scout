@@ -125,6 +125,25 @@ Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and 
 8. **Brief:** the model writes the prose around those facts, the number guard checks it, and code
    assembles the final `MarketBrief`. Output is JSON plus Markdown.
 
+## UI
+
+A Streamlit app (`app/streamlit_app.py`, components in `src/scout/ui/`).
+
+**Landing:** type a request or pick an example, optionally turn on plan review, and click Run.
+
+![Landing page: request card with example pills and plan-review toggle](docs/img/landing.png)
+
+**Dashboard:** while the agent runs, a six-stage stepper (Understand → Plan → Fetch → Analyse →
+Compute → Write) shows live progress, then collapses to one line. Metric cards and charts use only
+the computed facts. Tabs: Brief, Market data, Postings and Trace.
+
+![Results dashboard: metric cards and the Market data tab](docs/img/dashboard.png)
+
+**Trace:** the search plan used, any plan edits (original vs edited), every search call's raw
+parameters, per-stage and per-node timings, and the run notes.
+
+![Trace tab: plan, plan edits, raw query parameters and timings](docs/img/trace.png)
+
 ## Architecture
 
 The agent is a LangGraph `StateGraph`. Dashed edges are conditional. Sufficiency is checked twice:

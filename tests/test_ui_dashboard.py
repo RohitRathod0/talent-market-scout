@@ -111,3 +111,33 @@ def test_every_chart_builds_a_valid_vega_spec():
     ]
     for chart in specs:
         assert chart.to_dict()["$schema"].startswith("https://vega.github.io/schema/vega-lite/")
+
+
+def test_pay_chart_has_exactly_one_amber_highlight_the_median():
+    import json
+
+    from scout.ui import charts
+    from scout.ui.theme import ACCENT, HIGHLIGHT
+
+    pay = [{"stat": k, "value": v, "label": str(v)}
+           for k, v in (("Min", 1.0), ("P25", 2.0), ("Median", 3.0), ("P75", 4.0), ("Max", 5.0))]
+    spec = charts.pay_range_chart(pay).to_dict()
+    layers = spec["layer"]
+    amber = [lyr for lyr in layers if json.dumps(lyr["mark"]).count(HIGHLIGHT)]
+    assert len(amber) == 1 and amber[0]["mark"]["type"] == "tick"
+    median_data = spec["datasets"][amber[0]["data"]["name"]]
+    assert [r["stat"] for r in median_data] == ["Median"]
+    bars = charts.bar_chart([{"skill": "SQL", "share": 0.4, "postings": 8}], "skill", "share", "Share",
+                            percent=True).to_dict()
+    assert bars["mark"]["color"] == ACCENT and HIGHLIGHT not in json.dumps(bars)
+
+
+def test_no_indigo_left_in_ui_code():
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    files = [*(root / "src" / "scout" / "ui").glob("*.py"), root / "src" / "scout" / "ui_helpers.py",
+             root / "app" / "streamlit_app.py", root / ".streamlit" / "config.toml"]
+    old = re.compile(r"4F46E5|4b3fd6|EEF0FF|C7CBFA|F5F6FF|E0E3FF|F5F6FB|violet", re.IGNORECASE)
+    assert [str(f) for f in files if old.search(f.read_text(encoding="utf-8"))] == []

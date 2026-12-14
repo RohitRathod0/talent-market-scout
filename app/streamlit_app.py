@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Optional passcode gate, so strangers can't spend the free-tier quotas on a public link.
 _PASSCODE = config.get_settings().app_passcode
 if _PASSCODE and not st.session_state.get("unlocked"):
-    st.title("Talent Market Scout")
+    st.title("Talent Market Scout", anchor=False)
     with st.form("passcode"):
         entered = st.text_input("Passcode", type="password")
         if st.form_submit_button("Enter"):
@@ -67,7 +67,6 @@ ss.setdefault("thread_id", None)
 ss.setdefault("cfg", None)
 ss.setdefault("pending", None)
 ss.setdefault("result", None)
-ss.setdefault("progress", [])
 ss.setdefault("error", None)
 ss.setdefault("has_run", False)
 ss.setdefault("tracker", None)
@@ -77,7 +76,6 @@ ss.setdefault("plan_original", None)
 def reset() -> None:
     for k in ("thread_id", "cfg", "pending", "result", "error", "tracker", "plan_original"):
         ss[k] = None
-    ss["progress"] = []
     ss[EDIT_KEY] = False
 
 
@@ -97,7 +95,6 @@ def drive(value) -> None:
             ss.result = graph.get_state(ss.cfg).values
     except AdzunaAuthError as e:
         ss.error = str(e)
-    ss.progress = tracker.completed_nodes()
     st.rerun()
 
 
@@ -135,7 +132,7 @@ if ss.thread_id is None:
 # ------------------------------------------------------------------ pauses
 elif ss.pending and ss.pending["type"] == "clarification":
     p = ss.pending
-    st.subheader(f"A few questions (round {p['round']})")
+    st.subheader(f"A few questions (round {p['round']})", anchor=False)
     with st.form(f"clarify-{p['round']}"):
         values = [st.text_input(q, key=f"q{p['round']}-{i}") for i, q in enumerate(p["questions"])]
         submitted = st.form_submit_button("Submit answers", type="primary")

@@ -46,7 +46,7 @@ def _brief_tab(state: Mapping[str, Any]) -> None:
             f"&nbsp; {html.escape(brief.hiring_outlook.reason)}",
             unsafe_allow_html=True,
         )
-        st.subheader(f"{brief.role} in {brief.location}")
+        st.subheader(f"{brief.role} in {brief.location}", anchor=False)
         st.write(brief.summary)
         if brief.run_notes.insufficient_data:
             st.warning("Too few postings even after broadening: findings are directional.")

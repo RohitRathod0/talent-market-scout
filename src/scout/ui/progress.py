@@ -13,6 +13,8 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
+from scout.ui.theme import ACCENT, ACCENT_TINT, BORDER, HIGHLIGHT, HIGHLIGHT_BG, MUTED, PILL_BG, SURFACE, TEXT
+
 # User-facing stages, in order. Every graph node belongs to exactly one stage (checked by a test
 # against the compiled graph, so a renamed or added node fails loudly instead of disappearing).
 STAGES: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -189,22 +191,23 @@ def format_seconds(seconds: float | None) -> str:
     return f"{seconds:.1f}s" if seconds < 60 else f"{int(seconds // 60)}m {int(seconds % 60):02d}s"
 
 
-STEPPER_CSS = """
+STEPPER_CSS = f"""
 <style>
-.tms-stepper { display: flex; gap: 6px; margin: 4px 0 8px 0; }
-.tms-step { flex: 1; border: 1px solid #E5E7EB; border-radius: 10px; padding: 8px 10px; background: #FFF; min-width: 0; }
-.tms-step .head { font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
-.tms-step .icon { display: inline-block; width: 1.2em; }
-.tms-step .detail { font-size: 0.75rem; color: #6B7280; margin-top: 2px; min-height: 1.1em; }
-.tms-step .time { font-size: 0.72rem; color: #9CA3AF; float: right; font-weight: 400; }
-.tms-step.done { border-color: #C7CBFA; background: #F5F6FF; }
-.tms-step.done .icon { color: #4F46E5; }
-.tms-step.running { border-color: #4F46E5; box-shadow: 0 0 0 2px #E0E3FF; }
-.tms-step.running .icon { color: #4F46E5; animation: tms-pulse 1s ease-in-out infinite; }
-.tms-step.waiting { border-color: #F59E0B; background: #FFFBEB; }
-.tms-step.skipped { opacity: 0.55; }
-.tms-step.pending { color: #9CA3AF; }
-@keyframes tms-pulse { 50% { opacity: 0.3; } }
+.tms-stepper {{ display: flex; gap: 6px; margin: 4px 0 8px 0; }}
+.tms-step {{ flex: 1; border: 1px solid {BORDER}; border-radius: 10px; padding: 8px 10px; background: {SURFACE}; min-width: 0; }}
+.tms-step .head {{ font-weight: 600; font-size: 0.9rem; white-space: nowrap; color: {TEXT}; }}
+.tms-step .icon {{ display: inline-block; width: 1.2em; }}
+.tms-step .detail {{ font-size: 0.75rem; color: {MUTED}; margin-top: 2px; min-height: 1.1em; }}
+.tms-step .time {{ font-size: 0.72rem; color: {MUTED}; float: right; font-weight: 400; }}
+.tms-step.done {{ border-color: {ACCENT_TINT}; background: {PILL_BG}; }}
+.tms-step.done .icon {{ color: {ACCENT}; }}
+.tms-step.running {{ border-color: {ACCENT}; box-shadow: 0 0 0 2px {PILL_BG}; }}
+.tms-step.running .icon {{ color: {ACCENT}; animation: tms-pulse 1s ease-in-out infinite; }}
+.tms-step.waiting {{ border-color: {HIGHLIGHT}; background: {HIGHLIGHT_BG}; }}
+.tms-step.waiting .icon {{ color: {HIGHLIGHT}; }}
+.tms-step.skipped {{ opacity: 0.55; }}
+.tms-step.pending, .tms-step.pending .head {{ color: {MUTED}; }}
+@keyframes tms-pulse {{ 50% {{ opacity: 0.3; }} }}
 </style>
 """
 

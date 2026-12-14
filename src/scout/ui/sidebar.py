@@ -45,7 +45,7 @@ def sidebar(load_prefs: Callable[[str], Mapping[str, Any] | None], on_new_run: C
             mermaid_path: Path, mermaid_fallback: Callable[[], str]) -> str:
     """Render the sidebar and return the user id."""
     with st.sidebar:
-        st.header("Talent Market Scout")
+        st.header("Talent Market Scout", anchor=False)
         if st.button("New run", use_container_width=True, icon=":material/refresh:"):
             on_new_run()
             st.rerun()
