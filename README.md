@@ -16,28 +16,30 @@ a number guard rejects any figure in its prose that is not in the computed facts
 - **Write-up:** [`WRITEUP.md`](WRITEUP.md) (architecture, human-in-the-loop, failure modes, what's next).
 - **Demo:** video link to be added; the script is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
-## Setup notes for reviewers
+## Setup and run
 
 **You need:**
 - Python 3.11 or later (tested on 3.12).
-- Free Adzuna keys from <https://developer.adzuna.com/>.
+- Free Adzuna keys from <https://developer.adzuna.com/> (sign up, then create an application).
 - A key for one model provider. Gemini's free tier works: create a key at
   <https://aistudio.google.com/apikey>.
 - Optional: a Groq key (also free) for the fallback model.
 
-**Setup takes about 5 minutes:**
+**Install.** Setup takes 5–10 minutes depending on your connection (most of it is `pip install`).
 
 ```bash
 git clone https://github.com/RohitRathod0/talent-market-scout.git
 cd talent-market-scout
 python -m venv .venv
-# macOS / Linux:        source .venv/bin/activate
-# Windows PowerShell:   .venv\Scripts\Activate.ps1
+# Activate the venv. macOS / Linux:
+source .venv/bin/activate
+# Windows PowerShell instead:   .venv\Scripts\Activate.ps1
+# Windows Command Prompt:       .venv\Scripts\activate.bat
 pip install -e ".[dev]"
-cp .env.example .env        # Windows: copy .env.example .env
+cp .env.example .env               # Windows Command Prompt: copy .env.example .env
 ```
 
-Fill in `.env`:
+**Fill in `.env`** (it is git-ignored; never commit keys):
 
 ```ini
 ADZUNA_APP_ID=...
@@ -49,33 +51,35 @@ FALLBACK_MODEL=groq:openai/gpt-oss-120b
 GROQ_API_KEY=...
 ```
 
-**Check the install** (offline, no keys needed): `pytest` should report 163 passed.
+- `PRIMARY_MODEL` and `FALLBACK_MODEL` take any `provider:model` that `init_chat_model` accepts; set
+  the API key for each provider you use (`GOOGLE_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY` or
+  `OPENAI_API_KEY`).
+- `ADZUNA_CACHE=1` (the default) caches Adzuna responses on disk for 24 hours.
 
-**Frontend (web UI):**
+**Check the install** (offline, no keys needed): run `pytest`; all tests pass offline.
+
+**Web UI:**
 
 ```bash
 streamlit run app/streamlit_app.py      # opens http://localhost:8501
 ```
 
-1. Type a request, e.g. `Data Analyst, Bangalore` (clear) or `Engineer, Texas` (ambiguous), and
-   click **Run**.
+1. Type a request, e.g. `Data Analyst, Bangalore` (clear) or `Engineer, Texas` (ambiguous), or pick
+   an example, and click **Run**. A six-stage stepper shows progress.
 2. **Clarifying pause:** for an ambiguous request the app shows "A few questions". Answer them and
    click **Submit answers**; the run resumes on the same thread.
-3. **Plan review (optional):** tick **Review search plan before fetching** before running. You can
-   then **Approve** the plan, or change the title variants, location, date window, target or exclude
-   keywords and **Save edits**.
-4. **The brief:**
-   - At the top: the hiring outlook, the recommended title, the salary band and the number of
-     postings analysed.
-   - The insights table: each finding with its confidence, the reason, and its supporting postings.
-   - Expandable sections: the full Markdown brief, run notes, evidence postings with links, and
-     the raw JSON.
-   - **Download JSON** and **Download Markdown** buttons.
-5. **Sidebar:**
-   - **New run** starts over.
-   - **User id** sets whose saved preferences (such as currency) are used.
-   - The agent graph diagram.
-   - **Node trace** shows the path the last run took.
+3. **Plan review (optional):** turn on **Review search plan before fetching** before running. You
+   can then **Approve** the plan, or **Edit** the title variants, location, date window, target or
+   exclude keywords and **Save edits**.
+4. **The results:** metric cards across the top, then four tabs:
+   - **Brief:** the hiring outlook, recommended title, salary band and its basis, the insights
+     with confidence, **Download as Markdown** and **Download JSON**, and the full Markdown brief.
+   - **Market data:** pay range, pay by seniority, top hiring companies, top skills, posting age.
+   - **Postings:** every analysed posting with its link, filterable.
+   - **Trace:** the search plan and any edits, clarifying questions, search attempts, raw query
+     parameters, timings, the node trace and the run notes.
+5. **Sidebar:** **New run** starts over; **User id** sets whose saved preferences (such as currency)
+   are used; **How it works** shows the agent graph.
 
 **CLI (same agent, in the terminal):**
 
@@ -86,7 +90,7 @@ python -m scout.cli "Nurse, Sydney" --review-plan  # also pauses on the search p
 ```
 
 Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and `run_log.txt` to
-`runs/<timestamp>_<slug>/`.
+`runs/<timestamp>_<slug>/`. More options are under [Running](#running).
 
 **Rate limits and speed:**
 - A run takes about 1–2 minutes, mostly model calls.
@@ -127,7 +131,8 @@ Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and 
 8. **Brief:** the model writes the prose around those facts, the number guard checks it, and code
    assembles the final `MarketBrief`. Insights compare and concentrate (top-employer share,
    seniority mix, pay by level, skill pairs); they don't repeat the headline figures already on the
-   dashboard cards, and each one states the figure of the fact it cites (checked in code). Output is JSON plus Markdown.
+   dashboard cards, and each one states the figure of the fact it cites (checked in code). Output
+   is JSON plus Markdown.
 
 ## UI
 
@@ -263,30 +268,6 @@ rest are overwritten with the current value.
 | `assumptions` | `list[str]` | `operator.add` | Defaults, conversions, widening |
 | `errors` | `list[str]` | `operator.add` | Handled failures, shown in the run notes |
 
-## Setup
-
-Requires Python 3.11 or later.
-
-```bash
-git clone <this repo> && cd talent-market-scout
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-cp .env.example .env               # then fill it in
-```
-
-In `.env`:
-
-- `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`: free at <https://developer.adzuna.com/> (sign up, then create an
-  application).
-- `PRIMARY_MODEL`, and optionally `FALLBACK_MODEL`, as `provider:model`, e.g.
-  `google_genai:gemini-2.5-flash` and `groq:openai/gpt-oss-120b`.
-- The API key for each provider you use (`GOOGLE_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY` or
-  `OPENAI_API_KEY`).
-- `ADZUNA_CACHE=1` caches Adzuna responses on disk for 24 hours (useful for demos and reruns).
-
-`.env` is git-ignored. Never commit keys.
-
 ## Running
 
 **CLI.** The CLI asks clarifying questions in the terminal. It writes `brief.json`, `brief.md`,
@@ -309,14 +290,14 @@ streamlit run app/streamlit_app.py
 ```
 
 Type a request. Answer the questions when it pauses, optionally approve or edit the plan, then read
-or download the brief. A step-by-step guide is in [Setup notes for reviewers](#setup-notes-for-reviewers).
+or download the brief. A step-by-step guide is in [Setup and run](#setup-and-run).
 
 **LangGraph Studio:** `langgraph dev` (uses `langgraph.json`).
 
 **Tests:**
 
 ```bash
-pytest          # 163 tests; no network or API keys needed (fake models, mocked HTTP)
+pytest          # all tests pass offline: no network or API keys needed (fake models, mocked HTTP)
 ruff check .
 ```
 
