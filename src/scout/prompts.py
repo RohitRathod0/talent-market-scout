@@ -159,11 +159,15 @@ Facts sheet (JSON):
 WRITE_BRIEF_FIX = """Your draft used numbers that are not in the facts sheet: {violations}.
 Rewrite the draft using only values from "formatted", verbatim, or remove those numbers."""
 
+MANAGEMENT_RULE = (
+    "People-management and leadership titles (manager, director, head of, VP, chief, coach) are a different "
+    "role: mark them not relevant, unless the role being researched is itself such a title."
+)
 SENIORITY_ANY = (
-    "The request accepts any seniority: never mark a posting irrelevant because of its level "
-    "(intern, junior, senior, lead, manager or director of the same role are all relevant)."
+    "The request accepts any level of the role itself: never mark a posting irrelevant because of its level "
+    "(intern, junior, mid, senior, lead, staff and principal are all relevant). " + MANAGEMENT_RULE
 )
 SENIORITY_SPECIFIC = (
     "The requested seniority is {seniority}; record each posting's level in the seniority field, but judge "
-    "relevance on the role, not the level."
+    "relevance on the role, not the level. " + MANAGEMENT_RULE
 )

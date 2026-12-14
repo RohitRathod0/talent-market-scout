@@ -80,3 +80,62 @@ def test_facts_follow_merge_decision_and_keep_model_extraction():
     assert counts == {"SQL": 2, "Tableau": 1}  # "a"'s skills counted though the model said irrelevant
     assert "Spark" not in counts
     assert facts.comp.n_with_pay == 1  # "a"'s pay used
+
+
+# ------------------------------------------------------------------ management titles
+@pytest.mark.parametrize("title, word", [
+    ("Senior Director, Full-stack Engineer (Remote-Eligible) - Global Payment Network", "director"),
+    ("Sr. Manager, Software Engineering", "manager"), ("Software Engineer Manager", "manager"),
+    ("Head of Platform Engineering", "head"), ("VP, Software Engineering", "vp"),
+    ("Vice President - Engineering", "vice president"), ("Agile Coach", "coach"),
+    ("Chief Architect", "chief"),
+])
+def test_management_titles_are_detected(title, word):
+    from scout.analysis.relevance import management_word
+
+    assert management_word(title) == word
+
+
+@pytest.mark.parametrize("title", [
+    "Senior Software Engineer", "Lead Software Engineer", "Principal Engineer", "Staff Software Engineer",
+    "Data Management Analyst", "Headless CMS Developer", "Software Engineer, Engineering Productivity",
+])
+def test_individual_contributor_titles_are_not_management(title):
+    from scout.analysis.relevance import management_word
+
+    assert management_word(title) is None
+
+
+def _se_state(titles, verdicts, role="Software Engineer"):
+    postings = [Posting(id=str(i), title=t) for i, t in enumerate(titles)]
+    ext = [PostingExtraction(posting_id=str(i), is_relevant=v) for i, v in enumerate(verdicts)]
+    plan = SearchPlan(title_variants=["Software Engineer", "Full-stack Engineer"], where="Austin",
+                      country_code="us", max_days_old=30, target_postings=150)
+    req = HiringRequest(raw_text=f"{role}, Austin", role=role, country_code="us")
+    return {"postings": postings, "batch_results": ext, "plan": plan, "request": req}
+
+
+def test_management_title_is_excluded_even_when_title_rule_and_model_say_relevant():
+    s = _se_state(["Senior Director, Full-stack Engineer", "Sr. Manager, Software Engineering",
+                   "Senior Software Engineer", "Platform Developer"], [True, True, True, True])
+    out = merge_analysis(s)
+    assert out["relevant_ids"] == ["2", "3"]
+    assert out["relevance_source"] == {"0": "title_rule", "1": "title_rule", "2": "title_match", "3": "llm"}
+    s.update(out)
+    assert relevance_summary(s) == "1 relevant by title match, 1 by model judgement, 2 management titles excluded"
+
+
+def test_management_titles_allowed_when_the_role_is_a_management_role():
+    s = _se_state(["Engineering Manager", "Senior Manager, Software Engineering"], [True, True],
+                  role="Engineering Manager")
+    s["plan"] = s["plan"].model_copy(update={"title_variants": ["Engineering Manager", "Software Engineering Manager"]})
+    out = merge_analysis(s)
+    assert out["relevant_ids"] == ["0", "1"] and "title_rule" not in out["relevance_source"].values()
+
+
+def test_relevance_prompts_carry_the_management_rule():
+    from scout import prompts
+
+    assert prompts.MANAGEMENT_RULE in prompts.SENIORITY_ANY
+    assert prompts.MANAGEMENT_RULE in prompts.SENIORITY_SPECIFIC.format(seniority="senior")
+    assert "manager or director of the same role are all relevant" not in prompts.SENIORITY_ANY

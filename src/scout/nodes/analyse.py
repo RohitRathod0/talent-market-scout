@@ -6,7 +6,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import Send
 
 from scout import config, prompts
-from scout.analysis.relevance import title_match
+from scout.analysis.relevance import management_requested, management_word, title_match
 from scout.llm import LLMStructuredOutputError, structured_call
 from scout.schemas import BatchExtraction, HiringRequest, Posting, PostingExtraction
 from scout.state import BatchState, ScoutState
@@ -120,17 +120,25 @@ def analyse_batch(state: BatchState) -> dict:
 
 def merge_analysis(state: ScoutState) -> dict:
     """The reducer already concatenated every batch's results; join them to postings by id and decide
-    relevance. A title that matches a plan title is relevant by rule ("title_match"); otherwise the
-    model's verdict decides ("llm"). The model's skills, pay and seniority are used either way."""
+    relevance, in this order:
+    1. a people-management title (manager, director, head, VP, ...) is not relevant by rule
+       ("title_rule"), unless the researched role is itself a management role;
+    2. a title that matches a plan title is relevant by rule ("title_match");
+    3. otherwise the model's verdict decides ("llm").
+    The model's skills, pay and seniority are used either way."""
     by_id: dict[str, PostingExtraction] = {}
     for e in state.get("batch_results", []):
         by_id.setdefault(e.posting_id, e)
     postings = state.get("postings", [])
     variants = role_titles(state)
+    req = state.get("request")
+    allow_management = management_requested([*variants, req.role if req and req.role else ""])
     relevant: list[str] = []
     source: dict[str, str] = {}
     for p in postings:
-        if title_match(p.title, variants):
+        if not allow_management and management_word(p.title):
+            source[p.id] = "title_rule"
+        elif title_match(p.title, variants):
             source[p.id] = "title_match"
             relevant.append(p.id)
         else:
@@ -142,11 +150,13 @@ def merge_analysis(state: ScoutState) -> dict:
 
 
 def relevance_summary(state: ScoutState) -> str:
-    """'N relevant by title match, M by model judgement' for run notes."""
+    """'N relevant by title match, M by model judgement[, K management titles excluded]' for run notes."""
     source = state.get("relevance_source") or {}
     rel = state.get("relevant_ids") or []
     by_title = sum(source.get(i) == "title_match" for i in rel)
-    return f"{by_title} relevant by title match, {len(rel) - by_title} by model judgement"
+    text = f"{by_title} relevant by title match, {len(rel) - by_title} by model judgement"
+    excluded = sum(v == "title_rule" for v in source.values())
+    return text + (f", {excluded} management titles excluded" if excluded else "")
 
 
 def route_after_merge(state: ScoutState) -> str:

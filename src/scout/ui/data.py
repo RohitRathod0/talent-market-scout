@@ -22,6 +22,7 @@ PLAN_LABELS = {"title_variants": "Title variants", "where": "Location", "country
                "max_days_old": "Max days old", "target_postings": "Target postings",
                "exclude_keywords": "Exclude keywords"}
 NO_PAY = "insufficient data"
+DECIDED_BY = {"title_match": "title rule", "title_rule": "title rule (management title)", "llm": "model"}
 
 
 @dataclass(frozen=True)
@@ -123,7 +124,7 @@ def posting_rows(state: Mapping[str, Any]) -> list[dict]:
             "Posted": p.created.date().isoformat() if p.created else "",
             "Salary (Adzuna, raw)": _raw_salary(p, currency),
             "Relevant": p.id in relevant,
-            "Decided by": {"title_match": "title rule", "llm": "model"}.get(source.get(p.id, ""), ""),
+            "Decided by": DECIDED_BY.get(source.get(p.id, ""), ""),
             "Skills": ", ".join(e.skills) if e else "",
             "Link": p.url,
         })

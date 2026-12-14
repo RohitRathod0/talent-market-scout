@@ -38,3 +38,22 @@ def title_match(title: str | None, variants: list[str]) -> bool:
         for v in {normalise_title(x) for x in variants}
         if v
     )
+
+
+# People-management and leadership titles are a different role from the individual-contributor role
+# being researched ("Senior Director, Full-stack Engineer" is not a full-stack engineer posting).
+# Individual-contributor levels (lead, principal, staff, senior) are not in this list.
+MANAGEMENT_WORDS = ("manager", "managers", "director", "head", "vp", "vice president", "chief", "coach",
+                    "cto", "cio")
+_MANAGEMENT = re.compile(rf"\b({'|'.join(re.escape(w) for w in MANAGEMENT_WORDS)})\b")
+
+
+def management_word(title: str | None) -> str | None:
+    """The management word in a title ("Sr. Manager, Software Engineering" -> "manager"), else None."""
+    m = _MANAGEMENT.search(_NON_WORD.sub(" ", (title or "").lower()))
+    return m.group(1) if m else None
+
+
+def management_requested(role_texts: list[str]) -> bool:
+    """True if the researched role is itself a management role (e.g. "Engineering Manager")."""
+    return any(management_word(t) for t in role_texts if t)
