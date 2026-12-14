@@ -13,6 +13,7 @@ from scout.analysis.confidence import confidence, evidence_ids
 from scout.analysis.facts import build_facts
 from scout.analysis.number_guard import check, check_draft
 from scout.analysis.outlook import rule_outlook
+from scout.analysis.salary import band_basis
 from scout.llm import LLMStructuredOutputError, structured_call
 from scout.nodes.analyse import relevance_summary
 from scout.render import to_markdown
@@ -234,11 +235,8 @@ def finalize(state: ScoutState) -> dict:
                                     evidence_posting_ids=evidence_ids(dim, facts, key)))
 
     c = facts.comp
-    band = SalaryBand(
-        min=c.p25, max=c.p75, currency=c.currency, period=c.period,
-        basis=(f"P25-P75 of {c.n_with_pay} postings that disclose pay" if c.median is not None
-               else "insufficient data"),
-    )
+    band = SalaryBand(min=c.band_p25, max=c.band_p75, currency=c.currency, period=c.period,
+                      basis=band_basis(c))
     plan = state.get("plan")
     window = plan.max_days_old if plan else config.DEFAULT_MAX_DAYS_OLD
     today = datetime.now(UTC).date()

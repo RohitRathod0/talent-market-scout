@@ -39,6 +39,13 @@ def to_markdown(brief: MarketBrief, facts: FactsSheet | None = None, postings: l
         out.append("- **Salary band:** insufficient pay data to recommend a band")
     out.append(f"- **Lead skills for the JD:** {', '.join(rec.top_skills) or 'none identified'}")
     out += ["", f"_Salary basis: {band.basis}._", ""]
+    if facts is not None and facts.comp.by_seniority:
+        out += ["### Pay by seniority", "", "| Level | Postings with pay | Median | P25 to P75 |", "|---|---|---|---|"]
+        f = facts.formatted
+        for s in facts.comp.by_seniority:
+            k = f"comp.seniority.{s.level}"
+            out.append(f"| {s.level} | {f[k + '.n']} | {f[k + '.median']} | {f[k + '.band']} |")
+        out.append("")
 
     if facts and facts.skills.top_skills:
         out += ["### Top skills", "", "| Skill | Postings | Share |", "|---|---|---|"]

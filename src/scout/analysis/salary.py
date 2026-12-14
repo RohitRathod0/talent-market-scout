@@ -6,7 +6,7 @@ import statistics
 from dataclasses import dataclass
 
 from scout import config
-from scout.schemas import CompFacts, PayPeriod, Posting, PostingExtraction
+from scout.schemas import CompFacts, PayPeriod, Posting, PostingExtraction, SeniorityPay
 
 OUTLIER_LOW = 0.2  # drop points below 0.2x the median ...
 OUTLIER_HIGH = 5.0  # ... or above 5x: almost always a period or unit mistake in the source
@@ -94,14 +94,67 @@ def normalise_pay(
     return PayPoint(posting.id, out, source, period, converted), "ok"
 
 
+SENIORITY_LEVELS = ("intern", "junior", "mid", "senior", "lead")
+
+
+def _quartiles(values: list[float]) -> tuple[float, float, float]:
+    q1, q2, q3 = statistics.quantiles(sorted(values), n=4, method="inclusive")
+    return q1, q2, q3
+
+
+def seniority_pay(points: list[PayPoint], extractions: dict[str, PostingExtraction]) -> list[SeniorityPay]:
+    """P25/median/P75 per seniority level with at least MIN_SALARY_SAMPLES pay points."""
+    by_level: dict[str, list[float]] = {}
+    for pt in points:
+        ext = extractions.get(pt.posting_id)
+        level = ext.seniority if ext else "unknown"
+        if level in SENIORITY_LEVELS:
+            by_level.setdefault(level, []).append(pt.value)
+    out = []
+    for level in SENIORITY_LEVELS:
+        values = by_level.get(level, [])
+        if len(values) >= config.MIN_SALARY_SAMPLES:
+            q1, q2, q3 = _quartiles(values)
+            out.append(SeniorityPay(level=level, n_with_pay=len(values), median=q2, p25=q1, p75=q3))
+    return out
+
+
+def choose_band(facts: CompFacts, requested: str) -> None:
+    """Set the recommended band on ``facts``: the requested level if it has enough pay data, else the
+    level with the most disclosed-pay postings, else all levels. Records which, and why."""
+    levels = {s.level: s for s in facts.by_seniority}
+    chosen, reason = None, ""
+    if requested in levels:
+        chosen, reason = levels[requested], "requested seniority"
+    elif facts.by_seniority:
+        chosen = max(facts.by_seniority, key=lambda s: (s.n_with_pay, -SENIORITY_LEVELS.index(s.level)))
+        reason = ("most common level; too few " + requested + " postings disclose pay"
+                  if requested not in ("any", "", None) else "most common level; none requested")
+    if chosen is not None:
+        facts.band_p25, facts.band_p75 = chosen.p25, chosen.p75
+        facts.band_level, facts.band_n, facts.band_reason = chosen.level, chosen.n_with_pay, reason
+    elif facts.median is not None:
+        facts.band_p25, facts.band_p75, facts.band_n = facts.p25, facts.p75, facts.n_with_pay
+        facts.band_reason = "all levels; no single level has enough postings with pay"
+
+
+def band_basis(facts: CompFacts) -> str:
+    if facts.band_p25 is None:
+        return "insufficient data"
+    who = f"{facts.band_n} {facts.band_level} postings" if facts.band_level else f"{facts.band_n} postings"
+    return f"P25-P75 of {who} that disclose pay ({facts.band_reason})"
+
+
 def compensation_facts(
     postings: list[Posting],
     extractions: dict[str, PostingExtraction],
     market_currency: str,
     target_currency: str,
     target_period: PayPeriod = "annual",
+    requested_seniority: str = "any",
 ) -> tuple[CompFacts, list[str]]:
-    """Compute compensation facts over the (already relevance-filtered) postings.
+    """Compute compensation facts over the (already relevance-filtered) postings, overall and per
+    seniority level, and choose the recommended band.
 
     Returns the facts and a list of assumptions to show in run notes.
     """
@@ -140,9 +193,11 @@ def compensation_facts(
     )
     if n >= config.MIN_SALARY_SAMPLES:
         values = sorted(pt.value for pt in points)
-        q1, q2, q3 = statistics.quantiles(values, n=4, method="inclusive")
+        q1, q2, q3 = _quartiles(values)
         facts.median, facts.p25, facts.p75 = q2, q1, q3
         facts.min, facts.max = values[0], values[-1]
+    facts.by_seniority = seniority_pay(points, extractions)
+    choose_band(facts, requested_seniority)
 
     assumptions: list[str] = []
     if n_predicted:

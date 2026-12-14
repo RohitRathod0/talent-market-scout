@@ -337,3 +337,70 @@ def test_demand_stats_count_suffix_variants_as_one_employer():
     d = demand_stats(ps, 5, 0, now=NOW)
     assert d.distinct_employers == 3
     assert {(e.name, e.count) for e in d.top_employers} == {("Oracle", 2), ("Fortive", 2), ("Compunnel", 1)}
+
+
+# ------------------------------------------------------------------ pay by seniority
+def _levels(spec):
+    """spec: [(level, [annual pay, ...]), ...] -> postings with Adzuna pay and extractions with that level."""
+    from scout.schemas import PostingExtraction
+
+    postings, ext, i = [], {}, 0
+    for level, pays in spec:
+        for pay in pays:
+            i += 1
+            postings.append(P(str(i), salary_min=pay, salary_max=pay))
+            ext[str(i)] = PostingExtraction(posting_id=str(i), is_relevant=True, seniority=level)
+    return postings, ext
+
+
+SPEC = [("senior", [150e3, 160e3, 170e3, 180e3, 190e3, 200e3]), ("junior", [80e3, 85e3, 90e3, 95e3, 100e3]),
+        ("lead", [210e3, 220e3]), ("unknown", [120e3, 125e3, 130e3, 135e3, 140e3])]
+
+
+def test_seniority_buckets_need_five_disclosed_postings():
+    postings, ext = _levels(SPEC)
+    facts, _ = compensation_facts(postings, ext, "USD", "USD")
+    assert [(s.level, s.n_with_pay) for s in facts.by_seniority] == [("junior", 5), ("senior", 6)]  # lead: 2
+    senior = next(s for s in facts.by_seniority if s.level == "senior")
+    assert senior.median == pytest.approx(175e3)
+    assert facts.n_with_pay == 18  # overall figures still use every level, unknown included
+
+
+@pytest.mark.parametrize("requested, level, reason_part", [
+    ("junior", "junior", "requested seniority"),
+    ("any", "senior", "most common level; none requested"),
+    ("lead", "senior", "too few lead postings disclose pay"),
+])
+def test_recommended_band_level(requested, level, reason_part):
+    from scout.analysis.salary import band_basis
+
+    postings, ext = _levels(SPEC)
+    facts, _ = compensation_facts(postings, ext, "USD", "USD", requested_seniority=requested)
+    chosen = next(s for s in facts.by_seniority if s.level == level)
+    assert (facts.band_p25, facts.band_p75, facts.band_level) == (chosen.p25, chosen.p75, level)
+    assert reason_part in facts.band_reason
+    assert band_basis(facts).startswith(f"P25-P75 of {chosen.n_with_pay} {level} postings that disclose pay")
+
+
+def test_band_falls_back_to_all_levels_when_no_level_has_enough():
+    from scout.analysis.salary import band_basis
+
+    postings, ext = _levels([("senior", [150e3, 160e3]), ("unknown", [100e3, 110e3, 120e3, 130e3])])
+    facts, _ = compensation_facts(postings, ext, "USD", "USD")
+    assert facts.by_seniority == [] and facts.band_level is None
+    assert (facts.band_p25, facts.band_p75) == (facts.p25, facts.p75)
+    assert "all levels" in band_basis(facts)
+
+
+def test_seniority_pay_is_in_formatted_facts_and_passes_the_guard():
+    from scout.schemas import HiringRequest
+
+    postings, ext = _levels(SPEC)
+    req = HiringRequest(raw_text="Software Engineer, Austin", role="Software Engineer", country_code="us")
+    facts, _ = build_facts(postings, list(ext.values()), req, country_code="us", n_fetched=len(postings),
+                           duplicates_removed=0, max_days_old=30, relevant_ids=[p.id for p in postings])
+    f = facts.formatted
+    assert f["comp.seniority.senior.n"] == "6" and f["comp.rec_band.level"] == "senior"
+    sentence = (f"Senior roles pay a median of {f['comp.seniority.senior.median']}, with the middle half "
+                f"between {f['comp.seniority.senior.band']}.")
+    assert check(sentence, facts) == []

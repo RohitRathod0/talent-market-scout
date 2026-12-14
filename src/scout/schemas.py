@@ -145,6 +145,16 @@ class DemandFacts(BaseModel):
     sample_posting_ids: list[str] = Field(default_factory=list)
 
 
+class SeniorityPay(BaseModel):
+    """Pay for one seniority level (from the model's per-posting seniority), after outlier removal."""
+
+    level: str
+    n_with_pay: int
+    median: float
+    p25: float
+    p75: float
+
+
 class CompFacts(BaseModel):
     currency: str
     period: PayPeriod = "annual"
@@ -162,6 +172,14 @@ class CompFacts(BaseModel):
     n_converted_daily: int = 0
     n_currency_converted: int = 0
     sample_posting_ids: list[str] = Field(default_factory=list)
+    # Levels with at least MIN_SALARY_SAMPLES disclosed-pay postings ("unknown" is never a level).
+    by_seniority: list[SeniorityPay] = Field(default_factory=list)
+    # The recommended band: one level's P25-P75 (requested level, else the most common), else all levels.
+    band_p25: float | None = None
+    band_p75: float | None = None
+    band_level: str | None = None
+    band_n: int = 0
+    band_reason: str = ""
 
 
 class SkillCount(BaseModel):

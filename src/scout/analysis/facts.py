@@ -71,7 +71,8 @@ def build_facts(
         )
 
     demand = demand_stats(relevant, n_fetched, duplicates_removed, now=now)
-    comp, comp_assumptions = compensation_facts(relevant, ext_by_id, market_ccy, target_ccy, request.pay_period)
+    comp, comp_assumptions = compensation_facts(relevant, ext_by_id, market_ccy, target_ccy, request.pay_period,
+                                                requested_seniority=request.seniority)
     assumptions += comp_assumptions
     skills = count_skills(relevant_ext)
 
@@ -102,6 +103,17 @@ def build_facts(
         f["comp.p25"] = format_money(comp.p25, comp.currency, comp.period)
         f["comp.p75"] = format_money(comp.p75, comp.currency, comp.period)
         f["comp.band"] = f"{f['comp.p25']} to {f['comp.p75']}"
+    for s in comp.by_seniority:
+        k = f"comp.seniority.{s.level}"
+        f[f"{k}.median"] = format_money(s.median, comp.currency, comp.period)
+        f[f"{k}.band"] = (f"{format_money(s.p25, comp.currency, comp.period)} to "
+                          f"{format_money(s.p75, comp.currency, comp.period)}")
+        f[f"{k}.n"] = str(s.n_with_pay)
+    if comp.band_p25 is not None:
+        f["comp.rec_band"] = (f"{format_money(comp.band_p25, comp.currency, comp.period)} to "
+                              f"{format_money(comp.band_p75, comp.currency, comp.period)}")
+        if comp.band_level:
+            f["comp.rec_band.level"] = comp.band_level
 
     f["skills.n_analysed"] = str(skills.n_analysed)
     for i, s in enumerate(skills.top_skills[:10]):

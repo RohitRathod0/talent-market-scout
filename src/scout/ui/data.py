@@ -76,6 +76,14 @@ def pay_caption(facts: FactsSheet) -> str:
             f"{c.n_outliers_removed} outliers removed · {c.currency}, {c.period}")
 
 
+def seniority_pay_rows(facts: FactsSheet) -> list[dict]:
+    """Per-level pay from facts.comp.by_seniority, using the facts sheet's formatted strings."""
+    f = facts.formatted
+    return [{"Level": s.level, "Postings with pay": s.n_with_pay,
+             "Median": f[f"comp.seniority.{s.level}.median"], "P25 to P75": f[f"comp.seniority.{s.level}.band"]}
+            for s in facts.comp.by_seniority]
+
+
 def employer_rows(facts: FactsSheet) -> list[dict]:
     return [{"employer": e.name, "postings": e.count} for e in facts.demand.top_employers]
 

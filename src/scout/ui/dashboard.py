@@ -54,7 +54,7 @@ def _brief_tab(state: Mapping[str, Any]) -> None:
             )
         rec = brief.recommendations
         st.markdown(f"**Recommended title:** {rec.job_title}  \n"
-                    f"**Salary band:** {state['facts'].formatted.get('comp.band', data.NO_PAY)} "
+                    f"**Salary band:** {state['facts'].formatted.get('comp.rec_band', data.NO_PAY)} "
                     f"({rec.salary_band.period})  \n"
                     f"**Lead skills for the JD:** {', '.join(rec.top_skills) or 'none identified'}")
         st.caption(rec.salary_band.basis)
@@ -76,6 +76,11 @@ def _market_tab(state: Mapping[str, Any]) -> None:
     else:
         st.info(f"Not enough postings disclose pay for a range (fewer than {_min_pay()}), so none is shown.")
     st.caption(data.pay_caption(facts))
+    levels = data.seniority_pay_rows(facts)
+    if levels:
+        st.markdown("**Pay by seniority** (levels with enough postings that disclose pay)")
+        st.table(pd.DataFrame(levels).set_index("Level"))
+        st.caption(f"Recommended band: {state['brief'].recommendations.salary_band.basis}.")
 
     left, right = st.columns(2)
     with left:
