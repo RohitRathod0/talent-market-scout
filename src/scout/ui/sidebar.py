@@ -42,7 +42,7 @@ def chips_html(chips: list[str], empty: str = "none yet") -> str:
 
 
 def sidebar(load_prefs: Callable[[str], Mapping[str, Any] | None], on_new_run: Callable[[], None],
-            mermaid_path: Path, mermaid_fallback: Callable[[], str], node_trace: list[str]) -> str:
+            mermaid_path: Path, mermaid_fallback: Callable[[], str]) -> str:
     """Render the sidebar and return the user id."""
     with st.sidebar:
         st.header("Talent Market Scout")
@@ -57,9 +57,6 @@ def sidebar(load_prefs: Callable[[str], Mapping[str, Any] | None], on_new_run: C
         except Exception:  # noqa: BLE001 - the store is optional
             markup = chips_html([], empty="unavailable")
         st.markdown(markup, unsafe_allow_html=True)
-        if node_trace:
-            with st.expander("Node trace"):
-                st.write(" → ".join(node_trace))
         with st.expander("How it works", icon=":material/info:"):
             st.markdown(HOW_IT_WORKS)
             st.caption("Agent graph (LangGraph, Mermaid)")

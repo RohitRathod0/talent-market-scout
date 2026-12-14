@@ -174,3 +174,40 @@ def test_clarify_pause_shows_waiting_stepper(app_env):
     by_label(at.button, "Run").click().run()
     shown = " ".join(m.value for m in at.markdown)
     assert "tms-step waiting" in shown and "waiting for your answers" in shown
+
+
+def test_results_dashboard(app_env):
+    from scout.ui.dashboard import TABS
+
+    primary, board, _ = app_env
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(60)]
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.button, "Run").click().run()
+    assert not at.exception
+    assert [t.label for t in at.tabs] == list(TABS)
+    assert len(at.metric) == 8
+    assert any(c.value.startswith("Computed from ") and "brief generated at" in c.value for c in at.caption)
+    assert any(e.label.startswith("✓ Done in") for e in at.expander)
+    assert not any("tms-step running" in m.value for m in at.markdown)
+    assert any(d.label == "Download as Markdown" for d in at.get("download_button"))
+    filt = by_label(at.text_input, "Filter postings")
+    filt.input("zzz-no-match").run()
+    assert any(c.value.startswith("Showing 0 of ") for c in at.caption)
+
+
+def test_trace_shows_plan_edits(app_env):
+    primary, board, _ = app_env
+    board[("Data Analyst", "Mumbai")] = [posting(i, "Data Analyst", "Mumbai") for i in range(40)]
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.toggle, "Review search plan before fetching").set_value(True)
+    by_label(at.button, "Run").click().run()
+    by_label(at.button, "Edit").click().run()
+    by_label(at.text_input, "Where (empty = whole country)").input("Mumbai")
+    by_label(at.button, "Save edits").click().run()
+    assert not at.exception
+    frames = [d.value for d in at.dataframe]
+    diff = next(f for f in frames if list(f.columns) == ["Field", "Original", "Edited"])
+    assert diff.to_dict("records") == [{"Field": "Location", "Original": "Bangalore", "Edited": "Mumbai"}]
+    assert any("Stage" in f.columns for f in frames) and any("Node" in f.columns for f in frames)

@@ -6,7 +6,6 @@ import sys
 import uuid
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 from langgraph.types import Command
 
@@ -15,15 +14,7 @@ _SRC = Path(__file__).resolve().parent.parent / "src"
 if _SRC.is_dir() and str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from scout.ui_helpers import (  # noqa: E402
-    CONFIDENCE_COLOURS,
-    OUTLOOK_COLOURS,
-    answers_payload,
-    evidence_rows,
-    insight_rows,
-    load_secrets,
-    passcode_ok,
-)
+from scout.ui_helpers import answers_payload, load_secrets, passcode_ok  # noqa: E402
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="wide")
 
@@ -39,6 +30,7 @@ from scout.cli import check_config  # noqa: E402
 from scout.graph import build_graph, get_store, make_checkpointer, make_config, pending_interrupt  # noqa: E402
 from scout.nodes.memory import PREF_KEY, namespace  # noqa: E402
 from scout.tools.adzuna import AdzunaAuthError  # noqa: E402
+from scout.ui.dashboard import results  # noqa: E402
 from scout.ui.inputs import empty_state, request_form  # noqa: E402
 from scout.ui.plan_card import EDIT_KEY, plan_card  # noqa: E402
 from scout.ui.progress import RunTracker, stepper_html  # noqa: E402
@@ -79,10 +71,11 @@ ss.setdefault("progress", [])
 ss.setdefault("error", None)
 ss.setdefault("has_run", False)
 ss.setdefault("tracker", None)
+ss.setdefault("plan_original", None)
 
 
 def reset() -> None:
-    for k in ("thread_id", "cfg", "pending", "result", "error", "tracker"):
+    for k in ("thread_id", "cfg", "pending", "result", "error", "tracker", "plan_original"):
         ss[k] = None
     ss["progress"] = []
     ss[EDIT_KEY] = False
@@ -114,8 +107,7 @@ def _load_prefs(user_id: str):
     return item.value if item else None
 
 
-user_id = sidebar(_load_prefs, reset, ROOT / "docs" / "graph.mmd", lambda: graph.get_graph().draw_mermaid(),
-                  ss.progress)
+user_id = sidebar(_load_prefs, reset, ROOT / "docs" / "graph.mmd", lambda: graph.get_graph().draw_mermaid())
 
 hero()
 
@@ -127,7 +119,7 @@ if ss.error:
     st.error(ss.error)
 
 # ------------------------------------------------------------------ input
-if ss.tracker is not None and ss.thread_id is not None:
+if ss.tracker is not None and ss.thread_id is not None and not ss.result:
     st.markdown(stepper_html(ss.tracker.stages()), unsafe_allow_html=True)
 
 if ss.thread_id is None:
@@ -151,6 +143,8 @@ elif ss.pending and ss.pending["type"] == "clarification":
         drive(Command(resume=answers_payload(p["questions"], values)))
 
 elif ss.pending and ss.pending["type"] == "plan_review":
+    if ss.plan_original is None:  # the planner's proposal, kept (UI-only) to show edits in the Trace tab
+        ss.plan_original = dict(ss.pending["plan"])
     request = graph.get_state(ss.cfg).values.get("request")
     decision = plan_card(ss.pending["plan"], request.role if request else None)
     if decision is not None:
@@ -158,44 +152,4 @@ elif ss.pending and ss.pending["type"] == "plan_review":
 
 # ------------------------------------------------------------------ result
 elif ss.result:
-    state = ss.result
-    brief = state["brief"]
-    colour = OUTLOOK_COLOURS[brief.hiring_outlook.label]
-    st.markdown(
-        f"<span style='background:{colour};color:white;padding:4px 10px;border-radius:12px;font-weight:600'>"
-        f"{brief.hiring_outlook.label}</span> &nbsp; {brief.hiring_outlook.reason}",
-        unsafe_allow_html=True,
-    )
-    st.subheader(f"{brief.role} in {brief.location}")
-    st.write(brief.summary)
-    if brief.run_notes.insufficient_data:
-        st.warning("Too few postings even after broadening: findings are directional.")
-
-    df = pd.DataFrame(insight_rows(brief))
-    if not df.empty:
-        st.dataframe(
-            df.style.map(lambda v: f"color:{CONFIDENCE_COLOURS.get(v, 'inherit')};font-weight:600",
-                         subset=["Confidence"]),
-            use_container_width=True, hide_index=True,
-        )
-    rec = brief.recommendations
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Recommended title", rec.job_title)
-    band = state["facts"].formatted.get("comp.band", "insufficient data")
-    c2.metric(f"Salary band ({rec.salary_band.period})", band)
-    c3.metric("Postings analysed", brief.run_notes.postings_analysed)
-    st.write("**Lead skills:** " + (", ".join(rec.top_skills) or "none identified"))
-
-    d1, d2 = st.columns(2)
-    d1.download_button("Download JSON", brief.model_dump_json(indent=2), "brief.json", "application/json")
-    d2.download_button("Download Markdown", state["brief_markdown"], "brief.md", "text/markdown")
-
-    with st.expander("Full brief (Markdown)"):
-        st.markdown(state["brief_markdown"])
-    with st.expander("Run notes"):
-        st.json(brief.run_notes.model_dump(mode="json"))
-    with st.expander("Evidence postings"):
-        st.dataframe(pd.DataFrame(evidence_rows(state)), hide_index=True, use_container_width=True,
-                     column_config={"Link": st.column_config.LinkColumn("Link")})
-    with st.expander("Raw JSON"):
-        st.json(brief.model_dump(mode="json"))
+    results(ss.result, ss.tracker, ss.plan_original)

@@ -105,6 +105,37 @@ class RunTracker:
         batch = [r for r in self.runs if r.name == "analyse_batch" and r.start > last_broaden]
         return sum(1 for r in batch if r.end is not None), len(batch)
 
+    def busy_seconds(self, names: Iterable[str] | None = None) -> float:
+        """Time when at least one task (optionally only of ``names``) was running: the union of task
+        intervals. Overlapping parallel batches count once, and pauses for user input count zero."""
+        wanted = set(names) if names is not None else None
+        spans = sorted((r.start, r.end) for r in self.runs if r.end is not None and (wanted is None or r.name in wanted))
+        total, cur_start, cur_end = 0.0, None, None
+        for start, end in spans:
+            if cur_end is None or start > cur_end:
+                if cur_end is not None:
+                    total += cur_end - cur_start
+                cur_start, cur_end = start, end
+            else:
+                cur_end = max(cur_end, end)
+        if cur_end is not None:
+            total += cur_end - cur_start
+        return total
+
+    def summary_line(self) -> str:
+        """One line for the finished run, e.g. '✓ Done in 42.0s · 3 search rounds · 2 batches'."""
+        rounds, batches = self.count("tools", ended=True), self.count("analyse_batch", ended=True)
+        parts = [f"✓ Done in {format_seconds(self.busy_seconds())}"]
+        parts.append(f"{rounds} search round{'s' if rounds != 1 else ''}")
+        parts.append(f"{batches} batch{'es' if batches != 1 else ''}")
+        if self.attempt() > 1:
+            parts.append(f"{self.attempt()} attempts")
+        return " · ".join(parts)
+
+    def stage_timings(self) -> list[tuple[str, str, float]]:
+        """(stage, status, busy seconds) per stage, for the Trace tab."""
+        return [(v.name, v.status, self.busy_seconds(nodes)) for v, (_, nodes) in zip(self.stages(), STAGES, strict=True)]
+
     def node_timings(self) -> list[tuple[str, float]]:
         """(node, seconds) for every finished task, in start order."""
         return [(r.name, r.end - r.start) for r in self.runs if r.end is not None]

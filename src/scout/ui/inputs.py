@@ -51,10 +51,11 @@ def request_form() -> RunRequest | None:
                 st.toggle("Review search plan before fetching", key=REVIEW_KEY,
                           help="Pause after planning so you can approve or edit the search.")
                 submitted = st.form_submit_button("Run", type="primary", icon=":material/play_arrow:")
-        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-            st.caption("Try:")
+        with st.container(horizontal=True, horizontal_alignment="left", vertical_alignment="center",
+                          gap="small", wrap=True):
+            st.caption("Try:", width="content")
             st.pills("Examples", EXAMPLES, key=EXAMPLES_KEY, on_change=_pick_example,
-                     label_visibility="collapsed")
+                     label_visibility="collapsed", width="content")
     if not submitted:
         return None
     text = st.session_state.get(REQUEST_KEY, "")

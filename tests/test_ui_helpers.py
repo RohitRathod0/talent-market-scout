@@ -6,7 +6,6 @@ from scout.ui_helpers import (
     evidence_rows,
     load_secrets,
     plan_edit_payload,
-    progress_label,
     split_list,
 )
 
@@ -57,10 +56,6 @@ def test_evidence_rows_only_relevant():
     rows = evidence_rows({"postings": ps, "relevant_ids": ["0", "2"]})
     assert [r["Title"] for r in rows] == ["T0", "T2"] and rows[0]["Posted"] == "2026-12-01"
 
-
-def test_progress_label():
-    assert progress_label("broaden").startswith("Too few")
-    assert progress_label("unknown_node") == "unknown_node"
 
 
 def test_load_secrets_exports_every_provider_key():

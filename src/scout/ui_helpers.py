@@ -93,24 +93,3 @@ def evidence_rows(state: Mapping[str, Any], limit: int = 50) -> list[dict]:
         if len(rows) >= limit:
             break
     return rows
-
-
-def progress_label(node: str) -> str:
-    return {
-        "load_preferences": "Loading your saved preferences",
-        "intake": "Reading the request",
-        "clarify": "Waiting for your answers",
-        "plan": "Planning the search",
-        "review_plan": "Waiting for plan approval",
-        "fetch_agent": "Agent deciding which searches to run",
-        "tools": "Fetching postings from Adzuna",
-        "collect": "Removing duplicates",
-        "broaden": "Too few postings: broadening the search",
-        "mark_insufficient": "Proceeding with limited data",
-        "analyse_batch": "Analysing a batch of postings",
-        "merge_analysis": "Merging batch results",
-        "compute_facts": "Computing statistics",
-        "write_brief": "Writing the brief",
-        "finalize": "Assembling the brief",
-        "save_preferences": "Saving preferences",
-    }.get(node, node)
