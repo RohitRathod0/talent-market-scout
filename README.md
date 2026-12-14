@@ -16,6 +16,96 @@ a number guard rejects any figure in its prose that is not in the computed facts
 - **Write-up:** [`WRITEUP.md`](WRITEUP.md) (architecture, human-in-the-loop, failure modes, what's next).
 - **Demo:** video link to be added; the script is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
+## Setup notes for reviewers
+
+**You need:**
+- Python 3.11 or later (tested on 3.12).
+- Free Adzuna keys from <https://developer.adzuna.com/>.
+- A key for one model provider. Gemini's free tier works: create a key at
+  <https://aistudio.google.com/apikey>.
+- Optional: a Groq key (also free) for the fallback model.
+
+**Setup takes about 5 minutes:**
+
+```bash
+git clone https://github.com/RohitRathod0/talent-market-scout.git
+cd talent-market-scout
+python -m venv .venv
+# macOS / Linux:        source .venv/bin/activate
+# Windows PowerShell:   .venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+cp .env.example .env        # Windows: copy .env.example .env
+```
+
+Fill in `.env`:
+
+```ini
+ADZUNA_APP_ID=...
+ADZUNA_APP_KEY=...
+PRIMARY_MODEL=google_genai:gemini-2.5-flash
+GOOGLE_API_KEY=...
+# optional fallback
+FALLBACK_MODEL=groq:openai/gpt-oss-120b
+GROQ_API_KEY=...
+```
+
+**Check the install** (offline, no keys needed): `pytest` should report 163 passed.
+
+**Frontend (web UI):**
+
+```bash
+streamlit run app/streamlit_app.py      # opens http://localhost:8501
+```
+
+1. Type a request, e.g. `Data Analyst, Bangalore` (clear) or `Engineer, Texas` (ambiguous), and
+   click **Run**.
+2. **Clarifying pause:** for an ambiguous request the app shows "A few questions". Answer them and
+   click **Submit answers**; the run resumes on the same thread.
+3. **Plan review (optional):** tick **Review search plan before fetching** before running. You can
+   then **Approve** the plan, or change the title variants, location, date window, target or exclude
+   keywords and **Save edits**.
+4. **The brief:**
+   - At the top: the hiring outlook, the recommended title, the salary band and the number of
+     postings analysed.
+   - The insights table: each finding with its confidence, the reason, and its supporting postings.
+   - Expandable sections: the full Markdown brief, run notes, evidence postings with links, and
+     the raw JSON.
+   - **Download JSON** and **Download Markdown** buttons.
+5. **Sidebar:**
+   - **New run** starts over.
+   - **User id** sets whose saved preferences (such as currency) are used.
+   - The agent graph diagram.
+   - **Node trace** shows the path the last run took.
+
+**CLI (same agent, in the terminal):**
+
+```bash
+python -m scout.cli "Data Analyst, Bangalore"      # no pause
+python -m scout.cli "Engineer, Texas"              # asks clarifying questions in the terminal
+python -m scout.cli "Nurse, Sydney" --review-plan  # also pauses on the search plan
+```
+
+Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and `run_log.txt` to
+`runs/<timestamp>_<slug>/`.
+
+**Rate limits and speed:**
+- A run takes about 1–2 minutes, mostly model calls.
+- Adzuna requests are throttled to 1 per second and retried with backoff on 429 and 5xx errors.
+- `ADZUNA_CACHE=1` (the default) caches responses for 24 hours, so reruns are fast and use no Adzuna
+  quota.
+- Gemini's free tier sometimes returns 429. The call is retried and then falls back to the second
+  model, so an occasional slow run is expected.
+
+**Trade-offs worth knowing:**
+- Every number is computed in Python; the model only writes prose, and a number guard rejects any
+  figure that isn't in the computed facts.
+- Adzuna returns about 500-character description snippets, so skill counts are lower bounds.
+- Indian postings rarely disclose pay, so the Bangalore sample has no salary band, by design (fewer
+  than 5 postings with pay).
+- Titles that clearly match the role are judged relevant by a deterministic rule. Borderline titles
+  go to the model, whose verdict can vary between runs even at temperature 0. See
+  [Known limitations](#known-limitations) and [`WRITEUP.md`](WRITEUP.md).
+
 ## What a run looks like
 
 1. **Intake:** parses the request into a typed `HiringRequest` (role, location, country, seniority,
@@ -196,7 +286,7 @@ streamlit run app/streamlit_app.py
 ```
 
 Type a request. Answer the questions when it pauses, optionally approve or edit the plan, then read
-or download the brief.
+or download the brief. A step-by-step guide is in [Setup notes for reviewers](#setup-notes-for-reviewers).
 
 **LangGraph Studio:** `langgraph dev` (uses `langgraph.json`).
 
