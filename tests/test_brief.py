@@ -237,3 +237,14 @@ def test_seniority_mix_and_skill_pair_facts(fake_models):
     assert f["skills.pair.0"] == f"{pair.a} and {pair.b}" and f["skills.pair.0.count"] == str(pair.count)
     counts = {t.skill: t.count for t in facts.skills.top_skills}
     assert pair.count <= min(counts[pair.a], counts[pair.b])
+
+
+def test_attempts_are_numbered_from_one(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    s["search_attempts"] = [{"attempt": 0, "plan_summary": "Data Analyst in Bangalore", "tool_calls": 1},
+                            {"attempt": 1, "plan_summary": "Broadened to Karnataka", "tool_calls": 2}]
+    primary.queue(BriefDraft, good_draft(s["facts"].formatted))
+    md = run_brief(s)["brief_markdown"]
+    assert "- Attempt 1: Data Analyst in Bangalore" in md and "- Attempt 2: Broadened to Karnataka" in md
+    assert "Attempt 0" not in md

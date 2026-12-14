@@ -153,7 +153,9 @@ def _trace_tab(state: Mapping[str, Any], tracker: RunTracker | None, original_pl
                      hide_index=True)
 
     st.markdown("**Search attempts**")
-    st.dataframe(pd.DataFrame(data.attempt_rows(brief)), width="stretch", hide_index=True)
+    attempts = data.attempt_rows(brief)
+    if attempts:  # st.table wraps long cells, so the full plan summary stays readable
+        st.table(pd.DataFrame(attempts).set_index("Attempt"))
     st.markdown("**Raw query parameters** (every `search_jobs` call the agent made)")
     q = data.query_rows(state.get("fetch_messages") or [])
     if q:

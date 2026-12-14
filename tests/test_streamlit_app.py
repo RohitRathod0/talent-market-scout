@@ -191,6 +191,8 @@ def test_results_dashboard(app_env):
     assert any(e.label.startswith("✓ Done in") for e in at.expander)
     assert not any("tms-step running" in m.value for m in at.markdown)
     assert any(d.label == "Download as Markdown" for d in at.get("download_button"))
+    attempts = next(t.value for t in at.table if t.value.index.name == "Attempt")
+    assert list(attempts.index)[0] == 1 and "Plan" in attempts.columns  # 1-based, full text in st.table
     filt = by_label(at.text_input, "Filter postings")
     filt.input("zzz-no-match").run()
     assert any(c.value.startswith("Showing 0 of ") for c in at.caption)

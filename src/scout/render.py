@@ -71,7 +71,7 @@ def to_markdown(brief: MarketBrief, facts: FactsSheet | None = None, postings: l
         f"- Model: {rn.model}",
     ]
     for a in rn.search_attempts:
-        out.append(f"- Attempt {a.get('attempt')}: {a.get('plan_summary')}; {a.get('tool_calls')} tool calls, "
+        out.append(f"- Attempt {a.get('attempt', 0) + 1}: {a.get('plan_summary')}; {a.get('tool_calls')} tool calls, "
                    f"{a.get('fetched')} fetched, {a.get('new_unique')} new")
     if rn.assumptions:
         out += ["", "**Assumptions**"] + [f"- {x}" for x in rn.assumptions]
