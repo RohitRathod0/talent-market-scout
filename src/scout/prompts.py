@@ -121,7 +121,9 @@ For each posting:
 - seniority and work_mode: as stated or clearly implied; otherwise "unknown".
 - skills: as written in the posting: tools, languages, frameworks, certifications and domain skills.
   Leave out soft skills ("communication", "team player") unless the posting makes them a hard
-  requirement. At most {max_skills}.
+  requirement. Also leave out things that are not skills a candidate holds: job boards and test sites
+  (HackerRank, LinkedIn), business models (SaaS), and labels for the job itself ("full-stack",
+  "software development"). At most {max_skills}.
 - pay_in_text: only if the text states pay explicitly. Write amounts as full plain numbers, expanding
   units such as k, lakh, LPA (lakhs per annum) or crore; set period from the text ("/hr" is hourly,
   "per month" is monthly, LPA is annual). Leave null if pay is not stated.

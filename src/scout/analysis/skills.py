@@ -84,8 +84,26 @@ _ALIAS_GROUPS: dict[str, list[str]] = {
     "Google Analytics": ["google analytics", "ga4", "ga"],
     "BLS": ["bls", "basic life support"],
     "ACLS": ["acls", "advanced cardiac life support"],
-    "Generative AI": ["genai", "gen ai", "generative ai", "llm", "llms", "large language models"],
+    "Generative AI": ["genai", "gen ai", "generative ai", "generative artificial intelligence", "llm", "llms",
+                      "large language models"],
+    "AI": ["ai", "artificial intelligence", "a.i."],
 }
+
+# Words that describe a skill's packaging, not the skill: "Generative AI policy", "AI tools". They are
+# stripped only when what remains is a known skill, so "data engineering" or "design systems" survive.
+GENERIC_SUFFIXES = ("tools", "tool", "tooling", "platforms", "platform", "policy", "policies", "solutions",
+                    "engineering", "technologies", "technology", "frameworks", "framework", "concepts",
+                    "fundamentals", "skills", "development")
+
+# Not skills a recruiter can screen for: job boards and test sites, business models, and generic
+# descriptions of the job itself. Canonicalisation drops these.
+NON_SKILLS = frozenset({
+    "hackerrank", "leetcode", "codility", "linkedin", "indeed", "glassdoor",
+    "saas", "paas", "iaas", "b2b", "b2c",
+    "full stack", "full-stack", "fullstack", "full stack development", "full stack engineering",
+    "software development", "software engineering", "software", "programming", "coding",
+    "technology", "technologies", "platforms", "engineering", "computer science", "it",
+})
 
 _SQUASH = re.compile(r"[\s.\-_]+")
 _VERSION = re.compile(r"^([a-z+#/ ]{3,}?)\s*v?\d+(\.\d+)*$")
@@ -96,6 +114,16 @@ def _squash(s: str) -> str:
 
 
 ALIASES: dict[str, str] = {_squash(v): canon for canon, vs in _ALIAS_GROUPS.items() for v in [canon, *vs]}
+_NON_SKILLS = frozenset(_squash(v) for v in NON_SKILLS)
+
+
+def _strip_generic(lowered: str) -> str | None:
+    """'generative ai policy' -> 'Generative AI' when the stem is a known skill, else None."""
+    for suffix in GENERIC_SUFFIXES:
+        if lowered.endswith(" " + suffix):
+            stem = lowered[: -len(suffix) - 1].strip()
+            return ALIASES.get(_squash(stem)) or _strip_generic(stem)
+    return None
 
 
 class SkillCanonicaliser:
@@ -110,12 +138,16 @@ class SkillCanonicaliser:
         if not text or len(text) > 40:
             return None
         lowered = text.lower()
+        if _squash(lowered) in _NON_SKILLS:
+            return None
         canon = ALIASES.get(_squash(lowered))
         if canon is None:
             m = _VERSION.match(lowered)  # "python3" -> "python", "excel 2016" -> "excel"
             if m:
                 lowered = m.group(1).strip()
                 canon = ALIASES.get(_squash(lowered))
+        if canon is None:
+            canon = _strip_generic(lowered)
         if canon is None:
             key = _squash(lowered)
             canon = self._seen.get(key)

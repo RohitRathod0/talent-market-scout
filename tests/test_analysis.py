@@ -131,6 +131,29 @@ def test_canonicalise_aliases_and_fuzzy():
     assert facts.top_skills[0].count == 2
 
 
+@pytest.mark.parametrize("raw,expected", [
+    ("AI", "AI"), ("Artificial Intelligence", "AI"), ("artificial intelligence", "AI"), ("AI tools", "AI"),
+    ("GenAI", "Generative AI"), ("Generative AI policy", "Generative AI"), ("generative ai platforms", "Generative AI"),
+    ("Python frameworks", "Python"), ("Java 17", "Java"),
+    ("Data engineering", "Data engineering"),  # stem is not a known skill: kept as written
+])
+def test_canonicalise_variants(raw, expected):
+    assert canonicalise(raw) == expected
+
+
+@pytest.mark.parametrize("raw", ["HackerRank", "LeetCode", "SaaS", "Full-stack", "Full Stack", "fullstack",
+                                 "Software Development", "Technology", "LinkedIn"])
+def test_non_skills_dropped(raw):
+    assert canonicalise(raw) is None
+
+
+def test_count_skills_merges_ai_and_drops_non_skills():
+    facts = count_skills([E("1", ["AI", "SaaS", "Java"]), E("2", ["Artificial Intelligence", "HackerRank"]),
+                          E("3", ["Generative AI policy", "Full-stack", "java"])])
+    counts = {t.skill: t.count for t in facts.top_skills}
+    assert counts == {"AI": 2, "Java": 2, "Generative AI": 1}
+
+
 # ------------------------------------------------------------------ stats
 def test_demand_stats():
     ps = [
