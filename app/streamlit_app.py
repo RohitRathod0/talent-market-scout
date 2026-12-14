@@ -41,9 +41,9 @@ from scout.cli import check_config  # noqa: E402
 from scout.graph import build_graph, get_store, make_checkpointer, make_config, pending_interrupt  # noqa: E402
 from scout.nodes.memory import PREF_KEY, namespace  # noqa: E402
 from scout.tools.adzuna import AdzunaAuthError  # noqa: E402
-from scout.ui.inputs import request_form  # noqa: E402
+from scout.ui.inputs import empty_state, request_form  # noqa: E402
 from scout.ui.sidebar import sidebar  # noqa: E402
-from scout.ui.theme import hero  # noqa: E402
+from scout.ui.theme import hero, inject_css  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -68,6 +68,7 @@ def resources():
     return build_graph(checkpointer=make_checkpointer(), store=store), store
 
 
+inject_css()
 graph, store = resources()
 ss = st.session_state
 ss.setdefault("thread_id", None)
@@ -76,6 +77,7 @@ ss.setdefault("pending", None)
 ss.setdefault("result", None)
 ss.setdefault("progress", [])
 ss.setdefault("error", None)
+ss.setdefault("has_run", False)
 
 
 def reset() -> None:
@@ -126,9 +128,12 @@ if ss.error:
 if ss.thread_id is None:
     req = request_form()
     if req:
+        ss.has_run = True
         ss.thread_id = str(uuid.uuid4())
         ss.cfg = make_config(ss.thread_id, user_id, req.review_plan)
         drive({"raw_request": req.text})
+    if not ss.has_run:
+        empty_state()
 
 # ------------------------------------------------------------------ pauses
 elif ss.pending and ss.pending["type"] == "clarification":

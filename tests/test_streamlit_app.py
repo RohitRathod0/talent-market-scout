@@ -34,7 +34,7 @@ def test_clarify_pause_then_brief(app_env):
     primary, board, _ = app_env
     board[("Software Engineer", "Austin")] = [posting(i, "Software Engineer", "Austin") for i in range(60)]
     at = AppTest.from_file(APP, default_timeout=60).run()
-    by_label(at.text_input, "Hiring request").input("Engineer, Texas").run()
+    by_label(at.text_input, "Hiring request").input("Engineer, Texas")
     by_label(at.button, "Run").click().run()
     assert "A few questions" in at.subheader[0].value
     questions = [t for t in at.text_input if t.label != "User id"]
@@ -50,8 +50,8 @@ def test_plan_review_pause_with_edit(app_env):
     primary, board, calls = app_env
     board[("Data Analyst", "Mumbai")] = [posting(i, "Data Analyst", "Mumbai") for i in range(40)]
     at = AppTest.from_file(APP, default_timeout=60).run()
-    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore").run()
-    by_label(at.toggle, "Review search plan before fetching").set_value(True).run()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.toggle, "Review search plan before fetching").set_value(True)
     by_label(at.button, "Run").click().run()
     assert at.subheader[0].value == "Review the search plan"
     by_label(at.text_input, "Where (empty = whole country)").input("Mumbai")
@@ -83,22 +83,52 @@ def test_no_passcode_means_no_gate(app_env):
     assert any(t.label == "Hiring request" for t in at.text_input)
 
 
-def test_run_disabled_until_request_typed(app_env):
+def test_empty_submit_warns_and_does_not_run(app_env):
+    from scout.ui.inputs import EMPTY_WARNING
+
     at = AppTest.from_file(APP, default_timeout=30).run()
-    assert by_label(at.button, "Run").disabled
-    by_label(at.text_input, "Hiring request").input("   ").run()
-    assert by_label(at.button, "Run").disabled
-    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore").run()
-    assert not by_label(at.button, "Run").disabled
+    by_label(at.button, "Run").click().run()
+    assert any(w.value == EMPTY_WARNING for w in at.warning)
+    assert at.session_state["thread_id"] is None
+    by_label(at.text_input, "Hiring request").input("   ")
+    by_label(at.button, "Run").click().run()
+    assert any(w.value == EMPTY_WARNING for w in at.warning)
+    assert at.session_state["thread_id"] is None
 
 
-def test_example_chip_fills_the_request(app_env):
+def test_single_click_runs_typed_request(app_env):
+    """Typing then clicking Run once (no Enter, no rerun in between) starts the graph."""
+    primary, board, _ = app_env
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(40)]
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.button, "Run").click().run()
+    assert not at.exception
+    assert at.session_state["thread_id"] is not None
+    assert not at.warning
+
+
+def test_example_pill_fills_the_request(app_env):
     from scout.ui.inputs import EXAMPLES
 
     at = AppTest.from_file(APP, default_timeout=30).run()
-    by_label(at.button, EXAMPLES[2]).click().run()
+    at.pills[0].set_value(EXAMPLES[2]).run()
     assert by_label(at.text_input, "Hiring request").value == EXAMPLES[2]
-    assert not by_label(at.button, "Run").disabled
+    assert at.pills[0].value is None  # the pill clears so it can be picked again
+
+
+def test_empty_state_only_before_first_run(app_env):
+    from scout.ui.inputs import PREVIEW_CARDS
+
+    primary, board, _ = app_env
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(40)]
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    shown = [m.value for m in at.markdown]
+    assert all(f"**{title}**" in shown for title, _ in PREVIEW_CARDS)
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.button, "Run").click().run()
+    by_label(at.sidebar.button, "New run").click().run()
+    assert not any(m.value == f"**{PREVIEW_CARDS[0][0]}**" for m in at.markdown)
 
 
 def test_hero_and_sidebar(app_env):

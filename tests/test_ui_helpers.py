@@ -89,8 +89,7 @@ def test_preference_chips():
     assert preference_chips(None) == []
     assert preference_chips({}) == []
     chips = preference_chips({"pay_period": "annual", "currency": "inr", "country_code": "in", "extra_pref": "x"})
-    assert chips == [":violet-badge[Currency · INR]", ":violet-badge[Pay period · annual]",
-                     ":violet-badge[Country · IN]", ":violet-badge[Extra pref · x]"]
+    assert chips == ["Currency · INR", "Pay period · annual", "Country · IN", "Extra pref · x"]
     assert preference_chips({"currency": None, "pay_period": ""}) == []
 
 
@@ -99,3 +98,11 @@ def test_can_run():
 
     assert not can_run(None) and not can_run("") and not can_run("   ")
     assert can_run("Data Analyst, Bangalore")
+
+
+def test_chips_html_escapes_and_handles_empty():
+    from scout.ui.sidebar import chips_html
+
+    assert chips_html([]) == '<span class="tms-chip muted">none yet</span>'
+    out = chips_html(["Currency · INR", "<b>x</b>"])
+    assert out.count('class="tms-chip"') == 2 and "&lt;b&gt;x&lt;/b&gt;" in out and "<b>" not in out
