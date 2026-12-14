@@ -18,7 +18,6 @@ SECRET_KEYS = (
 )
 # Teal market palette (see scout.ui.theme): high teal, medium amber, low grey.
 CONFIDENCE_COLOURS = {"High": "#0F766E", "Medium": "#D97706", "Low": "#9CA3AF"}
-OUTLOOK_COLOURS = {"Favourable": "#1b7f3b", "Competitive": "#b26a00", "Hard to fill": "#b3261e"}
 
 
 def load_secrets(secrets: Mapping[str, Any], environ: MutableMapping[str, str] | None = None) -> list[str]:

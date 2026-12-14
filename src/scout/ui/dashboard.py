@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import html
 from collections.abc import Mapping
 from typing import Any
 
@@ -11,7 +10,8 @@ import streamlit as st
 
 from scout.ui import charts, data
 from scout.ui.progress import RunTracker, format_seconds, stepper_html
-from scout.ui_helpers import CONFIDENCE_COLOURS, OUTLOOK_COLOURS, insight_rows
+from scout.ui.theme import outlook_badge_html
+from scout.ui_helpers import CONFIDENCE_COLOURS, insight_rows
 
 TABS = ("Brief", "Market data", "Postings", "Trace")
 METRICS_PER_ROW = 4
@@ -39,13 +39,8 @@ def metrics(state: Mapping[str, Any]) -> None:
 def _brief_tab(state: Mapping[str, Any]) -> None:
     brief = state["brief"]
     with st.container(border=True):
-        colour = OUTLOOK_COLOURS[brief.hiring_outlook.label]
-        st.markdown(
-            f"<span style='background:{colour};color:white;padding:3px 10px;border-radius:999px;"
-            f"font-weight:600;font-size:0.85rem'>{html.escape(brief.hiring_outlook.label)}</span>"
-            f"&nbsp; {html.escape(brief.hiring_outlook.reason)}",
-            unsafe_allow_html=True,
-        )
+        st.markdown(outlook_badge_html(brief.hiring_outlook.label, brief.hiring_outlook.reason),
+                    unsafe_allow_html=True)
         st.subheader(f"{brief.role} in {brief.location}", anchor=False)
         st.write(brief.summary)
         if brief.run_notes.insufficient_data:

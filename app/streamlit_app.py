@@ -14,9 +14,10 @@ _SRC = Path(__file__).resolve().parent.parent / "src"
 if _SRC.is_dir() and str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
+from scout.ui.theme import LOGO_DATA_URL  # noqa: E402
 from scout.ui_helpers import answers_payload, load_secrets, passcode_ok  # noqa: E402
 
-st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="wide")
+st.set_page_config(page_title="Talent Market Scout", page_icon=LOGO_DATA_URL, layout="wide")
 
 # Deployment secrets (Streamlit Community Cloud) -> os.environ, before settings are read: provider
 # SDKs read their keys from the environment. Locally there is no secrets file and .env is used instead.

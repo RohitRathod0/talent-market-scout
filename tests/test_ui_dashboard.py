@@ -141,3 +141,33 @@ def test_no_indigo_left_in_ui_code():
              root / "app" / "streamlit_app.py", root / ".streamlit" / "config.toml"]
     old = re.compile(r"4F46E5|4b3fd6|EEF0FF|C7CBFA|F5F6FF|E0E3FF|F5F6FB|violet", re.IGNORECASE)
     assert [str(f) for f in files if old.search(f.read_text(encoding="utf-8"))] == []
+
+
+def test_logo_svg_is_flat_40x40_with_one_amber_bar():
+    import base64
+    import xml.etree.ElementTree as ET
+
+    from scout.ui.theme import ACCENT, HIGHLIGHT, LOGO_DATA_URL, LOGO_SVG
+
+    root = ET.fromstring(LOGO_SVG)
+    assert root.get("viewBox") == "0 0 40 40"
+    ns = "{http://www.w3.org/2000/svg}"
+    assert not list(root.iter(f"{ns}text"))
+    assert "Gradient" not in LOGO_SVG and "<text" not in LOGO_SVG
+    bars = list(root.iter(f"{ns}rect"))
+    assert len(bars) == 3
+    heights = [float(b.get("height")) for b in bars]
+    assert heights == sorted(heights)  # ascending
+    assert [b.get("fill") for b in bars] == [ACCENT, ACCENT, HIGHLIGHT]  # tallest is amber
+    assert next(root.iter(f"{ns}circle")).get("stroke") == ACCENT
+    assert base64.b64decode(LOGO_DATA_URL.split(",", 1)[1]).decode() == LOGO_SVG
+
+
+def test_outlook_badge_colours():
+    from scout.ui.theme import OUTLOOK_STYLES, outlook_badge_html
+
+    assert OUTLOOK_STYLES["Favourable"][0] == "#0F766E"
+    assert OUTLOOK_STYLES["Competitive"][0] == "#D97706"
+    assert OUTLOOK_STYLES["Hard to fill"][0] == "#B45454"
+    out = outlook_badge_html("Hard to fill", "<few> postings")
+    assert "#B45454" in out and "&lt;few&gt;" in out
