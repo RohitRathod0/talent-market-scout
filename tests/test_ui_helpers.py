@@ -92,3 +92,41 @@ def test_chips_html_escapes_and_handles_empty():
     assert chips_html([]) == '<span class="tms-chip muted">none yet</span>'
     out = chips_html(["Currency · INR", "<b>x</b>"])
     assert out.count('class="tms-chip"') == 2 and "&lt;b&gt;x&lt;/b&gt;" in out and "<b>" not in out
+
+
+def test_runs_left():
+    from scout.ui_helpers import runs_left
+
+    assert runs_left(0, 3) == 3 and runs_left(2, 3) == 1 and runs_left(3, 3) == 0 and runs_left(5, 3) == 0
+    assert runs_left(10, 0) is None  # 0 = no limit
+
+
+def test_run_limit_message_is_friendly_and_singular_aware():
+    from scout.ui_helpers import run_limit_message
+
+    assert "the 3 runs" in run_limit_message(3) and "the 1 run " in run_limit_message(1)
+    assert "locally" in run_limit_message(3)
+
+
+def test_app_max_runs_is_copied_from_secrets():
+    env = {}
+    load_secrets({"APP_MAX_RUNS": 2}, env)
+    assert env["APP_MAX_RUNS"] == "2"
+
+
+def test_settings_come_from_secrets_when_there_is_no_env_file(monkeypatch, tmp_path):
+    import os
+
+    from scout.config import Settings
+
+    monkeypatch.chdir(tmp_path)  # no .env here
+    for key in ("ADZUNA_APP_ID", "PRIMARY_MODEL", "APP_MAX_RUNS"):
+        monkeypatch.delenv(key, raising=False)
+    copied = load_secrets({"ADZUNA_APP_ID": "from-secrets", "PRIMARY_MODEL": "google_genai:x",
+                           "APP_MAX_RUNS": 2}, os.environ)
+    try:
+        s = Settings()
+        assert (s.adzuna_app_id, s.primary_model, s.app_max_runs) == ("from-secrets", "google_genai:x", 2)
+    finally:
+        for key in copied:
+            os.environ.pop(key, None)

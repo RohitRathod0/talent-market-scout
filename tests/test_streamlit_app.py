@@ -213,3 +213,29 @@ def test_trace_shows_plan_edits(app_env):
     diff = next(f for f in frames if list(f.columns) == ["Field", "Original", "Edited"])
     assert diff.to_dict("records") == [{"Field": "Location", "Original": "Bangalore", "Edited": "Mumbai"}]
     assert any("Stage" in f.columns for f in frames) and any("Node" in f.columns for f in frames)
+
+
+def test_run_limit_blocks_new_runs_after_the_cap(app_env, monkeypatch):
+    from scout.ui_helpers import run_limit_message
+
+    settings = config.get_settings().model_copy(update={"app_max_runs": 1})
+    monkeypatch.setattr(config, "get_settings", lambda: settings)
+    primary, board, _ = app_env
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(40)]
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert any(c.value == "1 of 1 runs left in this session." for c in at.caption)
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.button, "Run").click().run()
+    assert not at.exception and at.session_state["runs_used"] == 1
+    by_label(at.button, "New run").click().run()  # starting over does not reset the count
+    assert any(i.value == run_limit_message(1) for i in at.info)
+    assert not any(t.label == "Hiring request" for t in at.text_input)
+    assert at.session_state["thread_id"] is None
+
+
+def test_no_run_limit_when_zero(app_env, monkeypatch):
+    settings = config.get_settings().model_copy(update={"app_max_runs": 0})
+    monkeypatch.setattr(config, "get_settings", lambda: settings)
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert not any("runs left" in c.value for c in at.caption)
+    assert any(t.label == "Hiring request" for t in at.text_input)

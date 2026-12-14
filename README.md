@@ -307,44 +307,58 @@ The app is a single Streamlit script (`app/streamlit_app.py`). `requirements.txt
 dependencies, pinned from the tested venv. The app adds `src/` to the import path itself, so the
 package does not need to be installed.
 
-1. Push the repo to GitHub (Streamlit's free tier deploys public repos).
-2. Go to <https://share.streamlit.io>, sign in with GitHub, and choose **Create app** → **Deploy a
-   public app from GitHub**.
-3. Set **Repository** to this repo, **Branch** to `main` and **Main file path** to
-   `app/streamlit_app.py`.
-4. Open **Advanced settings**:
-   - **Python version:** 3.12 (the version the pins were tested on; 3.11 also works).
-   - **Secrets:** paste the TOML below, with your values. Keys must be top-level, not under a
-     `[section]`.
-5. Click **Deploy**. The first build installs the requirements and takes a few minutes.
-6. Copy the app URL into the "Live app" line at the top of this README.
+**Before you start:** have your Adzuna app id and key, a Gemini API key, and (optional) a Groq key
+ready. The repo must be public on GitHub with your latest commits pushed.
 
-```toml
-# Required
-ADZUNA_APP_ID = "..."
-ADZUNA_APP_KEY = "..."
-PRIMARY_MODEL = "google_genai:gemini-2.5-flash"
-GOOGLE_API_KEY = "..."
+**Deploy, click by click:**
 
-# Recommended: fallback model (and its key) for when the primary fails or hits a rate limit
-FALLBACK_MODEL = "groq:openai/gpt-oss-120b"
-GROQ_API_KEY = "..."
+1. Open <https://share.streamlit.io> and click **Continue with GitHub**. Authorise Streamlit to see
+   your repositories if GitHub asks.
+2. On your workspace page, click **Create app** (top right).
+3. Choose **Deploy a public app from GitHub** (the option that deploys from an existing repo).
+4. Fill in the form:
+   - **Repository:** `RohitRathod0/talent-market-scout`
+   - **Branch:** `main`
+   - **Main file path:** `app/streamlit_app.py`
+   - **App URL (optional):** pick a subdomain, e.g. `talent-market-scout`.
+5. Click **Advanced settings**:
+   - **Python version:** 3.12 (the version the pins were tested on).
+   - **Secrets:** open [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example), copy
+     everything, paste it into the box, and replace the placeholder values with your keys. Keep
+     every key top-level (no `[section]` headers).
+   - Click **Save**.
+6. Click **Deploy**. The first build installs the requirements and takes a few minutes; the log
+   panel shows progress.
+7. **Check it works:** when the app opens, run `Data Analyst, Bangalore`. You should see the
+   stepper, then the dashboard with four tabs. Then run `Engineer, Texas` and check that the
+   clarifying questions appear and the run resumes after you answer.
+8. Copy the app URL from the browser and put it in the "Live app" line at the top of this README.
 
-# Recommended for a public link: visitors must enter this before running anything
-APP_PASSCODE = "choose-a-passcode"
+**Protecting your quotas on a public link:**
+- `APP_MAX_RUNS` (default 3) caps new runs per browser session. When the cap is hit, the app shows
+  a short message instead of the Run form. Answering a clarifying question does not count as a run,
+  and **New run** does not reset the count. A visitor can get a fresh session by reloading the
+  page, so this slows casual use rather than stopping a determined one.
+- `APP_PASSCODE` is the stronger guard: when set, nobody can run anything without it. Share it only
+  with reviewers.
+- Set `APP_MAX_RUNS = 0` to remove the cap (for example, locally).
 
-# Optional
-ADZUNA_CACHE = "1"
-# ANTHROPIC_API_KEY / OPENAI_API_KEY if you use those providers
-```
+**If something goes wrong:**
+- **"Configuration needed" on the page:** a required secret is missing or misspelt. Fix it under
+  **App settings → Secrets**.
+- **Build fails:** open **Manage app** (bottom right) to read the log. Check the Python version is
+  3.12.
+- **Gemini 429 errors:** the free tier is rate-limited; the app retries and then uses the fallback
+  model, so set `FALLBACK_MODEL` and `GROQ_API_KEY`.
 
 **How the secrets reach the code:**
 - At startup the app copies these values from `st.secrets` into the environment. Provider SDKs
   (Gemini, Groq and others) read their keys from the environment, not from the app's settings.
 - Environment variables that are already set take precedence. Locally there is no secrets file, and
   the app reads `.env` as the CLI does.
-- To test the deployed configuration locally, put the same TOML in `.streamlit/secrets.toml`
-  (git-ignored).
+- With no `.env` (as on Streamlit Cloud), every setting comes from the secrets.
+- To test the deployed configuration locally, copy `.streamlit/secrets.toml.example` to
+  `.streamlit/secrets.toml` (git-ignored), fill it in, and move `.env` aside.
 
 **What persists on Streamlit Cloud:**
 - The container's disk is temporary, so saved preferences (`.cache/store.sqlite`) and the Adzuna

@@ -15,7 +15,13 @@ if _SRC.is_dir() and str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 from scout.ui.theme import LOGO_DATA_URL  # noqa: E402
-from scout.ui_helpers import answers_payload, load_secrets, passcode_ok  # noqa: E402
+from scout.ui_helpers import (  # noqa: E402
+    answers_payload,
+    load_secrets,
+    passcode_ok,
+    run_limit_message,
+    runs_left,
+)
 
 st.set_page_config(page_title="Talent Market Scout", page_icon=LOGO_DATA_URL, layout="wide")
 
@@ -72,6 +78,7 @@ ss.setdefault("error", None)
 ss.setdefault("has_run", False)
 ss.setdefault("tracker", None)
 ss.setdefault("plan_original", None)
+ss.setdefault("runs_used", 0)  # new runs started in this browser session; "New run" does not reset it
 
 
 def reset() -> None:
@@ -121,8 +128,17 @@ if ss.tracker is not None and ss.thread_id is not None and not ss.result:
     st.markdown(stepper_html(ss.tracker.stages()), unsafe_allow_html=True)
 
 if ss.thread_id is None:
-    req = request_form()
+    run_limit = config.get_settings().app_max_runs
+    left = runs_left(ss.runs_used, run_limit)
+    if left == 0:
+        st.info(run_limit_message(run_limit), icon=":material/hourglass_empty:")
+        req = None
+    else:
+        req = request_form()
+        if left is not None:
+            st.caption(f"{left} of {run_limit} runs left in this session.")
     if req:
+        ss.runs_used += 1
         ss.has_run = True
         ss.thread_id = str(uuid.uuid4())
         ss.cfg = make_config(ss.thread_id, user_id, req.review_plan)

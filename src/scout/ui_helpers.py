@@ -14,10 +14,25 @@ from scout.schemas import MarketBrief
 SECRET_KEYS = (
     "ADZUNA_APP_ID", "ADZUNA_APP_KEY", "PRIMARY_MODEL", "FALLBACK_MODEL",
     "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY",
-    "ADZUNA_CACHE", "STORE_PATH", "LOG_LEVEL", "APP_PASSCODE",
+    "ADZUNA_CACHE", "STORE_PATH", "LOG_LEVEL", "APP_PASSCODE", "APP_MAX_RUNS",
 )
 # Teal market palette (see scout.ui.theme): high teal, medium amber, low grey.
 CONFIDENCE_COLOURS = {"High": "#0F766E", "Medium": "#D97706", "Low": "#9CA3AF"}
+
+
+def runs_left(used: int, limit: int) -> int | None:
+    """New runs this session may still start; None when there is no limit (limit 0 or below)."""
+    if limit <= 0:
+        return None
+    return max(limit - used, 0)
+
+
+def run_limit_message(limit: int) -> str:
+    run_word = "run" if limit == 1 else "runs"
+    return (f"You've used the {limit} {run_word} this demo allows per session. Each run calls live job-search "
+            "and language-model APIs, so the public demo is capped to protect its free quotas. To keep "
+            "exploring, see the sample briefs in the repo, or run the agent locally with your own keys "
+            "(the README's \"Setup and run\" takes 5–10 minutes).")
 
 
 def load_secrets(secrets: Mapping[str, Any], environ: MutableMapping[str, str] | None = None) -> list[str]:

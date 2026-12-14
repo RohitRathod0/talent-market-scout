@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     # Optional: if set, the web UI asks for it before running (protects free-tier quotas on a public link).
     app_passcode: str = ""
+    # Web UI: new runs allowed per browser session (each run spends model and Adzuna quota). 0 = no limit.
+    app_max_runs: int = 3
 
 
 PROVIDER_KEY_ENV = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY")
