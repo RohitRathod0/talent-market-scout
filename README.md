@@ -13,6 +13,8 @@ a number guard rejects any figure in its prose that is not in the computed facts
   the primary model and Groq `openai/gpt-oss-120b` as the fallback (both have free tiers).
 - **Live app:** _link to be added once deployed (see [Deploy](#deploy-streamlit-community-cloud))_.
 - **Samples:** two real runs, one clear and one ambiguous, in [`samples/`](samples/README.md).
+- **Write-up:** [`WRITEUP.md`](WRITEUP.md) (architecture, human-in-the-loop, failure modes, what's next).
+- **Demo:** video link to be added; the script is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## What a run looks like
 
