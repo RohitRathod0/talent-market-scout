@@ -173,6 +173,9 @@ exactly as written in "formatted".
 Replace them with insights about comparison or concentration (top-employer share, seniority mix, pay by
 seniority, pay range, skill pairs, freshness), citing those fact keys. Keep every other rule."""
 
+WRITE_BRIEF_SUMMARY_FIX = """The summary breaks the length rule: {problem}. Rewrite only the summary as two or
+three sentences covering demand, pay and the hiring outlook, and keep every other field as it was."""
+
 WRITE_BRIEF_FIX = """Your draft used numbers that are not in the facts sheet: {violations}.
 Rewrite the draft using only values from "formatted", verbatim, or remove those numbers."""
 

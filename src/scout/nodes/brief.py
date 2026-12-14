@@ -182,6 +182,28 @@ def comparative_keys(dimension: str, facts: FactsSheet) -> list[str]:
     return [k for k in keys if k in f]
 
 
+# ------------------------------------------------------------------ summary rule
+SUMMARY_MIN_SENTENCES, SUMMARY_MAX_SENTENCES = 2, 3
+_ABBREVIATIONS = re.compile(r"\b(e\.g|i\.e|etc|vs|approx|U\.S|U\.K|Inc|Ltd|Co|Sr|Jr|St)\.", re.IGNORECASE)
+_SENTENCE_END = re.compile(r"[.!?]+[\"')\]]*(?=\s|$)")
+
+
+def count_sentences(text: str) -> int:
+    """Sentences in prose. A full stop inside a number ("9.0 LPA") or after a common abbreviation
+    ("e.g.") does not end a sentence."""
+    masked = _ABBREVIATIONS.sub(lambda m: m.group(0)[:-1] + "\u2024", text.strip())
+    ends = _SENTENCE_END.findall(masked)
+    tail = _SENTENCE_END.split(masked)[-1].strip()
+    return len(ends) + (1 if tail else 0)
+
+
+def summary_problem(summary: str) -> str | None:
+    n = count_sentences(summary)
+    if SUMMARY_MIN_SENTENCES <= n <= SUMMARY_MAX_SENTENCES:
+        return None
+    return f"the summary has {n} sentences"
+
+
 # ------------------------------------------------------------------ code-generated prose
 def fact_sentence(key: str, facts: FactsSheet) -> str:
     f = facts.formatted
@@ -331,6 +353,21 @@ def write_brief(state: ScoutState) -> dict:
                 errors.append("Insights: replaced ones that restated headline figures, named fact keys or left "
                               "out their figure with code-generated insights.")
             draft = fixed
+        problem = summary_problem(draft.summary)
+        if problem:
+            msgs += [
+                AIMessage(draft.model_dump_json()),
+                HumanMessage(prompts.WRITE_BRIEF_SUMMARY_FIX.format(problem=problem)),
+            ]
+            fixed = structured_call(BriefDraft, msgs, purpose="write_brief_summary")
+            if summary_problem(fixed.summary) is None and not check_draft(
+                draft.model_copy(update={"summary": fixed.summary}), facts
+            ):
+                draft = draft.model_copy(update={"summary": fixed.summary})  # keep the checked rest of the draft
+            else:
+                draft = draft.model_copy(update={"summary": template_draft(state, facts, label, reason).summary})
+                errors.append("Summary: replaced with a code-generated summary because it was not two or three "
+                              "sentences.")
     except LLMStructuredOutputError as e:
         draft = template_draft(state, facts, label, reason)
         errors.append(f"Brief writer failed ({e}); brief written from the code template.")

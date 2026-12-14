@@ -316,3 +316,59 @@ def test_insight_problem_reasons(state_with_facts):
     assert "headline" in insight_problem("demand.n_relevant", f"{f['demand.n_relevant']} postings.", facts)
     assert "key name" in insight_problem("demand.top5_share", f"top5_share is {f['demand.top5_share']}.", facts)
     assert insight_problem("skills.top.99", "Made-up key.", facts) is None  # finalize drops unknown keys
+
+
+@pytest.mark.parametrize("text, n", [
+    ("Demand is strong. Pay is high.", 2),
+    ("Median pay is ₹9.0 LPA (annual). Senior roles lead, e.g. in Austin. The outlook is competitive.", 3),
+    ("One sentence only, with $163k pay", 1),
+    ("A. B. C. D.", 4),
+    ("Pay is $142k to $188k! Is it fair? Yes.", 3),
+    ("", 0),
+])
+def test_count_sentences(text, n):
+    from scout.nodes.brief import count_sentences
+
+    assert count_sentences(text) == n
+
+
+def test_long_summary_is_reasked_then_fixed(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    f = s["facts"].formatted
+    bad = good_draft(f)
+    bad.summary = "Demand is broad. Pay is varied. Skills are mixed. Employers are many. The outlook is competitive."
+    fixed = good_draft(f)
+    fixed.summary = "Demand is broad. The outlook is competitive."
+    fixed.insights = []  # only the summary may change on this re-ask
+    primary.queue(BriefDraft, bad, fixed)
+    brief = run_brief(s)["brief"]
+    assert primary.count("BriefDraft") == 2
+    assert brief.summary == "Demand is broad. The outlook is competitive."
+    assert len(brief.insights) == 4  # insights from the first draft are kept
+    assert not any("Summary:" in e for e in brief.run_notes.errors)
+
+
+def test_one_sentence_summary_falls_back_to_template(state_with_facts, fake_models):
+    from scout.nodes.brief import count_sentences, template_draft
+
+    primary, _ = fake_models
+    s = state_with_facts
+    bad = good_draft(s["facts"].formatted)
+    bad.summary = "Demand is broad"
+    primary.queue(BriefDraft, bad, bad.model_copy(deep=True))
+    brief = run_brief(s)["brief"]
+    label, reason = brief.hiring_outlook.label, brief.run_notes.rule_outlook
+    assert brief.summary == template_draft(s, s["facts"], label, reason).summary
+    assert 2 <= count_sentences(brief.summary) <= 3
+    assert any("Summary: replaced" in e for e in brief.run_notes.errors)
+
+
+def test_template_summaries_are_two_or_three_sentences(state_with_facts, fake_models):
+    from scout.nodes.brief import count_sentences, template_draft
+
+    s = state_with_facts
+    assert 2 <= count_sentences(template_draft(s, s["facts"], "Competitive", "r").summary) <= 3
+    empty = base_state(0)
+    merge(empty, compute_facts(empty))
+    assert 2 <= count_sentences(template_draft(empty, empty["facts"], "Hard to fill", "r").summary) <= 3
