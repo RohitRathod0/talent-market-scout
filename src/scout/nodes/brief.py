@@ -108,8 +108,24 @@ def restates_card(fact_key: str, finding: str, facts: FactsSheet) -> bool:
     return False
 
 
+_KEYLIKE = re.compile(r"[A-Za-z0-9]+(?:[._][A-Za-z0-9]+)+")
+
+
+def leaks_key(text: str, facts: FactsSheet) -> bool:
+    """True if prose contains a fact key or the tail of one ("top5_share", "senior.share")."""
+    for token in _KEYLIKE.findall(text):
+        t = token.lower()
+        if not any(c.isalpha() for c in t):
+            continue  # a number such as 142.5
+        if "_" in t or any(k == t or k.endswith("." + t) for k in facts.formatted):
+            return True
+    return False
+
+
 def card_violations(draft: BriefDraft, facts: FactsSheet) -> list[int]:
-    return [i for i, ins in enumerate(draft.insights) if restates_card(ins.fact_key, ins.finding, facts)]
+    """Insights that restate a card figure or name a fact key in their text."""
+    return [i for i, ins in enumerate(draft.insights)
+            if restates_card(ins.fact_key, ins.finding, facts) or leaks_key(ins.finding, facts)]
 
 
 def _replace_card_insights(draft: BriefDraft, facts: FactsSheet, bad: list[int]) -> BriefDraft:
@@ -117,13 +133,17 @@ def _replace_card_insights(draft: BriefDraft, facts: FactsSheet, bad: list[int])
     d = draft.model_copy(deep=True)
     used = {ins.fact_key for i, ins in enumerate(d.insights) if i not in bad}
     for i in bad:
-        dim = d.insights[i].dimension
-        key = next((k for k in comparative_keys(dim, facts) if k not in used), None)
+        dim, own = d.insights[i].dimension, d.insights[i].fact_key
+        if own not in CARD_KEYS and own in facts.formatted and own not in used:
+            key = own  # the fact was fine, only the wording named a key: rewrite it in code
+        else:
+            key = next((k for k in comparative_keys(dim, facts) if k not in used), None)
         if key is None:
             continue
         used.add(key)
         d.insights[i] = InsightDraft(dimension=dim, fact_key=key, finding=fact_sentence(key, facts))
-    d.insights = [ins for i, ins in enumerate(d.insights) if not (i in bad and ins.fact_key in CARD_KEYS)]
+    d.insights = [ins for i, ins in enumerate(d.insights)
+                  if i not in bad or not (ins.fact_key in CARD_KEYS or leaks_key(ins.finding, facts))]
     return d
 
 
@@ -154,7 +174,7 @@ def fact_sentence(key: str, facts: FactsSheet) -> str:
         base = f"comp.seniority.{level}"
         return (f"{level.capitalize()} roles advertise a median of {f[base + '.median']}, with the middle half "
                 f"at {f[base + '.band']} ({f[base + '.n']} postings with pay).")
-    if key == "comp.min":
+    if key in ("comp.min", "comp.max"):
         return f"Advertised pay ranges from {f['comp.min']} to {f['comp.max']} ({f['comp.period']})."
     if key == "comp.n_predicted_excluded":
         return f"{v} postings carried only Adzuna salary estimates, which are excluded from pay figures."
@@ -163,7 +183,8 @@ def fact_sentence(key: str, facts: FactsSheet) -> str:
     if key == "demand.n_relevant":
         return f"{v} relevant postings were found in the last {f['demand.window_days']}."
     if key.startswith("demand.top_employer.") and not key.endswith(".count"):
-        return f"{v} is the most active employer with {f.get(key + '.count', '')} postings."
+        rank = "the most active employer" if key.endswith(".0") else "one of the most active employers"
+        return f"{v} is {rank}, with {f.get(key + '.count', '')} postings."
     if key == "demand.fresh_share_14d":
         return f"{v} of postings are less than two weeks old."
     if key == "demand.distinct_employers":
@@ -287,7 +308,8 @@ def write_brief(state: ScoutState) -> dict:
             bad = card_violations(fixed, facts)
             if bad:
                 fixed = _replace_card_insights(fixed, facts, bad)
-                errors.append("Insights: replaced ones that restated headline figures with code-generated insights.")
+                errors.append("Insights: replaced ones that restated headline figures or named fact keys "
+                              "with code-generated insights.")
             draft = fixed
     except LLMStructuredOutputError as e:
         draft = template_draft(state, facts, label, reason)

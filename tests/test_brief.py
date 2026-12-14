@@ -248,3 +248,27 @@ def test_attempts_are_numbered_from_one(state_with_facts, fake_models):
     md = run_brief(s)["brief_markdown"]
     assert "- Attempt 1: Data Analyst in Bangalore" in md and "- Attempt 2: Broadened to Karnataka" in md
     assert "Attempt 0" not in md
+
+
+def test_fact_key_names_in_insights_are_rewritten(state_with_facts, fake_models):
+    from scout.nodes.brief import leaks_key
+
+    primary, _ = fake_models
+    s = state_with_facts
+    f = s["facts"].formatted
+    bad = good_draft(f)
+    bad.insights[0].finding = f"The top employers hold a combined top5_share of {f['demand.top5_share']}."
+    primary.queue(BriefDraft, bad, bad.model_copy(deep=True))
+    brief = run_brief(s)["brief"]
+    assert primary.count("BriefDraft") == 2
+    assert not any(leaks_key(i.finding, s["facts"]) for i in brief.insights)
+    assert any(f"The top five employers account for {f['demand.top5_share']}" in i.finding for i in brief.insights)
+
+
+def test_leaks_key_ignores_ordinary_tokens(state_with_facts):
+    from scout.nodes.brief import leaks_key
+
+    facts = state_with_facts["facts"]
+    assert leaks_key("Pay starts at a comp.min of the market.", facts)
+    assert leaks_key("a fresh_share_14d of most listings", facts)
+    assert not leaks_key("Node.js, .NET and Vue.js appear; pay is ₹7.5 LPA.", facts)
