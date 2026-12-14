@@ -100,8 +100,10 @@ Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and 
 - Every number is computed in Python; the model only writes prose, and a number guard rejects any
   figure that isn't in the computed facts.
 - Adzuna returns about 500-character description snippets, so skill counts are lower bounds.
-- Indian postings rarely disclose pay, so the Bangalore sample has no salary band, by design (fewer
-  than 5 postings with pay).
+- Indian postings rarely disclose pay. The Bangalore sample has exactly 5 postings with pay, the
+  minimum for a band, so its band is low confidence; below 5 the brief gives no band, by design.
+- Manager, director, head, VP and coach titles are excluded unless the request asks for one, so a
+  "Software Engineer" brief doesn't mix in engineering managers' pay.
 - Titles that clearly match the role are judged relevant by a deterministic rule. Borderline titles
   go to the model, whose verdict can vary between runs even at temperature 0. See
   [Known limitations](#known-limitations) and [`WRITEUP.md`](WRITEUP.md).
@@ -120,10 +122,12 @@ Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and 
    broadens the search and retries (at most twice), otherwise continues and says so in the brief.
 6. **Analyse:** postings go to the model in parallel batches (`Send`), which extracts relevance,
    skills, seniority, work mode and pay stated in the text.
-7. **Facts:** code computes every number (counts, median, P25–P75, skill counts, confidence labels,
-   outlook).
+7. **Facts:** code computes every number (counts, median, P25–P75, pay by seniority, the
+   recommended band, seniority mix, skill counts and pairs, confidence labels, outlook).
 8. **Brief:** the model writes the prose around those facts, the number guard checks it, and code
-   assembles the final `MarketBrief`. Output is JSON plus Markdown.
+   assembles the final `MarketBrief`. Insights compare and concentrate (top-employer share,
+   seniority mix, pay by level, skill pairs); they don't repeat the headline figures already on the
+   dashboard cards. Output is JSON plus Markdown.
 
 ## UI
 
@@ -441,27 +445,28 @@ request leaves out.
 | Niche role or small location | Broaden titles, then dates (60 → 90 days), at most twice; then continue, flag `insufficient_data`, downgrade confidence | `test_graph_e2e.py::test_insufficient_data_run`, `::test_too_few_relevant_after_analysis_broadens_without_reanalysing` |
 | Vague request, or vague answers | Up to 2 rounds of questions, then sensible defaults recorded as assumptions | `test_intake.py::test_vague_answers_twice_then_defaults` |
 | Location Adzuna doesn't cover | Asks once, then returns a brief that says there is no data source | `test_intake.py::test_unsupported_country_asks_once_then_ends_gracefully` |
-| Missing or inconsistent salary | Hourly ×2080, monthly ×12, daily ×260; unstated periods inferred from magnitude; Adzuna's predicted salaries excluded; currencies converted at a static rate; band withheld below 5 samples | `test_analysis.py::test_salary_*` |
+| Missing or inconsistent salary | Hourly ×2080, monthly ×12, daily ×260; unstated periods inferred from magnitude; Adzuna's predicted salaries excluded; currencies converted at a static rate; band withheld below 5 samples; the recommended band uses the requested seniority, else the most common level with enough pay data, and states its basis | `test_analysis.py::test_salary_*` |
 | API rate limits, timeouts, 5xx | Client throttle (1 request/s), exponential backoff honouring `Retry-After`; errors come back to the agent as text, never as a crash | `test_adzuna.py` |
 | Adzuna completely down | Run finishes with an empty, low-confidence brief that says why | `test_graph_e2e.py::test_adzuna_down_still_produces_brief` |
 | Bad keys or missing config | Clear message, exit code 2 | `test_adzuna.py::test_401_raises_auth_error`, `test_graph_e2e.py::test_missing_config_exits_2` |
 | Malformed model output | Retry, then fallback model, then degrade | `test_llm.py`, `test_brief.py::test_writer_failure_uses_template` |
-| Duplicates and reposts | Same Adzuna id, or same title, company and location; plus same company, same location and title `token_sort_ratio ≥ 95` | `test_analysis.py::test_dedupe_*`, `::test_near_dupe_*` |
+| Duplicates and reposts | Same Adzuna id, or same title, company (legal suffixes such as Inc or Pvt Ltd removed) and location; plus same company, same location and title `token_sort_ratio ≥ 95` | `test_analysis.py::test_dedupe_*`, `::test_near_dupe_*` |
 
 ## Known limitations
 
 - **Skills are under-counted.** Adzuna returns about 500 characters of each description, much of it
   company boilerplate, so skill counts are lower bounds.
 - **Pay disclosure can be low**, especially in India, because Adzuna's own salary predictions are
-  excluded. The Bangalore sample has 4 postings with pay and therefore no band.
+  excluded. The Bangalore sample has 5 postings with pay, just enough for a low-confidence band.
 - **Pay period detection is heuristic** when a posting does not state hourly, monthly or annual.
 - **No supply-side data,** so the outlook rests on demand proxies only.
 - **The title prefilter** can drop valid postings with unusual titles.
 - **Relevance for borderline titles can flip between runs.** Rule-matched titles are stable, but the
   model's verdict on borderline titles is not deterministic even at temperature 0. The planner also
   varies (different title variants mean different postings fetched). Three cached reruns of the
-  Bangalore sample gave 67, 48 and 50 relevant postings; the title rule supplied 40 each time (see
-  `samples/README.md`). The model can also misclassify adjacent roles.
+  Bangalore sample gave 67, 48 and 50 relevant postings; the title rule supplied 40 each time. The
+  committed run, which also excludes manager titles, has 56 (see `samples/README.md`). The model
+  can also misclassify adjacent roles.
 - **FX rates are static** (`config.FX_TO_USD`).
 - **Paused threads live in memory** (`InMemorySaver`), so a restart loses a run waiting for answers.
   Saved preferences persist in SQLite.

@@ -1,45 +1,46 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-13T14:49:18.650754Z",
-  "summary": "There is moderate hiring demand with a total of 50 relevant postings identified from 43 distinct employers. Pay data is insufficient as only 4 postings disclose compensation details. The hiring outlook remains favourable due to the moderate demand and limited employer competition.",
+  "generated_at": "2026-12-14T07:22:13.941819Z",
+  "summary": "The market for this role features a steady stream of active postings with a moderate number of employers. Disclosed compensation provides a clear middle-half pay band for candidates. The hiring outlook is favourable based on fresh posting activity.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "A total of 50 relevant postings were captured out of 228 fetched listings.",
+      "finding": "Senior positions account for a substantial share of the demand at 38%.",
       "confidence": "High",
-      "confidence_reason": "50 relevant postings (>= 50)",
-      "supporting_postings": 50,
+      "confidence_reason": "56 relevant postings (>= 50)",
+      "supporting_postings": 56,
       "evidence_posting_ids": [
+        "6002221089",
         "6002220974",
         "6002218969",
         "6001429083",
-        "6000814523",
-        "6000805333"
+        "6000814523"
       ]
     },
     {
       "dimension": "demand",
-      "finding": "There are 43 distinct employers currently hiring for this role.",
+      "finding": "A high proportion of active listings are fresh, represented by a fresh share of 57%.",
       "confidence": "High",
-      "confidence_reason": "50 relevant postings (>= 50)",
-      "supporting_postings": 50,
+      "confidence_reason": "56 relevant postings (>= 50)",
+      "supporting_postings": 56,
       "evidence_posting_ids": [
+        "6002221089",
         "6002220974",
         "6002218969",
         "6001429083",
-        "6000814523",
-        "6000805333"
+        "6000814523"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "Pay data is insufficient with only a disclosure share of 8% across postings.",
+      "finding": "The starting point of the salary range begins at a minimum of ₹6.0 LPA.",
       "confidence": "Low",
-      "confidence_reason": "only 4 postings disclose pay",
-      "supporting_postings": 4,
+      "confidence_reason": "only 5 postings disclose pay",
+      "supporting_postings": 5,
       "evidence_posting_ids": [
         "5997996462",
+        "5993596793",
         "5987233012",
         "5967974292",
         "5964494066"
@@ -47,36 +48,50 @@
     },
     {
       "dimension": "skills",
-      "finding": "Data Analysis is the leading skill requested, appearing in 18% of analysed postings.",
+      "finding": "Data Analysis is the leading required skill across the analyzed postings with a share of 12%.",
       "confidence": "Medium",
-      "confidence_reason": "9 of 50 analysed postings mention it",
-      "supporting_postings": 9,
+      "confidence_reason": "7 of 56 analysed postings mention it",
+      "supporting_postings": 7,
       "evidence_posting_ids": [
         "6000805227",
-        "5996926719",
-        "5996767200",
         "5996255177",
-        "5993356835"
+        "5994272064",
+        "5993356835",
+        "5988869393"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "Employers frequently bundle requirements together, with SQL and Power BI appearing as a top pair.",
+      "confidence": "Low",
+      "confidence_reason": "3 of 56 analysed postings mention it; directional",
+      "supporting_postings": 3,
+      "evidence_posting_ids": [
+        "6000805227",
+        "5996255177",
+        "5994272064",
+        "5993356835",
+        "5988869393"
       ]
     }
   ],
   "recommendations": {
     "job_title": "Data Analyst",
     "salary_band": {
-      "min": null,
-      "max": null,
+      "min": 1100000.0,
+      "max": 1600000.0,
       "currency": "INR",
       "period": "annual",
-      "basis": "insufficient data"
+      "basis": "P25-P75 of 5 postings that disclose pay (all levels; no single level has enough postings with pay)"
     },
     "top_skills": [
       "Data Analysis",
       "SQL",
-      "Business intelligence",
-      "Data Modeling",
-      "Reporting",
-      "Data science",
-      "Power BI"
+      "Business Intelligence",
+      "AI",
+      "Data Science",
+      "Power BI",
+      "Python"
     ]
   },
   "hiring_outlook": {
@@ -107,16 +122,15 @@
     "postings_fetched": 228,
     "duplicates_removed": 33,
     "postings_analysed": 111,
-    "date_range": "last 30 days (2026-11-13 to 2026-12-13)",
+    "date_range": "last 30 days (2026-11-14 to 2026-12-14)",
     "assumptions": [
-      "Adzuna returns ~500-char description snippets, so skill counts are lower bounds.",
-      "Only 4 of 50 postings disclose pay; Adzuna-estimated salaries excluded; no salary band given."
+      "Adzuna returns ~500-char description snippets, so skill counts are lower bounds."
     ],
     "errors": [
       "Ignored exclude keywords (Engineer, Scientist, Architect): request was not clarified."
     ],
     "rule_outlook": "Favourable: moderate demand from a limited set of employers",
-    "relevance": "40 relevant by title match, 10 by model judgement",
+    "relevance": "39 relevant by title match, 17 by model judgement, 6 management titles excluded",
     "data_source": "Adzuna job search API",
     "model": "google_genai:gemini-2.5-flash (fallback: groq:openai/gpt-oss-120b)"
   }

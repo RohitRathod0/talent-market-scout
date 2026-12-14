@@ -40,13 +40,13 @@ runs.
   deterministic rule pins down the clear cases: a title that contains a plan variant as a whole
   phrase, or nearly equals one, is relevant without asking the model. Borderline titles ("Business
   Analyst" for a Data Analyst request) still go to the model and can flip. Three cached reruns of
-  the Bangalore sample gave 67, 48 and 50 relevant postings; the rule supplied 40 each time. Each
-  brief's figures are exact for its own run, but the relevant count for borderline roles is not
-  stable.
+  the Bangalore sample gave 67, 48 and 50 relevant postings; the rule supplied 40 each time. (The
+  committed sample, run after manager titles were excluded, has 56.) Each brief's figures are exact
+  for its own run, but the relevant count for borderline roles is not stable.
 - **The data is thin.** Adzuna returns about 500-character snippets, so skill counts are lower
-  bounds. Adzuna's predicted salaries are excluded, so pay disclosure is low: 4 of 50 postings in
-  Bangalore, and the brief withholds a band below 5. Pay period detection is a heuristic when the
-  posting doesn't state it, and FX rates are static.
+  bounds. Adzuna's predicted salaries are excluded, so pay disclosure is low: 5 of 56 postings in
+  Bangalore, just enough for a low-confidence band; the brief withholds a band below 5. Pay period
+  detection is a heuristic when the posting doesn't state it, and FX rates are static.
 - **The outlook is a heuristic.** Postings show demand, not supply, so "Hard to fill", "Competitive"
   or "Favourable" comes from volume, freshness, employer count and pay spread.
 - **Coverage gaps.** The title prefilter can drop unusual but valid titles. Agency reposts under

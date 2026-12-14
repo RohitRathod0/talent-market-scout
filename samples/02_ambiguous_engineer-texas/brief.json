@@ -1,77 +1,105 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-13T14:50:34.063392Z",
-  "summary": "There are 226 relevant job openings across 105 distinct employers in the market. The median annual compensation is $169k with a disclosure share of 30%. The hiring outlook is competitive given the strong volume of postings and employer participation.",
+  "generated_at": "2026-12-14T07:18:52.136484Z",
+  "summary": "The Austin market for Software Engineer roles shows steady employer demand with 193 relevant postings and 98 distinct companies hiring. Compensation features a median of $163k and a middle-half pay band of $142k to $188k. The hiring outlook is competitive given the volume of active listings and hiring organizations.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "There are 226 relevant job openings currently tracked in the market.",
+      "finding": "The top five employers account for 33% of the total demand, led by Oracle with 26 postings and Charles Schwab with 15 postings.",
       "confidence": "High",
-      "confidence_reason": "226 relevant postings (>= 50)",
-      "supporting_postings": 226,
+      "confidence_reason": "193 relevant postings (>= 50)",
+      "supporting_postings": 193,
       "evidence_posting_ids": [
         "6002542882",
         "6002497719",
         "6002443309",
         "6002442420",
-        "6002350218"
+        "6002442083"
       ]
     },
     {
       "dimension": "demand",
-      "finding": "A total of 105 distinct employers are competing for talent.",
+      "finding": "Senior level positions dominate the hiring mix, representing 58% of all relevant openings.",
       "confidence": "High",
-      "confidence_reason": "226 relevant postings (>= 50)",
-      "supporting_postings": 226,
+      "confidence_reason": "193 relevant postings (>= 50)",
+      "supporting_postings": 193,
       "evidence_posting_ids": [
         "6002542882",
         "6002497719",
         "6002443309",
         "6002442420",
-        "6002350218"
+        "6002442083"
+      ]
+    },
+    {
+      "dimension": "demand",
+      "finding": "Recency is strong with an 85% fresh share of listings published recently.",
+      "confidence": "High",
+      "confidence_reason": "193 relevant postings (>= 50)",
+      "supporting_postings": 193,
+      "evidence_posting_ids": [
+        "6002542882",
+        "6002497719",
+        "6002443309",
+        "6002442420",
+        "6002442083"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "The median salary offered for the role is $169k.",
-      "confidence": "High",
-      "confidence_reason": "67 postings disclose pay and the spread is tight (IQR/median 0.28)",
-      "supporting_postings": 67,
+      "finding": "Senior level roles carry a median pay of $156k with a band spanning from $143k to $198k.",
+      "confidence": "Medium",
+      "confidence_reason": "25 postings disclose pay; fewer than 30 pay samples",
+      "supporting_postings": 25,
       "evidence_posting_ids": [
         "6002350218",
-        "6002289403",
         "6002285511",
         "6002045330",
-        "6002043567"
+        "6002043567",
+        "6001906516"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "Compensation is disclosed on 30% of postings.",
-      "confidence": "High",
-      "confidence_reason": "67 postings disclose pay and the spread is tight (IQR/median 0.28)",
-      "supporting_postings": 67,
+      "finding": "Mid level positions offer a median compensation of $155k with a range between $125k and $169k.",
+      "confidence": "Low",
+      "confidence_reason": "only 6 postings disclose pay",
+      "supporting_postings": 6,
       "evidence_posting_ids": [
         "6002350218",
-        "6002289403",
         "6002285511",
         "6002045330",
-        "6002043567"
+        "6002043567",
+        "6001906516"
       ]
     },
     {
       "dimension": "skills",
-      "finding": "Java is the leading skill requested, appearing in 8% of postings.",
+      "finding": "AI appears as the most requested skill, appearing in 15% of analyzed postings.",
       "confidence": "High",
-      "confidence_reason": "18 of 226 analysed postings mention it",
-      "supporting_postings": 18,
+      "confidence_reason": "29 of 193 analysed postings mention it",
+      "supporting_postings": 29,
       "evidence_posting_ids": [
-        "6002049412",
-        "6002043567",
-        "6001661055",
-        "6001431987",
-        "6001418879"
+        "6002542882",
+        "6002442420",
+        "6001449944",
+        "6001439415",
+        "6001431617"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "The most frequent skill pairing groups Java and Spring Boot together.",
+      "confidence": "Medium",
+      "confidence_reason": "5 of 193 analysed postings mention it",
+      "supporting_postings": 5,
+      "evidence_posting_ids": [
+        "6002542882",
+        "6002442420",
+        "6001449944",
+        "6001439415",
+        "6001431617"
       ]
     }
   ],
@@ -79,25 +107,24 @@
     "job_title": "Software Engineer",
     "salary_band": {
       "min": 142750.0,
-      "max": 189500.0,
+      "max": 197600.0,
       "currency": "USD",
       "period": "annual",
-      "basis": "P25-P75 of 67 postings that disclose pay"
+      "basis": "P25-P75 of 25 senior postings that disclose pay (most common level; none requested)"
     },
     "top_skills": [
-      "Java",
       "AI",
-      "Cloud infrastructure",
-      "Full Stack",
+      "Java",
       ".NET",
-      "Distributed systems",
+      "Python",
       "Generative AI",
-      "Python"
+      "React",
+      "Angular"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "There are 226 relevant postings from 105 distinct employers competing."
+    "reason": "Competitive hiring driven by 98 distinct employers and 193 relevant postings."
   },
   "run_notes": {
     "questions_asked": [
@@ -116,33 +143,34 @@
     "search_attempts": [
       {
         "attempt": 0,
-        "plan_summary": "Software Engineer / Software Developer / Senior Software Engineer / Junior Software Engineer in Austin, last 30 days, target 300, excluding civil, mechanical, electrical, hardware",
-        "tool_calls": 10,
-        "fetched": 453,
-        "new_unique": 256,
-        "title_filter_dropped": 62,
+        "plan_summary": "Software Engineer / Software Developer / Senior Software Engineer / Full Stack Engineer in Austin, last 30 days, target 300",
+        "tool_calls": 8,
+        "fetched": 383,
+        "new_unique": 233,
+        "title_filter_dropped": 38,
         "per_title": {
-          "Software Engineer": 150,
-          "Software Developer": 150,
-          "Senior Software Engineer": 150,
-          "Junior Software Engineer": 3
+          "Software Engineer": 100,
+          "Software Developer": 100,
+          "Senior Software Engineer": 100,
+          "Full Stack Engineer": 83
         }
       }
     ],
     "retries_used": 0,
     "insufficient_data": false,
-    "postings_fetched": 453,
-    "duplicates_removed": 135,
-    "postings_analysed": 256,
-    "date_range": "last 30 days (2026-11-13 to 2026-12-13)",
+    "postings_fetched": 383,
+    "duplicates_removed": 112,
+    "postings_analysed": 233,
+    "date_range": "last 30 days (2026-11-14 to 2026-12-14)",
     "assumptions": [
-      "159 postings carried only Adzuna-predicted salaries; these were excluded from pay figures.",
+      "142 postings carried only Adzuna-predicted salaries; these were excluded from pay figures.",
       "Pay converted to annual: hourly x 2080 h/yr, monthly x 12, daily x 260 days/yr; periods not stated were inferred from magnitude.",
+      "1 pay outliers outside 0.2x-5x the median were dropped.",
       "Adzuna returns ~500-char description snippets, so skill counts are lower bounds."
     ],
     "errors": [],
     "rule_outlook": "Competitive: >= 60 postings from >= 25 employers competing",
-    "relevance": "132 relevant by title match, 94 by model judgement",
+    "relevance": "122 relevant by title match, 71 by model judgement, 22 management titles excluded",
     "data_source": "Adzuna job search API",
     "model": "google_genai:gemini-2.5-flash (fallback: groq:openai/gpt-oss-120b)"
   }

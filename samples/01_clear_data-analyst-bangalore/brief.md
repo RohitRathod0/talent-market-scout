@@ -1,10 +1,10 @@
 # Market brief: Data Analyst in Bangalore
 
-_Generated 2026-12-13 14:49 UTC from Adzuna job search API._
+_Generated 2026-12-14 07:22 UTC from Adzuna job search API._
 
 ## Summary
 
-There is moderate hiring demand with a total of 50 relevant postings identified from 43 distinct employers. Pay data is insufficient as only 4 postings disclose compensation details. The hiring outlook remains favourable due to the moderate demand and limited employer competition.
+The market for this role features a steady stream of active postings with a moderate number of employers. Disclosed compensation provides a clear middle-half pay band for candidates. The hiring outlook is favourable based on fresh posting activity.
 
 ## Hiring outlook
 
@@ -14,61 +14,61 @@ There is moderate hiring demand with a total of 50 relevant postings identified 
 
 | Finding | Dimension | Confidence | Postings |
 |---|---|---|---|
-| A total of 50 relevant postings were captured out of 228 fetched listings. | demand | High (50 relevant postings (>= 50)) | 50 |
-| There are 43 distinct employers currently hiring for this role. | demand | High (50 relevant postings (>= 50)) | 50 |
-| Pay data is insufficient with only a disclosure share of 8% across postings. | compensation | Low (only 4 postings disclose pay) | 4 |
-| Data Analysis is the leading skill requested, appearing in 18% of analysed postings. | skills | Medium (9 of 50 analysed postings mention it) | 9 |
+| Senior positions account for a substantial share of the demand at 38%. | demand | High (56 relevant postings (>= 50)) | 56 |
+| A high proportion of active listings are fresh, represented by a fresh share of 57%. | demand | High (56 relevant postings (>= 50)) | 56 |
+| The starting point of the salary range begins at a minimum of ₹6.0 LPA. | compensation | Low (only 5 postings disclose pay) | 5 |
+| Data Analysis is the leading required skill across the analyzed postings with a share of 12%. | skills | Medium (7 of 56 analysed postings mention it) | 7 |
+| Employers frequently bundle requirements together, with SQL and Power BI appearing as a top pair. | skills | Low (3 of 56 analysed postings mention it; directional) | 3 |
 
 ## Recommendations
 
 - **Job title:** Data Analyst
-- **Salary band:** insufficient pay data to recommend a band
-- **Lead skills for the JD:** Data Analysis, SQL, Business intelligence, Data Modeling, Reporting, Data science, Power BI
+- **Salary band:** ₹11.0 LPA to ₹16.0 LPA (annual)
+- **Lead skills for the JD:** Data Analysis, SQL, Business Intelligence, AI, Data Science, Power BI, Python
 
-_Salary basis: insufficient data._
+_Salary basis: P25-P75 of 5 postings that disclose pay (all levels; no single level has enough postings with pay)._
 
 ### Top skills
 
 | Skill | Postings | Share |
 |---|---|---|
-| Data Analysis | 9 | 18% |
-| SQL | 5 | 10% |
-| Business intelligence | 4 | 8% |
-| Data Modeling | 3 | 6% |
-| Reporting | 3 | 6% |
-| Data science | 2 | 4% |
-| Power BI | 2 | 4% |
-| AI | 1 | 2% |
-| Advanced analytics | 1 | 2% |
-| Apache Spark | 1 | 2% |
+| Data Analysis | 7 | 12% |
+| SQL | 6 | 11% |
+| Business Intelligence | 4 | 7% |
+| AI | 3 | 5% |
+| Data Science | 3 | 5% |
+| Power BI | 3 | 5% |
+| Python | 3 | 5% |
+| Alternative Assets | 2 | 4% |
+| Data Management | 2 | 4% |
+| Data Modeling | 2 | 4% |
 
 ## Run notes
 
 - The request was clear; no clarifying questions were asked.
 - Postings fetched: 228; duplicates removed: 33; postings analysed: 111
-- Date range: last 30 days (2026-11-13 to 2026-12-13)
+- Date range: last 30 days (2026-11-14 to 2026-12-14)
 - Broadened searches used: 0
 - Rule-based outlook: Favourable: moderate demand from a limited set of employers
-- Relevance: 40 relevant by title match, 10 by model judgement
+- Relevance: 39 relevant by title match, 17 by model judgement, 6 management titles excluded
 - Model: google_genai:gemini-2.5-flash (fallback: groq:openai/gpt-oss-120b)
-- Attempt 0: Data Analyst / Senior Data Analyst / Junior Data Analyst / Data Analytics Specialist in Bangalore, last 30 days, target 300; 7 tool calls, 228 fetched, 111 new
+- Attempt 1: Data Analyst / Senior Data Analyst / Junior Data Analyst / Data Analytics Specialist in Bangalore, last 30 days, target 300; 7 tool calls, 228 fetched, 111 new
 
 **Assumptions**
 - Adzuna returns ~500-char description snippets, so skill counts are lower bounds.
-- Only 4 of 50 postings disclose pay; Adzuna-estimated salaries excluded; no salary band given.
 
 **Handled errors**
 - Ignored exclude keywords (Engineer, Scientist, Architect): request was not clarified.
 
 ## Evidence
 
+- [Data Specialist III](https://www.adzuna.in/details/6002221089) at ThermoFisher Scientific (6002221089)
 - [Data Analyst](https://www.adzuna.in/details/6002220974) at Target (6002220974)
 - [Data Analyst](https://www.adzuna.in/details/6002218969) at Cisco (6002218969)
 - [Senior Analyst/Associate - Data Analyst](https://www.adzuna.in/details/6001429083) at Future Standard (6001429083)
 - [Sr. Data Analyst](https://www.adzuna.in/details/6000814523) at Stanley Black and Decker (6000814523)
-- [Clinical Data Analyst II](https://www.adzuna.in/details/6000805333) at Labcorp (6000805333)
 - [Senior Data Analyst](https://www.adzuna.in/details/5997996462) at Scripbox (5997996462)
+- [Data Operation Analyst](https://www.adzuna.in/details/5993596793) at Acme Services Private Limited (5993596793)
 - [Sr. Data Analyst](https://www.adzuna.in/details/5987233012) at Time Hack Consulting (5987233012)
 - [Business Analyst Data Analyst JobID JC0015828](https://www.adzuna.in/details/5967974292) at WLEN WorldJobs LLP (5967974292)
 - [Clinical Data Analyst](https://www.adzuna.in/details/5964494066) at HyrHub (5964494066)
-- [Data Analyst](https://www.adzuna.in/details/6000805227) at Kyndryl (6000805227)
