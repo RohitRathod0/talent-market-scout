@@ -170,10 +170,16 @@ class AdzunaClient:
             return None
 
     def _cache_put(self, path: Path, data: dict) -> None:
+        """Write a response to the disk cache. On a read-only filesystem (e.g. some hosted deployments)
+        caching is switched off for this client instead of failing the search."""
         if not self.cache_enabled:
             return
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(data), encoding="utf-8")
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data), encoding="utf-8")
+        except OSError as e:
+            log.warning("Adzuna disk cache disabled: cannot write %s (%s)", path.parent, e.__class__.__name__)
+            self.cache_enabled = False
 
     # -------------------------------------------------------------- http
     def _throttle(self) -> None:

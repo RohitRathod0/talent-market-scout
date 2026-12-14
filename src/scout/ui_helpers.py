@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import hmac
 import os
 from collections.abc import Mapping, MutableMapping
 from typing import Any
 
 from scout.schemas import MarketBrief
 
+# Every setting the app reads. Provider SDKs (Gemini, Groq, ...) read their keys from os.environ, so a
+# key missing here would silently break that provider on Streamlit Cloud.
 SECRET_KEYS = (
     "ADZUNA_APP_ID", "ADZUNA_APP_KEY", "PRIMARY_MODEL", "FALLBACK_MODEL",
-    "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "ADZUNA_CACHE", "STORE_PATH", "LOG_LEVEL",
+    "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY",
+    "ADZUNA_CACHE", "STORE_PATH", "LOG_LEVEL", "APP_PASSCODE",
 )
 CONFIDENCE_COLOURS = {"High": "#1b7f3b", "Medium": "#b26a00", "Low": "#b3261e"}
 OUTLOOK_COLOURS = {"Favourable": "#1b7f3b", "Competitive": "#b26a00", "Hard to fill": "#b3261e"}
@@ -32,6 +36,13 @@ def load_secrets(secrets: Mapping[str, Any], environ: MutableMapping[str, str] |
             environ[key] = str(value)
             copied.append(key)
     return copied
+
+
+def passcode_ok(entered: str | None, expected: str) -> bool:
+    """True if no passcode is configured, or the entered one matches (constant-time comparison)."""
+    if not expected:
+        return True
+    return hmac.compare_digest((entered or "").encode(), expected.encode())
 
 
 def split_list(text: str) -> list[str]:

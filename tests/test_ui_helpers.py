@@ -61,3 +61,23 @@ def test_evidence_rows_only_relevant():
 def test_progress_label():
     assert progress_label("broaden").startswith("Too few")
     assert progress_label("unknown_node") == "unknown_node"
+
+
+def test_load_secrets_exports_every_provider_key():
+    """Provider SDKs read keys from os.environ; Groq was once missing from this list."""
+    secrets = {k: f"value-{k}" for k in ("GOOGLE_API_KEY", "GROQ_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
+                                          "ADZUNA_APP_ID", "ADZUNA_APP_KEY", "APP_PASSCODE")}
+    env: dict[str, str] = {}
+    load_secrets(secrets, env)
+    assert env == secrets
+
+
+def test_passcode_ok():
+    from scout.ui_helpers import passcode_ok
+
+    assert passcode_ok(None, "")  # no passcode configured: no gate
+    assert passcode_ok("anything", "")
+    assert passcode_ok("s3cret", "s3cret")
+    assert not passcode_ok("wrong", "s3cret")
+    assert not passcode_ok("", "s3cret")
+    assert not passcode_ok(None, "s3cret")

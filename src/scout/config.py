@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     adzuna_cache: bool = True
     store_path: str = ".cache/store.sqlite"
     log_level: str = "INFO"
+    # Optional: if set, the web UI asks for it before running (protects free-tier quotas on a public link).
+    app_passcode: str = ""
 
 
 PROVIDER_KEY_ENV = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY")

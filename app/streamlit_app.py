@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import uuid
 from pathlib import Path
 
@@ -10,20 +11,27 @@ import pandas as pd
 import streamlit as st
 from langgraph.types import Command
 
-from scout.ui_helpers import (
+# Make ``scout`` importable even if the package was not pip-installed (e.g. a hosted deployment).
+_SRC = Path(__file__).resolve().parent.parent / "src"
+if _SRC.is_dir() and str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+from scout.ui_helpers import (  # noqa: E402
     CONFIDENCE_COLOURS,
     OUTLOOK_COLOURS,
     answers_payload,
     evidence_rows,
     insight_rows,
     load_secrets,
+    passcode_ok,
     plan_edit_payload,
     progress_label,
 )
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="wide")
 
-# Deployment secrets (Streamlit Community Cloud) -> environment, before settings are read.
+# Deployment secrets (Streamlit Community Cloud) -> os.environ, before settings are read: provider
+# SDKs read their keys from the environment. Locally there is no secrets file and .env is used instead.
 try:
     load_secrets(st.secrets)
 except Exception:  # noqa: BLE001 - no secrets file locally is fine
@@ -36,6 +44,19 @@ from scout.nodes.memory import PREF_KEY, namespace  # noqa: E402
 from scout.tools.adzuna import AdzunaAuthError  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Optional passcode gate, so strangers can't spend the free-tier quotas on a public link.
+_PASSCODE = config.get_settings().app_passcode
+if _PASSCODE and not st.session_state.get("unlocked"):
+    st.title("Talent Market Scout")
+    with st.form("passcode"):
+        entered = st.text_input("Passcode", type="password")
+        if st.form_submit_button("Enter"):
+            if passcode_ok(entered, _PASSCODE):
+                st.session_state["unlocked"] = True
+                st.rerun()
+            st.error("Wrong passcode.")
+    st.stop()
 
 
 @st.cache_resource

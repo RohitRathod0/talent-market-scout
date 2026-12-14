@@ -14,7 +14,7 @@ APP = str(Path(__file__).resolve().parent.parent / "app" / "streamlit_app.py")
 
 @pytest.fixture
 def app_env(world, monkeypatch, tmp_path):  # noqa: F811
-    settings = config.get_settings().model_copy(update={"store_path": str(tmp_path / "store.sqlite")})
+    settings = config.get_settings().model_copy(update={"store_path": str(tmp_path / "store.sqlite"), "app_passcode": ""})
     monkeypatch.setattr(config, "get_settings", lambda: settings)
     st.cache_resource.clear()  # a fresh graph and store per test
     return world
@@ -59,3 +59,25 @@ def test_plan_review_pause_with_edit(app_env):
     assert not at.exception
     assert any(where == "Mumbai" for _, where, _ in calls)
     assert any(d.label == "Download JSON" for d in at.get("download_button"))
+
+
+def test_passcode_gate_blocks_until_correct(app_env, monkeypatch):
+    settings = config.get_settings().model_copy(update={"app_passcode": "open-sesame"})
+    monkeypatch.setattr(config, "get_settings", lambda: settings)
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert not any(t.label == "Hiring request" for t in at.text_input)
+    gate = by_label(at.text_input, "Passcode")
+    gate.input("wrong")
+    at.button[0].click().run()
+    assert any("Wrong passcode" in e.value for e in at.error)
+    assert not any(t.label == "Hiring request" for t in at.text_input)
+    by_label(at.text_input, "Passcode").input("open-sesame")
+    at.button[0].click().run()
+    assert not at.exception
+    assert any(t.label == "Hiring request" for t in at.text_input)
+
+
+def test_no_passcode_means_no_gate(app_env):
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert not any(t.label == "Passcode" for t in at.text_input)
+    assert any(t.label == "Hiring request" for t in at.text_input)

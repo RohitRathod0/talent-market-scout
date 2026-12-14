@@ -183,3 +183,31 @@ def test_posting_urls_drop_tracking_params_with_app_id():
     assert clean_url("") == ""
     p = normalise(PAGE["results"][0] | {"redirect_url": url})
     assert "myappid123" not in p.url and p.url.endswith("/6002220974")
+
+
+@respx.mock
+def test_read_only_cache_dir_disables_cache_without_failing(client, monkeypatch, tmp_path):
+    """Hosted filesystems can be read-only: the search must still succeed and caching switch off."""
+    client.cache_enabled = True
+
+    def read_only(*a, **k):
+        raise PermissionError("read-only file system")
+
+    monkeypatch.setattr(Path, "write_text", read_only)
+    route = respx.get(URL).mock(return_value=httpx.Response(200, json=PAGE))
+    a = client.search(country="in", what="data analyst", where="Bangalore")
+    b = client.search(country="in", what="data analyst", where="Bangalore")
+    assert a == b == PAGE
+    assert client.cache_enabled is False
+    assert route.call_count == 2  # no cache, but no crash either
+
+
+@respx.mock
+def test_cache_dir_that_cannot_be_created_disables_cache(client, tmp_path):
+    blocker = tmp_path / "not_a_dir"
+    blocker.write_text("x")
+    client.cache_enabled = True
+    client.cache_dir = blocker / "cache"  # mkdir under a file fails with an OSError
+    respx.get(URL).mock(return_value=httpx.Response(200, json=PAGE))
+    assert client.search(country="in", what="data analyst", where="Bangalore") == PAGE
+    assert client.cache_enabled is False

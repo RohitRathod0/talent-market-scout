@@ -11,7 +11,7 @@ a number guard rejects any figure in its prose that is not in the computed facts
 - **Stack:** Python 3.11+, LangGraph, LangChain, Pydantic, Streamlit.
 - **Models:** any `provider:model` that `init_chat_model` accepts. Developed with Gemini 2.5 Flash as
   the primary model and Groq `openai/gpt-oss-120b` as the fallback (both have free tiers).
-- **Live app:** _link added after deployment (Phase 14)_.
+- **Live app:** _link to be added once deployed (see [Deploy](#deploy-streamlit-community-cloud))_.
 - **Samples:** two real runs, one clear and one ambiguous, in [`samples/`](samples/README.md).
 
 ## What a run looks like
@@ -201,9 +201,67 @@ or download the brief.
 **Tests:**
 
 ```bash
-pytest          # 157 tests; no network or API keys needed (fake models, mocked HTTP)
+pytest          # 163 tests; no network or API keys needed (fake models, mocked HTTP)
 ruff check .
 ```
+
+## Deploy (Streamlit Community Cloud)
+
+The app is a single Streamlit script (`app/streamlit_app.py`). `requirements.txt` holds the runtime
+dependencies, pinned from the tested venv. The app adds `src/` to the import path itself, so the
+package does not need to be installed.
+
+1. Push the repo to GitHub (Streamlit's free tier deploys public repos).
+2. Go to <https://share.streamlit.io>, sign in with GitHub, and choose **Create app** → **Deploy a
+   public app from GitHub**.
+3. Set **Repository** to this repo, **Branch** to `main` and **Main file path** to
+   `app/streamlit_app.py`.
+4. Open **Advanced settings**:
+   - **Python version:** 3.12 (the version the pins were tested on; 3.11 also works).
+   - **Secrets:** paste the TOML below, with your values. Keys must be top-level, not under a
+     `[section]`.
+5. Click **Deploy**. The first build installs the requirements and takes a few minutes.
+6. Copy the app URL into the "Live app" line at the top of this README.
+
+```toml
+# Required
+ADZUNA_APP_ID = "..."
+ADZUNA_APP_KEY = "..."
+PRIMARY_MODEL = "google_genai:gemini-2.5-flash"
+GOOGLE_API_KEY = "..."
+
+# Recommended: fallback model (and its key) for when the primary fails or hits a rate limit
+FALLBACK_MODEL = "groq:openai/gpt-oss-120b"
+GROQ_API_KEY = "..."
+
+# Recommended for a public link: visitors must enter this before running anything
+APP_PASSCODE = "choose-a-passcode"
+
+# Optional
+ADZUNA_CACHE = "1"
+# ANTHROPIC_API_KEY / OPENAI_API_KEY if you use those providers
+```
+
+**How the secrets reach the code:**
+- At startup the app copies these values from `st.secrets` into the environment. Provider SDKs
+  (Gemini, Groq and others) read their keys from the environment, not from the app's settings.
+- Environment variables that are already set take precedence. Locally there is no secrets file, and
+  the app reads `.env` as the CLI does.
+- To test the deployed configuration locally, put the same TOML in `.streamlit/secrets.toml`
+  (git-ignored).
+
+**What persists on Streamlit Cloud:**
+- The container's disk is temporary, so saved preferences (`.cache/store.sqlite`) and the Adzuna
+  cache last until the app restarts.
+- Runs paused for answers live in memory and are lost on a restart.
+- If the filesystem refuses writes, the Adzuna cache switches itself off and searches carry on
+  uncached.
+
+**Changing secrets later:** go to **App settings → Secrets** and save. The app restarts with the new
+values.
+
+**After changing dependencies:** run
+`python scripts/export_requirements.py > requirements.txt` in the venv.
 
 ## Design decisions
 
@@ -314,6 +372,9 @@ src/scout/
   tools/adzuna.py   The search_jobs @tool and the HTTP client (retries, throttle, cache)
   cli.py, render.py, ui_helpers.py
 app/streamlit_app.py
+.streamlit/config.toml  Streamlit settings (no secrets)
+requirements.txt    Pinned runtime dependencies for deployment
+scripts/export_requirements.py
 samples/            Two real runs with briefs, questions, postings and logs
 tests/              Offline test suite
 ```
