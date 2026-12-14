@@ -91,4 +91,5 @@ Recomputed by hand from `postings.json` alone, independent of the facts sheet:
   Sample 02 shows the planner effect too: this run chose "Full Stack Engineer" as its fourth variant
   where the run before the fixes chose "Junior Software Engineer", and it fetched 483 postings
   instead of 453. For a comparison of the fixes
-  on identical data, see `python scripts/replay_fixes.py` and the write-up.
+  on identical data, see `python scripts/replay_fixes.py` and
+  [`docs/DATA_QUALITY.md`](../docs/DATA_QUALITY.md).
