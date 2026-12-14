@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime
 
 from scout import config
@@ -71,6 +72,7 @@ def build_facts(
         )
 
     demand = demand_stats(relevant, n_fetched, duplicates_removed, now=now)
+    demand.seniority_mix = dict(Counter(e.seniority for e in relevant_ext))
     comp, comp_assumptions = compensation_facts(relevant, ext_by_id, market_ccy, target_ccy, request.pay_period,
                                                 requested_seniority=request.seniority)
     assumptions += comp_assumptions
@@ -87,6 +89,10 @@ def build_facts(
     }
     for bucket, key in (("<=7d", "le7d"), ("8-14d", "8_14d"), ("15-30d", "15_30d"), (">30d", "gt30d")):
         f[f"demand.recency.{key}"] = str(demand.recency.get(bucket, 0))
+    for level, count in sorted(demand.seniority_mix.items(), key=lambda kv: -kv[1]):
+        if level != "unknown" and demand.n_relevant:
+            f[f"demand.seniority.{level}.share"] = pct(count / demand.n_relevant)
+            f[f"demand.seniority.{level}.n"] = str(count)
     if demand.median_age_days is not None:
         f["demand.median_age_days"] = f"{round(demand.median_age_days)} days"
     for i, emp in enumerate(demand.top_employers[:5]):
@@ -103,6 +109,8 @@ def build_facts(
         f["comp.p25"] = format_money(comp.p25, comp.currency, comp.period)
         f["comp.p75"] = format_money(comp.p75, comp.currency, comp.period)
         f["comp.band"] = f"{f['comp.p25']} to {f['comp.p75']}"
+        f["comp.min"] = format_money(comp.min, comp.currency, comp.period)
+        f["comp.max"] = format_money(comp.max, comp.currency, comp.period)
     for s in comp.by_seniority:
         k = f"comp.seniority.{s.level}"
         f[f"{k}.median"] = format_money(s.median, comp.currency, comp.period)
@@ -120,5 +128,8 @@ def build_facts(
         f[f"skills.top.{i}"] = s.skill
         f[f"skills.top.{i}.count"] = str(s.count)
         f[f"skills.top.{i}.share"] = pct(s.share)
+    for i, pair in enumerate(skills.top_pairs):
+        f[f"skills.pair.{i}"] = f"{pair.a} and {pair.b}"
+        f[f"skills.pair.{i}.count"] = str(pair.count)
 
     return FactsSheet(demand=demand, comp=comp, skills=skills, formatted=f), assumptions

@@ -80,10 +80,86 @@ def compute_facts(state: ScoutState) -> dict:
     return {"facts": facts, "assumptions": assumptions}
 
 
+# ------------------------------------------------------------------ insight rules
+# Headline figures already on the dashboard cards. Insights may not cite them or repeat their values;
+# the summary may.
+CARD_KEYS = frozenset({
+    "demand.n_relevant", "demand.n_fetched", "demand.duplicates_removed", "demand.distinct_employers",
+    "comp.median", "comp.band", "comp.p25", "comp.p75", "comp.disclosure_share", "comp.n_with_pay",
+    "skills.n_analysed",
+})
+
+
+def _family(key: str, facts: FactsSheet) -> set[str]:
+    """Formatted values that belong to ``key`` itself (e.g. a seniority level's own count)."""
+    base = key.rsplit(".", 1)[0] if key.split(".")[-1] in ("n", "count", "share", "median", "band") else key
+    return {v for k, v in facts.formatted.items() if k == base or k.startswith(base + ".")}
+
+
+def restates_card(fact_key: str, finding: str, facts: FactsSheet) -> bool:
+    """True if an insight cites a card key, or repeats a card value that is not its own fact's value."""
+    if fact_key in CARD_KEYS:
+        return True
+    own = _family(fact_key, facts)
+    for k in CARD_KEYS:
+        v = facts.formatted.get(k)
+        if v and v not in own and re.search(rf"(?<![\w.$£€₹]){re.escape(v)}(?![\w%])", finding):
+            return True
+    return False
+
+
+def card_violations(draft: BriefDraft, facts: FactsSheet) -> list[int]:
+    return [i for i, ins in enumerate(draft.insights) if restates_card(ins.fact_key, ins.finding, facts)]
+
+
+def _replace_card_insights(draft: BriefDraft, facts: FactsSheet, bad: list[int]) -> BriefDraft:
+    """Swap the offending insights for code-written comparative ones, one fact key each."""
+    d = draft.model_copy(deep=True)
+    used = {ins.fact_key for i, ins in enumerate(d.insights) if i not in bad}
+    for i in bad:
+        dim = d.insights[i].dimension
+        key = next((k for k in comparative_keys(dim, facts) if k not in used), None)
+        if key is None:
+            continue
+        used.add(key)
+        d.insights[i] = InsightDraft(dimension=dim, fact_key=key, finding=fact_sentence(key, facts))
+    d.insights = [ins for i, ins in enumerate(d.insights) if not (i in bad and ins.fact_key in CARD_KEYS)]
+    return d
+
+
+def comparative_keys(dimension: str, facts: FactsSheet) -> list[str]:
+    """Allowed fact keys for an insight, most informative first."""
+    f = facts.formatted
+    if dimension == "demand":
+        levels = [k[:-len(".share")] for k in f if k.startswith("demand.seniority.") and k.endswith(".share")]
+        keys = ["demand.top5_share", *(k + ".share" for k in levels[:1]), "demand.top_employer.0",
+                "demand.fresh_share_14d"]
+    elif dimension == "compensation":
+        levels = [s.level for s in sorted(facts.comp.by_seniority, key=lambda s: -s.n_with_pay)]
+        keys = [f"comp.seniority.{lv}.median" for lv in levels] + ["comp.min", "comp.n_predicted_excluded"]
+    else:
+        keys = [f"skills.pair.{i}" for i in range(len(facts.skills.top_pairs))] + ["skills.top.0", "skills.top.1"]
+    return [k for k in keys if k in f]
+
+
 # ------------------------------------------------------------------ code-generated prose
 def fact_sentence(key: str, facts: FactsSheet) -> str:
     f = facts.formatted
     v = f.get(key, "")
+    if key.startswith("demand.seniority.") and key.endswith(".share"):
+        level = key.split(".")[2]
+        return f"{v} of relevant postings are {level}-level roles."
+    if key.startswith("comp.seniority."):
+        level = key.split(".")[2]
+        base = f"comp.seniority.{level}"
+        return (f"{level.capitalize()} roles advertise a median of {f[base + '.median']}, with the middle half "
+                f"at {f[base + '.band']} ({f[base + '.n']} postings with pay).")
+    if key == "comp.min":
+        return f"Advertised pay ranges from {f['comp.min']} to {f['comp.max']} ({f['comp.period']})."
+    if key == "comp.n_predicted_excluded":
+        return f"{v} postings carried only Adzuna salary estimates, which are excluded from pay figures."
+    if key.startswith("skills.pair.") and not key.endswith(".count"):
+        return f"{v} are requested together in {f.get(key + '.count', '')} postings."
     if key == "demand.n_relevant":
         return f"{v} relevant postings were found in the last {f['demand.window_days']}."
     if key.startswith("demand.top_employer.") and not key.endswith(".count"):
@@ -97,7 +173,7 @@ def fact_sentence(key: str, facts: FactsSheet) -> str:
     if key in ("comp.median", "comp.band"):
         if "comp.median" in f:
             return (f"Median advertised pay is {f['comp.median']} ({f['comp.period']}), with the middle half "
-                    f"between {f['comp.band']}, from {f['comp.n_with_pay']} postings that disclose pay.")
+                    f"at {f['comp.band']}, from {f['comp.n_with_pay']} postings that disclose pay.")
         return f"Only {f['comp.n_with_pay']} postings disclose pay, too few for a reliable figure."
     if key in ("comp.n_with_pay", "comp.disclosure_share"):
         return f"{f['comp.n_with_pay']} postings ({f['comp.disclosure_share']}) disclose pay."
@@ -111,12 +187,16 @@ def fact_sentence(key: str, facts: FactsSheet) -> str:
 
 
 def default_key(dimension: str, facts: FactsSheet) -> str:
-    f = facts.formatted
+    """The insight a code-written brief uses for a dimension: the first comparative fact available.
+    Card figures are a last resort, for runs with almost no data."""
+    keys = comparative_keys(dimension, facts)
+    if keys:
+        return keys[0]
     if dimension == "demand":
         return "demand.n_relevant"
     if dimension == "compensation":
-        return "comp.median" if "comp.median" in f else "comp.n_with_pay"
-    return "skills.top.0" if "skills.top.0" in f else "skills.n_analysed"
+        return "comp.n_with_pay"
+    return "skills.n_analysed"
 
 
 def template_draft(state: ScoutState, facts: FactsSheet, rule_label: str, rule_reason: str) -> BriefDraft:
@@ -129,7 +209,7 @@ def template_draft(state: ScoutState, facts: FactsSheet, rule_label: str, rule_r
                    "Try a broader title or location.")
     else:
         summary = (f"{f['demand.n_relevant']} relevant postings for {role} in {loc} were found. "
-                   + fact_sentence(default_key("compensation", facts), facts)
+                   + fact_sentence("comp.median", facts)
                    + f" The hiring outlook is {rule_label.lower()}.")
     insights = [InsightDraft(dimension=d, fact_key=default_key(d, facts),
                              finding=fact_sentence(default_key(d, facts), facts)) for d in DIMENSIONS]
@@ -194,6 +274,21 @@ def write_brief(state: ScoutState) -> dict:
             if violations:
                 draft = _repair(draft, facts, violations, reason)
                 errors.append(f"Number guard: replaced prose with code-generated sentences in {sorted(violations)}.")
+        bad = card_violations(draft, facts)
+        if bad:
+            offending = [draft.insights[i].fact_key for i in bad]
+            msgs += [
+                AIMessage(draft.model_dump_json()),
+                HumanMessage(prompts.WRITE_BRIEF_INSIGHTS_FIX.format(offending=json.dumps(offending))),
+            ]
+            fixed = structured_call(BriefDraft, msgs, purpose="write_brief_insights")
+            if check_draft(fixed, facts):
+                fixed = draft  # the rewrite invented numbers: keep the checked draft and fix it in code
+            bad = card_violations(fixed, facts)
+            if bad:
+                fixed = _replace_card_insights(fixed, facts, bad)
+                errors.append("Insights: replaced ones that restated headline figures with code-generated insights.")
+            draft = fixed
     except LLMStructuredOutputError as e:
         draft = template_draft(state, facts, label, reason)
         errors.append(f"Brief writer failed ({e}); brief written from the code template.")

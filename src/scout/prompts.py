@@ -143,6 +143,12 @@ Rules:
 - summary: two or three sentences: demand, pay and the hiring outlook.
 - insights: three to eight, at least one each for demand, compensation and skills. Each cites one
   fact_key from "formatted" that the finding rests on.
+- Insights must not restate the headline figures the dashboard already shows: the number of relevant
+  or fetched postings, the number of employers, the overall median pay, the overall middle-half pay
+  band, or the share of postings disclosing pay. Do not cite those keys and do not repeat their values.
+  Base insights on comparison and concentration instead: how much of the demand the top employers
+  hold and who they are, the seniority mix, pay by seniority level, the pay range, skill pairs that
+  are requested together, and how fresh the postings are. The summary may mention headline figures.
 - recommended_title: the title most postings use for this role.
 - lead_skills: three to eight skills, chosen only from the facts' top skills, most requested first.
 - outlook_label: one of Favourable, Competitive, Hard to fill. The rule-based suggestion is
@@ -155,6 +161,10 @@ Role: {role}. Location: {location}. Data marked insufficient: {insufficient}.
 
 Facts sheet (JSON):
 {facts}"""
+
+WRITE_BRIEF_INSIGHTS_FIX = """These insights restate dashboard headline figures: {offending}.
+Replace them with insights about comparison or concentration (top-employer share, seniority mix, pay by
+seniority, pay range, skill pairs, freshness), citing those fact keys. Keep every other rule."""
 
 WRITE_BRIEF_FIX = """Your draft used numbers that are not in the facts sheet: {violations}.
 Rewrite the draft using only values from "formatted", verbatim, or remove those numbers."""

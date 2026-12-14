@@ -32,6 +32,22 @@ def skill_index(fact_key: str) -> int | None:
     return None
 
 
+def pair_index(fact_key: str) -> int | None:
+    """'skills.pair.1' or 'skills.pair.1.count' -> 1."""
+    parts = fact_key.split(".")
+    if len(parts) >= 3 and parts[0] == "skills" and parts[1] == "pair" and parts[2].isdigit():
+        return int(parts[2])
+    return None
+
+
+def seniority_level(fact_key: str) -> str | None:
+    """'comp.seniority.senior.median' -> 'senior'."""
+    parts = fact_key.split(".")
+    if len(parts) >= 3 and parts[0] == "comp" and parts[1] == "seniority":
+        return parts[2]
+    return None
+
+
 def evidence_ids(dimension: str, facts: FactsSheet, fact_key: str) -> list[str]:
     if dimension == "compensation":
         return facts.comp.sample_posting_ids[:5]
@@ -60,6 +76,11 @@ def confidence(
         c = facts.comp
         n = c.n_with_pay
         spread = (c.p75 - c.p25) / c.median if c.median and c.p25 is not None and c.p75 is not None else None
+        level = seniority_level(fact_key)
+        lv = next((s for s in c.by_seniority if s.level == level), None)
+        if lv is not None:
+            n = lv.n_with_pay
+            spread = (lv.p75 - lv.p25) / lv.median if lv.median else None
         if n >= COMP_HIGH_N and spread is not None and spread <= COMP_MAX_SPREAD:
             label, reason = "High", f"{n} postings disclose pay and the spread is tight (IQR/median {spread:.2f})"
         elif n >= COMP_MEDIUM_N and c.median is not None:
@@ -72,7 +93,10 @@ def confidence(
     elif dimension == "skills":
         n = facts.skills.n_analysed
         i = skill_index(fact_key)
-        if i is not None and i < len(facts.skills.top_skills):
+        j = pair_index(fact_key)
+        if j is not None and j < len(facts.skills.top_pairs):
+            support = facts.skills.top_pairs[j].count
+        elif i is not None and i < len(facts.skills.top_skills):
             support = facts.skills.top_skills[i].count
         else:
             support = facts.skills.top_skills[0].count if facts.skills.top_skills else 0

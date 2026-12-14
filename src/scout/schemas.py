@@ -143,6 +143,8 @@ class DemandFacts(BaseModel):
     top_employers: list[EmployerCount] = Field(default_factory=list)
     top5_share: float = 0.0
     sample_posting_ids: list[str] = Field(default_factory=list)
+    # Relevant postings by the model's seniority level (including "unknown").
+    seniority_mix: dict[str, int] = Field(default_factory=dict)
 
 
 class SeniorityPay(BaseModel):
@@ -189,9 +191,16 @@ class SkillCount(BaseModel):
     sample_posting_ids: list[str] = Field(default_factory=list)
 
 
+class SkillPair(BaseModel):
+    a: str
+    b: str
+    count: int  # relevant postings that ask for both
+
+
 class SkillFacts(BaseModel):
     n_analysed: int = 0
     top_skills: list[SkillCount] = Field(default_factory=list)
+    top_pairs: list[SkillPair] = Field(default_factory=list)
     merged_variants: dict[str, list[str]] = Field(default_factory=dict)
 
 

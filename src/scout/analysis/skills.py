@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 
 from rapidfuzz import fuzz
 
-from scout.schemas import PostingExtraction, SkillCount, SkillFacts
+from scout.schemas import PostingExtraction, SkillCount, SkillFacts, SkillPair
 
 FUZZY_MERGE_RATIO = 92  # token_sort_ratio at which an unseen spelling joins an existing skill
 TOP_N_SKILLS = 15
@@ -143,13 +143,16 @@ def count_skills(extractions: list[PostingExtraction], top_n: int = TOP_N_SKILLS
     canon = SkillCanonicaliser()
     counts: Counter[str] = Counter()
     samples: dict[str, list[str]] = defaultdict(list)
+    per_posting_sets: list[set[str]] = []
     for e in relevant:
         per_posting = {c for s in e.skills if (c := canon.canonicalise(s))}
+        per_posting_sets.append(per_posting)
         for c in per_posting:
             counts[c] += 1
             if len(samples[c]) < 5:
                 samples[c].append(e.posting_id)
     n = len(relevant)
+    top_pairs = skill_pairs(per_posting_sets, [s for s, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top_n]])
     top = [
         SkillCount(skill=s, count=c, share=(c / n if n else 0.0), sample_posting_ids=samples[s])
         for s, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:top_n]
@@ -157,4 +160,21 @@ def count_skills(extractions: list[PostingExtraction], top_n: int = TOP_N_SKILLS
     merged = {
         c: sorted(vs) for c, vs in canon.variants.items() if c in counts and (len(vs) > 1 or c.lower() not in vs)
     }
-    return SkillFacts(n_analysed=n, top_skills=top, merged_variants=merged)
+    return SkillFacts(n_analysed=n, top_skills=top, top_pairs=top_pairs, merged_variants=merged)
+
+
+TOP_PAIRS = 5
+MIN_PAIR_COUNT = 2
+
+
+def skill_pairs(per_posting: list[set[str]], top: list[str]) -> list[SkillPair]:
+    """Pairs of top skills requested together in the same posting, most frequent first (skill clusters)."""
+    rank = {s: i for i, s in enumerate(top)}
+    pairs: Counter[tuple[str, str]] = Counter()
+    for skills in per_posting:
+        ranked = sorted((s for s in skills if s in rank), key=rank.__getitem__)
+        for i, a in enumerate(ranked):
+            for b in ranked[i + 1:]:
+                pairs[(a, b)] += 1
+    ordered = sorted(pairs.items(), key=lambda kv: (-kv[1], rank[kv[0][0]], rank[kv[0][1]]))
+    return [SkillPair(a=a, b=b, count=c) for (a, b), c in ordered[:TOP_PAIRS] if c >= MIN_PAIR_COUNT]

@@ -40,16 +40,17 @@ def merge(state, update):
 
 
 def good_draft(f):
+    """Insights rest on comparative facts; the summary may use headline figures."""
     return BriefDraft(
         summary=f"There are {f['demand.n_relevant']} relevant postings and median pay is {f['comp.median']}. "
                 f"Demand is broad.",
         insights=[
-            InsightDraft(dimension="demand", fact_key="demand.n_relevant",
-                         finding=f"{f['demand.n_relevant']} relevant postings in the last {f['demand.window_days']}."),
-            InsightDraft(dimension="demand", fact_key="demand.distinct_employers",
-                         finding=f"{f['demand.distinct_employers']} employers are hiring."),
-            InsightDraft(dimension="compensation", fact_key="comp.median",
-                         finding=f"Median pay is {f['comp.median']}, middle half {f['comp.band']}."),
+            InsightDraft(dimension="demand", fact_key="demand.top5_share",
+                         finding=f"The five busiest employers hold {f['demand.top5_share']} of demand."),
+            InsightDraft(dimension="demand", fact_key="demand.top_employer.0",
+                         finding=f"{f['demand.top_employer.0']} is the most active employer."),
+            InsightDraft(dimension="compensation", fact_key="comp.min",
+                         finding=f"Advertised pay runs from {f['comp.min']} to {f['comp.max']}."),
             InsightDraft(dimension="skills", fact_key="skills.top.0",
                          finding=f"{f['skills.top.0']} appears in {f['skills.top.0.share']} of postings."),
             InsightDraft(dimension="skills", fact_key="skills.top.99", finding="Made-up key."),
@@ -178,3 +179,61 @@ def test_pay_note_when_too_few_disclose(fake_models):
     assert f"Only {n_pay} of {n_rel} postings disclose pay; Adzuna-estimated salaries excluded; no salary band given." in notes
     assert notes.count(ADZUNA_SNIPPET_NOTE) == 1
     assert "Adzuna returns ~500-char description snippets" in s["brief_markdown"]
+
+
+def test_card_figures_in_insights_are_reasked_then_replaced(state_with_facts, fake_models):
+    from scout.nodes.brief import CARD_KEYS, _replace_card_insights, card_violations
+
+    primary, _ = fake_models
+    s = state_with_facts
+    f = s["facts"].formatted
+    bad = good_draft(f)
+    bad.insights[0] = InsightDraft(dimension="demand", fact_key="demand.n_relevant",
+                                   finding=f"{f['demand.n_relevant']} relevant postings were found.")
+    bad.insights[2] = InsightDraft(dimension="compensation", fact_key="comp.min",
+                                   finding=f"Median pay is {f['comp.median']}.")  # card value under another key
+    primary.queue(BriefDraft, bad, bad.model_copy(deep=True))  # the rewrite repeats them
+    brief = run_brief(s)["brief"]
+    assert primary.count("BriefDraft") == 2
+    assert not any(f["comp.median"] in i.finding or "relevant postings were found" in i.finding
+                   for i in brief.insights)
+    assert any("headline figures" in e for e in brief.run_notes.errors)
+    fixed = _replace_card_insights(bad, s["facts"], card_violations(bad, s["facts"]))
+    assert card_violations(fixed, s["facts"]) == []
+    assert not any(i.fact_key in CARD_KEYS for i in fixed.insights)
+    assert check(prose_sections(s["brief_markdown"]), s["facts"]) == []
+
+
+def test_clean_insights_are_not_reasked(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    primary.queue(BriefDraft, good_draft(s["facts"].formatted))
+    brief = run_brief(s)["brief"]
+    assert primary.count("BriefDraft") == 1
+    assert not any("headline figures" in e for e in brief.run_notes.errors)
+
+
+def test_template_insights_avoid_card_keys(state_with_facts):
+    from scout.nodes.brief import CARD_KEYS, card_violations, template_draft
+
+    s = state_with_facts
+    draft = template_draft(s, s["facts"], "Competitive", "reason")
+    assert not any(i.fact_key in CARD_KEYS for i in draft.insights)
+    assert card_violations(draft, s["facts"]) == []
+    assert s["facts"].formatted["demand.n_relevant"] in draft.summary  # the summary may use headline figures
+
+
+def test_seniority_mix_and_skill_pair_facts(fake_models):
+    s = base_state(200)
+    for i, e in enumerate(s["batch_results"]):
+        e.seniority = "senior" if i % 2 else "mid"
+    merge(s, compute_facts(s))
+    facts = s["facts"]
+    f = facts.formatted
+    assert sum(facts.demand.seniority_mix.values()) == facts.demand.n_relevant
+    assert "demand.seniority.senior.share" in f and "demand.seniority.unknown.share" not in f
+    assert facts.skills.top_pairs and facts.skills.top_pairs[0].count >= facts.skills.top_pairs[-1].count
+    pair = facts.skills.top_pairs[0]
+    assert f["skills.pair.0"] == f"{pair.a} and {pair.b}" and f["skills.pair.0.count"] == str(pair.count)
+    counts = {t.skill: t.count for t in facts.skills.top_skills}
+    assert pair.count <= min(counts[pair.a], counts[pair.b])
