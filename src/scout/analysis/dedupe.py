@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 
 from rapidfuzz import fuzz
 
+from scout.analysis.employers import company_key, is_disclosed
 from scout.schemas import Posting
 
 # token_sort_ratio at which two titles at the same employer and location count as the same job.
@@ -38,6 +39,8 @@ def dedupe(postings: list[Posting]) -> tuple[list[Posting], int]:
     1. same Adzuna id;
     2. same normalised (title, company, location);
     3. near-duplicates: same company AND same location AND title token_sort_ratio >= 95
+    Companies are compared by ``company_key`` ("Oracle" == "Oracle Corporation"); location stays in the
+    key because one employer often has several genuine openings with the same title in different cities.
        (catches reposts that differ only in punctuation, plurals or word order).
     """
     ordered = sorted(postings, key=_created, reverse=True)
@@ -49,7 +52,8 @@ def dedupe(postings: list[Posting]) -> tuple[list[Posting], int]:
         if p.id in seen_ids:
             continue
         seen_ids.add(p.id)
-        title, company, location = _norm(p.title), _norm(p.company), _norm(p.location)
+        title, location = _norm(p.title), _norm(p.location)
+        company = company_key(p.company) if is_disclosed(p.company) else ""
         key = (title, company, location)
         if key in seen_keys:
             continue

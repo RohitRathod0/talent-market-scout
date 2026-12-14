@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from scout import config
+from scout.analysis.employers import clean_company
 from scout.analysis.facts import format_money
 from scout.schemas import FactsSheet, MarketBrief, Posting
 
@@ -109,6 +110,7 @@ def posting_rows(state: Mapping[str, Any]) -> list[dict]:
         rows.append({
             "Title": p.title,
             "Company": p.company or "",
+            "Employer": clean_company(p.company),
             "Location": p.location or "",
             "Posted": p.created.date().isoformat() if p.created else "",
             "Salary (Adzuna, raw)": _raw_salary(p, currency),
@@ -126,7 +128,7 @@ def filter_rows(rows: Iterable[dict], text: str, relevant_only: bool) -> list[di
     for r in rows:
         if relevant_only and not r["Relevant"]:
             continue
-        hay = " ".join(str(r[k]) for k in ("Title", "Company", "Location", "Skills")).lower()
+        hay = " ".join(str(r[k]) for k in ("Title", "Company", "Employer", "Location", "Skills")).lower()
         if needle and needle not in hay:
             continue
         out.append(r)

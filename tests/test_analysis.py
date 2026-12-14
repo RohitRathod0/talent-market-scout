@@ -287,3 +287,53 @@ def test_near_dupe_merges_reorders_and_plurals(a, b):
 def test_near_dupe_needs_same_company_and_location():
     assert dedupe([P("1", "Data Analysts"), P("2", "Data Analyst", company="Other")])[1] == 0
     assert dedupe([P("1", "Data Analysts"), P("2", "Data Analyst", location="Pune")])[1] == 0
+
+
+# ------------------------------------------------------------------ employer normalisation
+@pytest.mark.parametrize("raw, clean", [
+    ("Oracle Corporation", "Oracle"), ("Oracle", "Oracle"), ("Compunnel Inc.", "Compunnel"),
+    ("Fortive Corporation", "Fortive"), ("HP Inc.", "HP"), ("Acme, L.L.C.", "Acme"), ("Acme Co.", "Acme"),
+    ("Infosys Pvt Ltd", "Infosys"), ("Accenture LLP", "Accenture"), ("Costco", "Costco"),
+    ("Cognizant Technology Solutions", "Cognizant Technology Solutions"), ("Company", "Company"),
+    ("", "Undisclosed"), (None, "Undisclosed"),
+])
+def test_clean_company_strips_trailing_legal_suffixes(raw, clean):
+    from scout.analysis.employers import clean_company
+
+    assert clean_company(raw) == clean
+
+
+def test_company_key_merges_case_and_punctuation():
+    from scout.analysis.employers import company_key
+
+    assert company_key("ORACLE CORPORATION") == company_key("Oracle") == "oracle"
+    assert company_key("Ernst & Young LLP") == "ernst & young"
+    assert company_key("Compunnel, Inc.") == company_key("compunnel")
+
+
+def test_cross_posts_with_suffix_variants_are_deduped_but_not_across_locations():
+    ps = [
+        P("1", "Software Engineer", company="Oracle", location="Austin", days=1),
+        P("2", "Software Engineer", company="Oracle Corporation", location="Austin", days=2),
+        P("3", "Software Engineer", company="ORACLE CORP.", location="Austin", days=3),
+        P("4", "Software Engineer", company="Oracle Corporation", location="Dallas", days=1),
+    ]
+    kept, removed = dedupe(ps)
+    assert [p.id for p in kept] == ["1", "4"] and removed == 2
+
+
+def test_blank_companies_are_not_merged_with_each_other():
+    ps = [P("1", "Software Engineer", company=None, location="Austin"),
+          P("2", "Software Engineers", company="", location="Austin", days=2)]
+    kept, _ = dedupe(ps)
+    assert len(kept) == 2
+
+
+def test_demand_stats_count_suffix_variants_as_one_employer():
+    from scout.analysis.stats import demand_stats
+
+    ps = [P("1", company="Oracle"), P("2", company="Oracle Corporation"), P("3", company="Fortive Corporation"),
+          P("4", company="Fortive"), P("5", company="Compunnel Inc.")]
+    d = demand_stats(ps, 5, 0, now=NOW)
+    assert d.distinct_employers == 3
+    assert {(e.name, e.count) for e in d.top_employers} == {("Oracle", 2), ("Fortive", 2), ("Compunnel", 1)}

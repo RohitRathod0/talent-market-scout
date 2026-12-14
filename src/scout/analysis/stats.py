@@ -2,34 +2,15 @@
 
 from __future__ import annotations
 
-import re
 import statistics
 from collections import Counter
 from datetime import UTC, datetime
 
+from scout.analysis.employers import UNDISCLOSED, clean_company, company_key  # noqa: F401 - re-exported
 from scout.schemas import DemandFacts, EmployerCount, Posting
 
-UNDISCLOSED = "Undisclosed"
 TOP_EMPLOYERS = 10
 RECENCY_BUCKETS = ("<=7d", "8-14d", "15-30d", ">30d", "unknown")
-
-_SUFFIX = re.compile(
-    r"[,.]?\s*\b(pvt|private|ltd|limited|inc|incorporated|llc|llp|corp|corporation|co|plc|gmbh|pte)\b\.?",
-    re.IGNORECASE,
-)
-
-
-def clean_company(name: str | None) -> str:
-    """Display name with legal suffixes removed; "Undisclosed" for blanks."""
-    if not name or not name.strip():
-        return UNDISCLOSED
-    cleaned = _SUFFIX.sub("", name).strip(" ,.-")
-    return re.sub(r"\s+", " ", cleaned) or name.strip()
-
-
-def company_key(name: str | None) -> str:
-    return clean_company(name).casefold()
-
 
 def _age_days(created: datetime | None, now: datetime) -> float | None:
     if created is None:
