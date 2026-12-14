@@ -9,10 +9,10 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "senior",
-    "work_mode": "onsite",
+    "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
   },
@@ -31,10 +31,8 @@
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Marketing and Digital",
-      "Supply Chain and Logistics",
-      "Business Intelligence",
-      "Advanced Analytics"
+      "business intelligence",
+      "advanced analytics"
     ],
     "pay_in_text": null
   },
@@ -85,7 +83,7 @@
     "relevant": false,
     "relevance_source": "llm",
     "seniority": "senior",
-    "work_mode": "onsite",
+    "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
   },
@@ -103,11 +101,7 @@
     "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Private Equity",
-      "Private Credit",
-      "Real Estate"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -120,7 +114,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "remote",
@@ -141,10 +135,7 @@
     "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Procurement",
-      "Supply Chain"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -160,10 +151,8 @@
     "relevant": true,
     "relevance_source": "title_match",
     "seniority": "mid",
-    "work_mode": "onsite",
-    "skills": [
-      "Clinical Data Management"
-    ],
+    "work_mode": "unknown",
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -189,7 +178,8 @@
       "PL/SQL",
       "Python",
       "SAS",
-      "PySpark"
+      "PySpark",
+      "data modeling"
     ],
     "pay_in_text": null
   },
@@ -226,7 +216,7 @@
     "work_mode": "unknown",
     "skills": [
       "Generative AI",
-      "Machine Learning"
+      "machine learning"
     ],
     "pay_in_text": null
   },
@@ -247,8 +237,7 @@
     "skills": [
       "AWS",
       "ETL",
-      "ELT",
-      "Big Data"
+      "ELT"
     ],
     "pay_in_text": null
   },
@@ -266,10 +255,7 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Data Management",
-      "Alternative Assets"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -284,11 +270,10 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "lead",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "ETL",
-      "Data Modelling"
+      "ETL"
     ],
     "pay_in_text": null
   },
@@ -302,7 +287,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "onsite",
@@ -319,7 +304,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
@@ -345,14 +330,8 @@
     "relevant": true,
     "relevance_source": "title_match",
     "seniority": "senior",
-    "work_mode": "onsite",
-    "skills": [
-      "SQL",
-      "Python",
-      "Tableau",
-      "Power BI",
-      "Data Modeling"
-    ],
+    "work_mode": "unknown",
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -365,7 +344,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
@@ -386,11 +365,7 @@
     "relevance_source": "title_rule",
     "seniority": "lead",
     "work_mode": "unknown",
-    "skills": [
-      "Product Analytics",
-      "Analytics Engineering",
-      "GTM/Sales Analytics"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -407,11 +382,7 @@
     "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Portfolio Management",
-      "Governance",
-      "Reporting & Analytics"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -424,14 +395,11 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Process Mining",
-      "Agile Methodologies"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -451,8 +419,7 @@
     "skills": [
       "SQL",
       "Power BI",
-      "Data Modelling",
-      "Data Engineering"
+      "data modelling"
     ],
     "pay_in_text": null
   },
@@ -470,10 +437,7 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Data Management",
-      "Alternative Assets"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -486,7 +450,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
@@ -505,13 +469,11 @@
     "salary_is_predicted": false,
     "relevant": true,
     "relevance_source": "llm",
-    "seniority": "lead",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "Salesforce",
-      "CRM",
-      "Data Reporting",
-      "Analytics"
+      "analytics"
     ],
     "pay_in_text": null
   },
@@ -529,9 +491,7 @@
     "relevance_source": "title_match",
     "seniority": "mid",
     "work_mode": "unknown",
-    "skills": [
-      "Data Science"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -546,10 +506,9 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "unknown",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Google Cloud",
       "Data Analytics"
     ],
     "pay_in_text": null
@@ -581,14 +540,11 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "AI",
-      "Analytics"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -622,9 +578,7 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Data Analytics"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -663,9 +617,7 @@
     "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Social Impact Consulting"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -682,10 +634,7 @@
     "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Data Analytics",
-      "Market Research"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -719,10 +668,7 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Solution Architecture",
-      "Analytics Platforms"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -737,11 +683,9 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "title_rule",
-    "seniority": "lead",
+    "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Analytics Engineering"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -756,11 +700,10 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "lead",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "ETL",
-      "Data Modelling"
+      "ETL"
     ],
     "pay_in_text": null
   },
@@ -778,10 +721,7 @@
     "relevance_source": "title_match",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Finance",
-      "Payments Analysis"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -834,8 +774,7 @@
     "work_mode": "unknown",
     "skills": [
       "ERP Cloud",
-      "Product Lifecycle Management (PLM)",
-      "Master Data Management (MDM)"
+      "PLM"
     ],
     "pay_in_text": null
   },
@@ -868,9 +807,11 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "mid",
+    "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "machine learning"
+    ],
     "pay_in_text": null
   },
   {
@@ -885,7 +826,7 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "mid",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -970,12 +911,11 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "senior",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Informatica IDMC",
-      "Cloud Data Integration (CDI)",
-      "Cloud Data Quality (CDQ)"
+      "Informatica IDMC Cloud Data Integration",
+      "Cloud Data Quality"
     ],
     "pay_in_text": null
   },
@@ -1008,7 +948,7 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "senior",
+    "seniority": "mid",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": {
@@ -1064,9 +1004,11 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "senior",
+    "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "BI"
+    ],
     "pay_in_text": null
   },
   {
@@ -1125,8 +1067,7 @@
     "skills": [
       "Data Analytics",
       "Business Intelligence",
-      "Artificial Intelligence",
-      "Application Development"
+      "AI"
     ],
     "pay_in_text": null
   },
@@ -1145,10 +1086,10 @@
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Power Platform",
       "Data Analytics",
       "Business Intelligence",
-      "Artificial Intelligence"
+      "AI",
+      "Power Platform"
     ],
     "pay_in_text": null
   },
@@ -1198,7 +1139,7 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "senior",
+    "seniority": "mid",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -1285,10 +1226,7 @@
     "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Ind AS 109",
-      "Expected Credit Loss (ECL)"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -1301,7 +1239,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": false,
+    "relevant": true,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
@@ -1324,7 +1262,9 @@
     "relevance_source": "title_match",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "Data Analytics"
+    ],
     "pay_in_text": null
   },
   {
@@ -1358,7 +1298,9 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [],
+    "skills": [
+      "AI"
+    ],
     "pay_in_text": null
   },
   {
@@ -1376,7 +1318,6 @@
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Data Warehousing",
       "BI"
     ],
     "pay_in_text": null
@@ -1468,7 +1409,7 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "unknown",
+    "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
       "Azure Logic Apps",
@@ -1602,14 +1543,11 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Regulatory reporting",
-      "data quality"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -1627,10 +1565,7 @@
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "Excel VBA",
-      "Data Wrangling",
-      "Data Storytelling",
-      "Design Thinking"
+      "Excel VBA"
     ],
     "pay_in_text": null
   },
@@ -1652,7 +1587,7 @@
       "QNXT Configuration",
       "Data Migration",
       "Healthcare Payer domain",
-      "Source-to-Target Mapping"
+      "Source-to-Target Map"
     ],
     "pay_in_text": null
   },
@@ -1671,9 +1606,10 @@
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Blockchain research",
+      "blockchain research",
       "data analysis",
-      "Data Science"
+      "Data Science",
+      "automation"
     ],
     "pay_in_text": null
   },
@@ -1727,8 +1663,7 @@
     "work_mode": "unknown",
     "skills": [
       "SAP",
-      "Databricks",
-      "Data Quality"
+      "Databricks"
     ],
     "pay_in_text": null
   },
@@ -1747,8 +1682,6 @@
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Mining data",
-      "metadata",
       "relational databases"
     ],
     "pay_in_text": null
@@ -1763,9 +1696,9 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
-    "seniority": "senior",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -1784,11 +1717,7 @@
     "relevance_source": "title_rule",
     "seniority": "senior",
     "work_mode": "unknown",
-    "skills": [
-      "Data Science",
-      "Data Engineering",
-      "Data Ops"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -1806,10 +1735,7 @@
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Power BI",
-      "Data Science",
-      "Data Engineering",
-      "Data Ops"
+      "Power BI"
     ],
     "pay_in_text": null
   },
@@ -1857,7 +1783,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
@@ -1898,10 +1824,7 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Data pipelines",
-      "time-series data"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -1914,12 +1837,12 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "unknown",
     "skills": [
-      "SmartStream solution"
+      "SmartStream"
     ],
     "pay_in_text": null
   },
@@ -1952,7 +1875,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "senior",
     "work_mode": "onsite",
@@ -1971,7 +1894,7 @@
     "salary_is_predicted": false,
     "relevant": false,
     "relevance_source": "llm",
-    "seniority": "senior",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [],
     "pay_in_text": null
@@ -1986,7 +1909,7 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
@@ -2003,13 +1926,12 @@
     "salary_min": null,
     "salary_max": null,
     "salary_is_predicted": false,
-    "relevant": true,
+    "relevant": false,
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
-      "Planview Platform",
-      "Data & Reporting"
+      "Planview Platform"
     ],
     "pay_in_text": null
   },
@@ -2029,8 +1951,7 @@
     "work_mode": "unknown",
     "skills": [
       "AI",
-      "Data Discovery",
-      "Data Science"
+      "data science"
     ],
     "pay_in_text": null
   },
@@ -2084,10 +2005,7 @@
     "relevance_source": "llm",
     "seniority": "unknown",
     "work_mode": "unknown",
-    "skills": [
-      "Data Governance",
-      "Reporting"
-    ],
+    "skills": [],
     "pay_in_text": null
   },
   {
@@ -2102,12 +2020,13 @@
     "salary_is_predicted": false,
     "relevant": true,
     "relevance_source": "title_match",
-    "seniority": "mid",
+    "seniority": "unknown",
     "work_mode": "unknown",
     "skills": [
       "Clinical Data Analysis",
-      "Biopharma / Pharmaceutical / Life Sciences",
-      "Clinical/R&D processes"
+      "Clinical/R&D Analytics",
+      "Data Analysis",
+      "Business Analysis"
     ],
     "pay_in_text": null
   }

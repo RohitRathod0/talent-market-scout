@@ -54,7 +54,8 @@
 - **Insights table:**
 
   > Every insight has a confidence label, the reason for it, and its number of supporting postings.
-  > In the sample run pay is High because 67 postings disclose pay and the spread is tight.
+  > In the sample run the overall pay figure is High: 50 postings disclose pay and the spread is
+  > tight. The senior band is Medium, because only 25 senior postings disclose pay.
 
 - **Traceability:**
 

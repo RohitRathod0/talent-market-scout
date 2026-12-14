@@ -1,40 +1,54 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "generated_at": "2026-12-14T07:22:13.941819Z",
-  "summary": "The market for this role features a steady stream of active postings with a moderate number of employers. Disclosed compensation provides a clear middle-half pay band for candidates. The hiring outlook is favourable based on fresh posting activity.",
+  "generated_at": "2026-12-14T07:35:21.520811Z",
+  "summary": "The market shows steady activity for Data Analyst roles in Bangalore with a median salary of ₹14.5 LPA. Moderate hiring demand and fresh postings create a favourable environment for recruiters.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "Senior positions account for a substantial share of the demand at 38%.",
+      "finding": "Senior level postings represent a notable portion of the openings at 34%.",
       "confidence": "High",
       "confidence_reason": "56 relevant postings (>= 50)",
       "supporting_postings": 56,
       "evidence_posting_ids": [
-        "6002221089",
         "6002220974",
         "6002218969",
         "6001429083",
+        "6000817528",
         "6000814523"
       ]
     },
     {
       "dimension": "demand",
-      "finding": "A high proportion of active listings are fresh, represented by a fresh share of 57%.",
+      "finding": "The vast majority of listings are recent, with 70% posted within the active window.",
       "confidence": "High",
       "confidence_reason": "56 relevant postings (>= 50)",
       "supporting_postings": 56,
       "evidence_posting_ids": [
-        "6002221089",
         "6002220974",
         "6002218969",
         "6001429083",
+        "6000817528",
         "6000814523"
+      ]
+    },
+    {
+      "dimension": "skills",
+      "finding": "SQL and Python are frequently requested together as a core skill pair.",
+      "confidence": "Low",
+      "confidence_reason": "3 of 56 analysed postings mention it; directional",
+      "supporting_postings": 3,
+      "evidence_posting_ids": [
+        "6000805227",
+        "5996255177",
+        "5988869393",
+        "5988869388",
+        "5986177203"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "The starting point of the salary range begins at a minimum of ₹6.0 LPA.",
+      "finding": "Compensation figures start at a minimum of ₹6.0 LPA for available roles.",
       "confidence": "Low",
       "confidence_reason": "only 5 postings disclose pay",
       "supporting_postings": 5,
@@ -44,34 +58,6 @@
         "5987233012",
         "5967974292",
         "5964494066"
-      ]
-    },
-    {
-      "dimension": "skills",
-      "finding": "Data Analysis is the leading required skill across the analyzed postings with a share of 12%.",
-      "confidence": "Medium",
-      "confidence_reason": "7 of 56 analysed postings mention it",
-      "supporting_postings": 7,
-      "evidence_posting_ids": [
-        "6000805227",
-        "5996255177",
-        "5994272064",
-        "5993356835",
-        "5988869393"
-      ]
-    },
-    {
-      "dimension": "skills",
-      "finding": "Employers frequently bundle requirements together, with SQL and Power BI appearing as a top pair.",
-      "confidence": "Low",
-      "confidence_reason": "3 of 56 analysed postings mention it; directional",
-      "supporting_postings": 3,
-      "evidence_posting_ids": [
-        "6000805227",
-        "5996255177",
-        "5994272064",
-        "5993356835",
-        "5988869393"
       ]
     }
   ],
@@ -87,16 +73,14 @@
     "top_skills": [
       "Data Analysis",
       "SQL",
-      "Business Intelligence",
+      "Business intelligence",
       "AI",
-      "Data Science",
-      "Power BI",
       "Python"
     ]
   },
   "hiring_outlook": {
     "label": "Favourable",
-    "reason": "Moderate demand from a limited set of employers."
+    "reason": "Moderate demand from a limited set of employers supported by fresh job postings."
   },
   "run_notes": {
     "questions_asked": [],
@@ -127,7 +111,7 @@
       "Adzuna returns ~500-char description snippets, so skill counts are lower bounds."
     ],
     "errors": [
-      "Ignored exclude keywords (Engineer, Scientist, Architect): request was not clarified."
+      "Ignored exclude keywords (Engineer, Scientist, Manager): request was not clarified."
     ],
     "rule_outlook": "Favourable: moderate demand from a limited set of employers",
     "relevance": "39 relevant by title match, 17 by model judgement, 6 management titles excluded",
