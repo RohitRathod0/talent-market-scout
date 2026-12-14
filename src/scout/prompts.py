@@ -174,7 +174,7 @@ WRITE_BRIEF_FIX = """Your draft used numbers that are not in the facts sheet: {v
 Rewrite the draft using only values from "formatted", verbatim, or remove those numbers."""
 
 MANAGEMENT_RULE = (
-    "People-management and leadership titles (manager, director, head of, VP, chief, coach) are a different "
+    "People-management and leadership titles (manager, director, head of, VP, CTO, coach) are a different "
     "role: mark them not relevant, unless the role being researched is itself such a title."
 )
 SENIORITY_ANY = (

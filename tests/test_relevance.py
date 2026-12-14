@@ -88,7 +88,7 @@ def test_facts_follow_merge_decision_and_keep_model_extraction():
     ("Sr. Manager, Software Engineering", "manager"), ("Software Engineer Manager", "manager"),
     ("Head of Platform Engineering", "head"), ("VP, Software Engineering", "vp"),
     ("Vice President - Engineering", "vice president"), ("Agile Coach", "coach"),
-    ("Chief Architect", "chief"),
+    ("CTO", "cto"),
 ])
 def test_management_titles_are_detected(title, word):
     from scout.analysis.relevance import management_word
@@ -99,6 +99,7 @@ def test_management_titles_are_detected(title, word):
 @pytest.mark.parametrize("title", [
     "Senior Software Engineer", "Lead Software Engineer", "Principal Engineer", "Staff Software Engineer",
     "Data Management Analyst", "Headless CMS Developer", "Software Engineer, Engineering Productivity",
+    "Chief Software Engineer, Database Architecture", "Chief Architect",
 ])
 def test_individual_contributor_titles_are_not_management(title):
     from scout.analysis.relevance import management_word
@@ -123,6 +124,13 @@ def test_management_title_is_excluded_even_when_title_rule_and_model_say_relevan
     assert out["relevance_source"] == {"0": "title_rule", "1": "title_rule", "2": "title_match", "3": "llm"}
     s.update(out)
     assert relevance_summary(s) == "1 relevant by title match, 1 by model judgement, 2 management titles excluded"
+
+
+def test_chief_engineer_title_stays_relevant():
+    s = _se_state(["Chief Software Engineer, Database Architecture", "Engineering Manager"], [True, True])
+    out = merge_analysis(s)
+    assert out["relevant_ids"] == ["0"]
+    assert out["relevance_source"] == {"0": "title_match", "1": "title_rule"}
 
 
 def test_management_titles_allowed_when_the_role_is_a_management_role():

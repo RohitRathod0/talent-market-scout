@@ -43,8 +43,9 @@ def title_match(title: str | None, variants: list[str]) -> bool:
 # People-management and leadership titles are a different role from the individual-contributor role
 # being researched ("Senior Director, Full-stack Engineer" is not a full-stack engineer posting).
 # Individual-contributor levels (lead, principal, staff, senior) are not in this list.
-MANAGEMENT_WORDS = ("manager", "managers", "director", "head", "vp", "vice president", "chief", "coach",
-                    "cto", "cio")
+# "chief" is not here: "Chief Software Engineer" and "Chief Architect" are individual-contributor titles.
+# The executive roles it would catch are covered by "cto" and "cio".
+MANAGEMENT_WORDS = ("manager", "managers", "director", "head", "vp", "vice president", "coach", "cto", "cio")
 _MANAGEMENT = re.compile(rf"\b({'|'.join(re.escape(w) for w in MANAGEMENT_WORDS)})\b")
 
 
