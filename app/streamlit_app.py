@@ -23,8 +23,6 @@ from scout.ui_helpers import (  # noqa: E402
     insight_rows,
     load_secrets,
     passcode_ok,
-    plan_edit_payload,
-    progress_label,
 )
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🔎", layout="wide")
@@ -42,6 +40,8 @@ from scout.graph import build_graph, get_store, make_checkpointer, make_config, 
 from scout.nodes.memory import PREF_KEY, namespace  # noqa: E402
 from scout.tools.adzuna import AdzunaAuthError  # noqa: E402
 from scout.ui.inputs import empty_state, request_form  # noqa: E402
+from scout.ui.plan_card import EDIT_KEY, plan_card  # noqa: E402
+from scout.ui.progress import RunTracker, stepper_html  # noqa: E402
 from scout.ui.sidebar import sidebar  # noqa: E402
 from scout.ui.theme import hero, inject_css  # noqa: E402
 
@@ -78,31 +78,33 @@ ss.setdefault("result", None)
 ss.setdefault("progress", [])
 ss.setdefault("error", None)
 ss.setdefault("has_run", False)
+ss.setdefault("tracker", None)
 
 
 def reset() -> None:
-    for k in ("thread_id", "cfg", "pending", "result", "error"):
+    for k in ("thread_id", "cfg", "pending", "result", "error", "tracker"):
         ss[k] = None
     ss["progress"] = []
+    ss[EDIT_KEY] = False
 
 
 def drive(value) -> None:
-    """Stream the graph until it pauses or finishes."""
+    """Stream the graph (``tasks`` mode: task start and end events) until it pauses or finishes,
+    redrawing the stepper on every event."""
+    tracker = ss.tracker or RunTracker()
+    ss.tracker = tracker
+    stepper = st.empty()
     try:
-        with st.status("Working…", expanded=True) as status:
-            for update in graph.stream(value, ss.cfg, stream_mode="updates"):
-                for node in update:
-                    if node != "__interrupt__":
-                        ss.progress.append(node)
-                        status.write(progress_label(node))
-            ss.pending = pending_interrupt(graph, ss.cfg)
-            if ss.pending is None:
-                ss.result = graph.get_state(ss.cfg).values
-                status.update(label="Brief ready", state="complete", expanded=False)
-            else:
-                status.update(label="Waiting for your input", state="running", expanded=False)
+        for event in graph.stream(value, ss.cfg, stream_mode="tasks"):
+            tracker.on_event(event)
+            stepper.markdown(stepper_html(tracker.stages()), unsafe_allow_html=True)
+        ss.pending = pending_interrupt(graph, ss.cfg)
+        if ss.pending is None:
+            tracker.finish()
+            ss.result = graph.get_state(ss.cfg).values
     except AdzunaAuthError as e:
         ss.error = str(e)
+    ss.progress = tracker.completed_nodes()
     st.rerun()
 
 
@@ -125,6 +127,9 @@ if ss.error:
     st.error(ss.error)
 
 # ------------------------------------------------------------------ input
+if ss.tracker is not None and ss.thread_id is not None:
+    st.markdown(stepper_html(ss.tracker.stages()), unsafe_allow_html=True)
+
 if ss.thread_id is None:
     req = request_form()
     if req:
@@ -146,25 +151,10 @@ elif ss.pending and ss.pending["type"] == "clarification":
         drive(Command(resume=answers_payload(p["questions"], values)))
 
 elif ss.pending and ss.pending["type"] == "plan_review":
-    plan = ss.pending["plan"]
-    st.subheader("Review the search plan")
-    with st.form("plan-review"):
-        titles = st.text_area("Title variants (comma separated)", ", ".join(plan["title_variants"]))
-        where = st.text_input("Where (empty = whole country)", plan["where"])
-        c1, c2 = st.columns(2)
-        days = c1.number_input("Max days old", 1, 90, int(plan["max_days_old"]))
-        target = c2.number_input("Target postings", config.ADZUNA_PAGE_SIZE, config.MAX_TARGET_POSTINGS,
-                                 int(plan["target_postings"]), step=50)
-        exclude = st.text_input("Exclude keywords (comma separated)", ", ".join(plan["exclude_keywords"]))
-        b1, b2 = st.columns(2)
-        approve = b1.form_submit_button("Approve", type="primary")
-        save = b2.form_submit_button("Save edits")
-    if approve:
-        drive(Command(resume={"action": "approve"}))
-    elif save:
-        form = {"title_variants": titles, "where": where, "max_days_old": days, "target_postings": target,
-                "exclude_keywords": exclude}
-        drive(Command(resume=plan_edit_payload(plan, form)))
+    request = graph.get_state(ss.cfg).values.get("request")
+    decision = plan_card(ss.pending["plan"], request.role if request else None)
+    if decision is not None:
+        drive(Command(resume=decision))
 
 # ------------------------------------------------------------------ result
 elif ss.result:

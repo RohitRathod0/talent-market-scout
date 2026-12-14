@@ -54,6 +54,7 @@ def test_plan_review_pause_with_edit(app_env):
     by_label(at.toggle, "Review search plan before fetching").set_value(True)
     by_label(at.button, "Run").click().run()
     assert at.subheader[0].value == "Review the search plan"
+    by_label(at.button, "Edit").click().run()
     by_label(at.text_input, "Where (empty = whole country)").input("Mumbai")
     by_label(at.button, "Save edits").click().run()
     assert not at.exception
@@ -138,3 +139,38 @@ def test_hero_and_sidebar(app_env):
         "Adzuna" in m.value for m in at.markdown)
     assert any(e.label == "How it works" for e in at.sidebar.expander)
     assert not at.exception
+
+
+def test_plan_card_shows_plan_and_approve_runs(app_env):
+    primary, board, calls = app_env
+    board[("Data Analyst", "Bangalore")] = [posting(i) for i in range(40)]
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.toggle, "Review search plan before fetching").set_value(True)
+    by_label(at.button, "Run").click().run()
+    shown = " ".join(m.value for m in at.markdown)
+    assert "**Data Analyst**" in shown and "**IN**" in shown  # role and country, read-only
+    assert "tms-step waiting" in shown  # the stepper shows the Plan stage waiting
+    assert not calls  # nothing fetched before approval
+    by_label(at.button, "Approve").click().run()
+    assert not at.exception and calls
+    assert "tms-step done" in " ".join(m.value for m in at.markdown)
+
+
+def test_plan_card_cancel_returns_to_view(app_env):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
+    by_label(at.toggle, "Review search plan before fetching").set_value(True)
+    by_label(at.button, "Run").click().run()
+    by_label(at.button, "Edit").click().run()
+    assert any(t.label == "Where (empty = whole country)" for t in at.text_input)
+    by_label(at.button, "Cancel").click().run()
+    assert any(b.label == "Approve" for b in at.button)
+
+
+def test_clarify_pause_shows_waiting_stepper(app_env):
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    by_label(at.text_input, "Hiring request").input("Engineer, Texas")
+    by_label(at.button, "Run").click().run()
+    shown = " ".join(m.value for m in at.markdown)
+    assert "tms-step waiting" in shown and "waiting for your answers" in shown
