@@ -54,8 +54,8 @@
 - **Insights table:**
 
   > Every insight has a confidence label, the reason for it, and its number of supporting postings.
-  > In the sample run the overall pay figure is High: 50 postings disclose pay and the spread is
-  > tight. The senior band is Medium, because only 25 senior postings disclose pay.
+  > Each insight states the figure it rests on. In the sample run, lead-level pay ($173k to $206k)
+  > is Medium confidence because only 11 lead postings disclose pay.
 
 - **Traceability:**
 

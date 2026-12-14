@@ -1,57 +1,43 @@
 {
   "role": "Software Engineer",
   "location": "Austin",
-  "generated_at": "2026-12-14T07:36:29.327982Z",
-  "summary": "There is robust demand for Software Engineer talent in Austin across a broad employer base, with competitive pay anchored by senior-level positions. The hiring outlook remains active and stable as organizations continue to source specialized engineering skills.",
+  "generated_at": "2026-12-14T07:44:08.183666Z",
+  "summary": "There is robust demand for Software Engineer roles in Austin with 219 relevant postings from 105 distinct employers. Compensation is competitive with a middle-half pay band of $142k to $187k, and the hiring outlook remains strong given the volume of fresh listings.",
   "insights": [
     {
       "dimension": "demand",
-      "finding": "A notable portion of the total demand is concentrated among the top employers, led by Oracle and Charles Schwab.",
+      "finding": "The top five employers hold 36% of the total openings in the market.",
       "confidence": "High",
-      "confidence_reason": "212 relevant postings (>= 50)",
-      "supporting_postings": 212,
+      "confidence_reason": "219 relevant postings (>= 50)",
+      "supporting_postings": 219,
       "evidence_posting_ids": [
         "6002542882",
         "6002497719",
         "6002443309",
         "6002442420",
-        "6002442083"
+        "6002350218"
       ]
     },
     {
       "dimension": "demand",
-      "finding": "The majority of job listings are fresh postings added within the recent bi-weekly window.",
+      "finding": "Senior roles dominate the openings, accounting for 53% of the relevant listings.",
       "confidence": "High",
-      "confidence_reason": "212 relevant postings (>= 50)",
-      "supporting_postings": 212,
+      "confidence_reason": "219 relevant postings (>= 50)",
+      "supporting_postings": 219,
       "evidence_posting_ids": [
         "6002542882",
         "6002497719",
         "6002443309",
         "6002442420",
-        "6002442083"
+        "6002350218"
       ]
     },
     {
       "dimension": "compensation",
-      "finding": "Senior compensation spans a wide band, reflecting varied requirements across hiring companies.",
+      "finding": "Lead level positions command a higher pay range of $173k to $206k.",
       "confidence": "Medium",
-      "confidence_reason": "25 postings disclose pay; fewer than 30 pay samples",
-      "supporting_postings": 25,
-      "evidence_posting_ids": [
-        "6002350218",
-        "6002285511",
-        "6002045330",
-        "6002043567",
-        "6001906516"
-      ]
-    },
-    {
-      "dimension": "compensation",
-      "finding": "The absolute starting floor for listed compensation begins at a much lower baseline than the median.",
-      "confidence": "High",
-      "confidence_reason": "50 postings disclose pay and the spread is tight (IQR/median 0.28)",
-      "supporting_postings": 50,
+      "confidence_reason": "11 postings disclose pay; fewer than 30 pay samples",
+      "supporting_postings": 11,
       "evidence_posting_ids": [
         "6002350218",
         "6002285511",
@@ -62,30 +48,16 @@
     },
     {
       "dimension": "skills",
-      "finding": "Artificial intelligence appears as the leading requested capability across listings.",
-      "confidence": "High",
-      "confidence_reason": "29 of 212 analysed postings mention it",
-      "supporting_postings": 29,
-      "evidence_posting_ids": [
-        "6002442420",
-        "6001449944",
-        "6000935031",
-        "6000602897",
-        "5995395252"
-      ]
-    },
-    {
-      "dimension": "skills",
-      "finding": "Java and Spring Boot frequently appear together as a core technology combination.",
+      "finding": "The most frequently requested skill combination in postings is Java and Spring Boot.",
       "confidence": "Medium",
-      "confidence_reason": "5 of 212 analysed postings mention it",
+      "confidence_reason": "5 of 219 analysed postings mention it",
       "supporting_postings": 5,
       "evidence_posting_ids": [
+        "6002542882",
         "6002442420",
         "6001449944",
-        "6000935031",
-        "6000602897",
-        "5995395252"
+        "6001439415",
+        "6001303317"
       ]
     }
   ],
@@ -96,20 +68,20 @@
       "max": 197750.0,
       "currency": "USD",
       "period": "annual",
-      "basis": "P25-P75 of 25 senior postings that disclose pay (most common level; none requested)"
+      "basis": "P25-P75 of 29 senior postings that disclose pay (most common level; none requested)"
     },
     "top_skills": [
       "AI",
       "Java",
       ".NET",
       "Generative AI",
-      "React",
-      "Angular"
+      "Python",
+      "React"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "Active market driven by numerous distinct employers competing for talent."
+    "reason": "There are 219 relevant openings across 105 distinct employers competing for talent."
   },
   "run_notes": {
     "questions_asked": [
@@ -119,7 +91,7 @@
         "round": 1
       },
       {
-        "question": "Should I cover all of Texas or a specific city such as Austin, Houston or Dallas?",
+        "question": "Should I cover all of Texas or a specific city such as Austin, Houston, or Dallas?",
         "answer": "Austin",
         "round": 1
       }
@@ -128,36 +100,34 @@
     "search_attempts": [
       {
         "attempt": 0,
-        "plan_summary": "Software Engineer / Software Developer / Senior Software Engineer / Full Stack Engineer in Austin, last 30 days, target 300, excluding manager, director, intern",
+        "plan_summary": "Software Engineer / Software Developer / Senior Software Engineer / Full Stack Engineer in Austin, last 30 days, target 300",
         "tool_calls": 10,
-        "fetched": 433,
-        "new_unique": 244,
-        "title_filter_dropped": 63,
+        "fetched": 483,
+        "new_unique": 274,
+        "title_filter_dropped": 59,
         "per_title": {
-          "Software Engineer": 100,
-          "Software Developer": 100,
-          "Senior Software Engineer": 150,
+          "Software Engineer": 150,
+          "Software Developer": 150,
+          "Senior Software Engineer": 100,
           "Full Stack Engineer": 83
         }
       }
     ],
     "retries_used": 0,
     "insufficient_data": false,
-    "postings_fetched": 433,
-    "duplicates_removed": 126,
-    "postings_analysed": 244,
+    "postings_fetched": 483,
+    "duplicates_removed": 150,
+    "postings_analysed": 274,
     "date_range": "last 30 days (2026-11-14 to 2026-12-14)",
     "assumptions": [
-      "161 postings carried only Adzuna-predicted salaries; these were excluded from pay figures.",
+      "150 postings carried only Adzuna-predicted salaries; these were excluded from pay figures.",
       "Pay converted to annual: hourly x 2080 h/yr, monthly x 12, daily x 260 days/yr; periods not stated were inferred from magnitude.",
       "1 pay outliers outside 0.2x-5x the median were dropped.",
       "Adzuna returns ~500-char description snippets, so skill counts are lower bounds."
     ],
-    "errors": [
-      "Dropped an insight citing unknown fact 'demand.senior.share'."
-    ],
+    "errors": [],
     "rule_outlook": "Competitive: >= 60 postings from >= 25 employers competing",
-    "relevance": "149 relevant by title match, 63 by model judgement, 2 management titles excluded",
+    "relevance": "133 relevant by title match, 86 by model judgement, 23 management titles excluded",
     "data_source": "Adzuna job search API",
     "model": "google_genai:gemini-2.5-flash (fallback: groq:openai/gpt-oss-120b)"
   }

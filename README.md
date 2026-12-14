@@ -127,7 +127,7 @@ Each run writes `brief.json`, `brief.md`, `questions.json`, `postings.json` and 
 8. **Brief:** the model writes the prose around those facts, the number guard checks it, and code
    assembles the final `MarketBrief`. Insights compare and concentrate (top-employer share,
    seniority mix, pay by level, skill pairs); they don't repeat the headline figures already on the
-   dashboard cards. Output is JSON plus Markdown.
+   dashboard cards, and each one states the figure of the fact it cites (checked in code). Output is JSON plus Markdown.
 
 ## UI
 

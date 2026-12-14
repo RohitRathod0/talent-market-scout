@@ -42,18 +42,18 @@ python -m scout.cli "Engineer, Texas" --out samples/02_ambiguous_engineer-texas 
 - **Paused once** with two questions: which engineering discipline, and all of Texas or one city.
   Answers: "Software engineering" and "Austin". The run resumed on the same thread and searched for
   Software Engineer in Austin.
-- **Funnel:** 433 fetched → 126 duplicates removed → 63 dropped by the title filter → 244 analysed →
-  **212 relevant** (149 by title match, 63 by model judgement). The planner excluded manager,
-  director and intern at search time, so only 2 management titles (both "Platform Engineering
-  Coach") reached the relevance rule and were excluded.
-- **Pay:** 51 postings disclose pay (48 in Adzuna's salary fields, 3 stated only in the description
-  text); one outlier dropped, leaving 50: median $166k, P25–P75 $143k–$189k (annual). 161 postings
+- **Funnel:** 483 fetched → 150 duplicates removed → 59 dropped by the title filter → 274 analysed →
+  **219 relevant** (133 by title match, 86 by model judgement; 23 manager, director or coach titles
+  excluded).
+- **Pay:** 69 postings disclose pay (65 in Adzuna's salary fields, 4 stated only in the description
+  text); one outlier dropped, leaving 68: median $169k, P25–P75 $142k–$187k (annual). 150 postings
   carried only Adzuna-estimated salaries and were excluded.
-- **Recommended band:** $143k–$198k, from the 25 senior postings that disclose pay. No level was
-  requested, so the band uses the most common level; mid-level pay (5 postings, median $169k) is
-  shown alongside.
-- **Skills:** AI 29 (27 tagged "AI", 2 "AI Frameworks"), Java 23, .NET 10, Generative AI 7, React 6.
-- **Outlook:** Competitive (212 postings from 109 employers; the top five hold 31%, led by Oracle).
+- **Recommended band:** $143k–$198k, from the 29 senior postings that disclose pay. No level was
+  requested, so the band uses the most common level. Mid (6 postings, median $155k) and lead
+  (11 postings, median $173k) are shown alongside.
+- **Skills:** AI 27, Java 25, .NET 11, Generative AI 6, Python 6.
+- **Outlook:** Competitive (219 postings from 105 employers; the top five hold 36%, led by Oracle and
+  Visa).
 
 ## Spot-check (Phase 12 acceptance)
 
@@ -62,9 +62,9 @@ Recomputed by hand from `postings.json` alone, independent of the facts sheet:
 | Run | Check | By hand | In the brief |
 |---|---|---|---|
 | 01 | Pay | 5 postings disclose pay: P25 ₹11.0 LPA, median ₹14.5 LPA, P75 ₹16.0 LPA | ₹11.0–16.0 LPA, basis "P25-P75 of 5 postings … (all levels …)" |
-| 02 | Employers | 109 after removing legal suffixes; top five Oracle 28, Charles Schwab 15, Elastic 8, Amazon 7, Visa 7 (31%) | Facts sheet: 109 employers, top five 31%; the brief names Oracle and Charles Schwab as leaders |
-| 02 | Senior band | 25 senior postings with pay (24 salary fields + 1 text): P25 $142,750, median $161,000, P75 $197,750 | $143k–$198k, basis "P25-P75 of 25 senior postings" |
-| 02 | Top skill | AI 29: 27 tagged "AI", 2 "AI Frameworks" merged | AI 29 |
+| 02 | Employers | 105 after removing legal suffixes; top five Oracle 26, Visa 21, Charles Schwab 15, Amazon 9, Elastic 8 (36%) | 105 employers; "The top five employers hold 36%" |
+| 02 | Senior band | 29 senior postings with pay (27 salary fields + 2 text): P25 $142,750, median $156,000, P75 $197,750 | $143k–$198k, basis "P25-P75 of 29 senior postings" |
+| 02 | Top skill | AI 27, all tagged "AI" | AI 27 |
 
 ## Known limitations visible in these runs
 
@@ -89,6 +89,6 @@ Recomputed by hand from `postings.json` alone, independent of the facts sheet:
   postings fetched (run 1). The committed run, with manager and head titles excluded, has 39 by title
   match and 17 by model judgement: 56 relevant. The figures in each brief are exact for its own run.
   Sample 02 shows the planner effect too: this run chose "Full Stack Engineer" as its fourth variant
-  where the run before the fixes chose "Junior Software Engineer", and it excluded manager, director
-  and intern at search time; it fetched 433 postings instead of 453. For a comparison of the fixes
+  where the run before the fixes chose "Junior Software Engineer", and it fetched 483 postings
+  instead of 453. For a comparison of the fixes
   on identical data, see `python scripts/replay_fixes.py` and the write-up.
