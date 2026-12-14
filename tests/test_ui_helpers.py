@@ -81,3 +81,21 @@ def test_passcode_ok():
     assert not passcode_ok("wrong", "s3cret")
     assert not passcode_ok("", "s3cret")
     assert not passcode_ok(None, "s3cret")
+
+
+def test_preference_chips():
+    from scout.ui.sidebar import preference_chips
+
+    assert preference_chips(None) == []
+    assert preference_chips({}) == []
+    chips = preference_chips({"pay_period": "annual", "currency": "inr", "country_code": "in", "extra_pref": "x"})
+    assert chips == [":violet-badge[Currency · INR]", ":violet-badge[Pay period · annual]",
+                     ":violet-badge[Country · IN]", ":violet-badge[Extra pref · x]"]
+    assert preference_chips({"currency": None, "pay_period": ""}) == []
+
+
+def test_can_run():
+    from scout.ui.inputs import can_run
+
+    assert not can_run(None) and not can_run("") and not can_run("   ")
+    assert can_run("Data Analyst, Bangalore")

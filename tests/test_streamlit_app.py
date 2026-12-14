@@ -34,7 +34,7 @@ def test_clarify_pause_then_brief(app_env):
     primary, board, _ = app_env
     board[("Software Engineer", "Austin")] = [posting(i, "Software Engineer", "Austin") for i in range(60)]
     at = AppTest.from_file(APP, default_timeout=60).run()
-    by_label(at.text_input, "Hiring request").input("Engineer, Texas")
+    by_label(at.text_input, "Hiring request").input("Engineer, Texas").run()
     by_label(at.button, "Run").click().run()
     assert "A few questions" in at.subheader[0].value
     questions = [t for t in at.text_input if t.label != "User id"]
@@ -50,8 +50,8 @@ def test_plan_review_pause_with_edit(app_env):
     primary, board, calls = app_env
     board[("Data Analyst", "Mumbai")] = [posting(i, "Data Analyst", "Mumbai") for i in range(40)]
     at = AppTest.from_file(APP, default_timeout=60).run()
-    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore")
-    by_label(at.checkbox, "Review search plan before fetching").check()
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore").run()
+    by_label(at.toggle, "Review search plan before fetching").set_value(True).run()
     by_label(at.button, "Run").click().run()
     assert at.subheader[0].value == "Review the search plan"
     by_label(at.text_input, "Where (empty = whole country)").input("Mumbai")
@@ -81,3 +81,30 @@ def test_no_passcode_means_no_gate(app_env):
     at = AppTest.from_file(APP, default_timeout=30).run()
     assert not any(t.label == "Passcode" for t in at.text_input)
     assert any(t.label == "Hiring request" for t in at.text_input)
+
+
+def test_run_disabled_until_request_typed(app_env):
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert by_label(at.button, "Run").disabled
+    by_label(at.text_input, "Hiring request").input("   ").run()
+    assert by_label(at.button, "Run").disabled
+    by_label(at.text_input, "Hiring request").input("Data Analyst, Bangalore").run()
+    assert not by_label(at.button, "Run").disabled
+
+
+def test_example_chip_fills_the_request(app_env):
+    from scout.ui.inputs import EXAMPLES
+
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    by_label(at.button, EXAMPLES[2]).click().run()
+    assert by_label(at.text_input, "Hiring request").value == EXAMPLES[2]
+    assert not by_label(at.button, "Run").disabled
+
+
+def test_hero_and_sidebar(app_env):
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert at.title[0].value.endswith("Talent Market Scout")
+    assert any("Adzuna" in b.proto.label for b in at.get("badge")) or any(
+        "Adzuna" in m.value for m in at.markdown)
+    assert any(e.label == "How it works" for e in at.sidebar.expander)
+    assert not at.exception

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sys
 import uuid
 from pathlib import Path
@@ -42,6 +41,9 @@ from scout.cli import check_config  # noqa: E402
 from scout.graph import build_graph, get_store, make_checkpointer, make_config, pending_interrupt  # noqa: E402
 from scout.nodes.memory import PREF_KEY, namespace  # noqa: E402
 from scout.tools.adzuna import AdzunaAuthError  # noqa: E402
+from scout.ui.inputs import request_form  # noqa: E402
+from scout.ui.sidebar import sidebar  # noqa: E402
+from scout.ui.theme import hero  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -103,28 +105,15 @@ def drive(value) -> None:
 
 
 # ------------------------------------------------------------------ sidebar
-with st.sidebar:
-    st.header("Talent Market Scout")
-    if st.button("New run", use_container_width=True):
-        reset()
-        st.rerun()
-    user_id = st.text_input("User id", value="demo", help="Preferences such as currency are remembered per user id.")
-    try:
-        saved = store.get(namespace(user_id), PREF_KEY)
-        st.caption("Saved preferences: " + (json.dumps(saved.value) if saved else "none yet"))
-    except Exception:  # noqa: BLE001
-        st.caption("Saved preferences: unavailable")
-    with st.expander("Agent graph"):
-        mmd = ROOT / "docs" / "graph.mmd"
-        st.code(mmd.read_text(encoding="utf-8") if mmd.exists() else graph.get_graph().draw_mermaid(),
-                language="text")
-    if ss.progress:
-        with st.expander("Node trace"):
-            st.write(" → ".join(ss.progress))
+def _load_prefs(user_id: str):
+    item = store.get(namespace(user_id), PREF_KEY)
+    return item.value if item else None
 
-st.title("🔎 Talent Market Scout")
-st.caption("Turns a hiring request into a market brief built from live job postings (Adzuna). "
-           "Every number is computed from the postings; the model only writes the prose.")
+
+user_id = sidebar(_load_prefs, reset, ROOT / "docs" / "graph.mmd", lambda: graph.get_graph().draw_mermaid(),
+                  ss.progress)
+
+hero()
 
 problems = check_config()
 if problems:
@@ -135,14 +124,11 @@ if ss.error:
 
 # ------------------------------------------------------------------ input
 if ss.thread_id is None:
-    with st.form("request"):
-        text = st.text_input("Hiring request", placeholder="e.g. Data Analyst, Bangalore  ·  Engineer, Texas")
-        review = st.checkbox("Review search plan before fetching")
-        go = st.form_submit_button("Run", type="primary")
-    if go and text.strip():
+    req = request_form()
+    if req:
         ss.thread_id = str(uuid.uuid4())
-        ss.cfg = make_config(ss.thread_id, user_id or "demo", review)
-        drive({"raw_request": text.strip()})
+        ss.cfg = make_config(ss.thread_id, user_id, req.review_plan)
+        drive({"raw_request": req.text})
 
 # ------------------------------------------------------------------ pauses
 elif ss.pending and ss.pending["type"] == "clarification":
