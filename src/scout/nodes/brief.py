@@ -122,20 +122,40 @@ def leaks_key(text: str, facts: FactsSheet) -> bool:
     return False
 
 
-def card_violations(draft: BriefDraft, facts: FactsSheet) -> list[int]:
-    """Insights that restate a card figure or name a fact key in their text."""
-    return [i for i, ins in enumerate(draft.insights)
-            if restates_card(ins.fact_key, ins.finding, facts) or leaks_key(ins.finding, facts)]
+def insight_problem(fact_key: str, finding: str, facts: FactsSheet) -> str | None:
+    """Why an insight breaks the insight rules, or None. Unknown fact keys are left to ``finalize``,
+    which drops them."""
+    value = facts.formatted.get(fact_key)
+    if value is None:
+        return None
+    if restates_card(fact_key, finding, facts):
+        return "restates a dashboard headline figure"
+    if leaks_key(finding, facts):
+        return "puts a fact key name in the text"
+    if value not in finding:
+        return f"does not state the figure of its fact: {value}"
+    return None
 
 
-def _replace_card_insights(draft: BriefDraft, facts: FactsSheet, bad: list[int]) -> BriefDraft:
+def insight_problems(draft: BriefDraft, facts: FactsSheet) -> dict[int, str]:
+    """Insight index -> problem, for insights that restate a card figure, name a fact key, or leave
+    out the formatted value of the fact they cite."""
+    out = {}
+    for i, ins in enumerate(draft.insights):
+        problem = insight_problem(ins.fact_key, ins.finding, facts)
+        if problem:
+            out[i] = problem
+    return out
+
+
+def _replace_insights(draft: BriefDraft, facts: FactsSheet, bad: list[int]) -> BriefDraft:
     """Swap the offending insights for code-written comparative ones, one fact key each."""
     d = draft.model_copy(deep=True)
     used = {ins.fact_key for i, ins in enumerate(d.insights) if i not in bad}
     for i in bad:
         dim, own = d.insights[i].dimension, d.insights[i].fact_key
         if own not in CARD_KEYS and own in facts.formatted and own not in used:
-            key = own  # the fact was fine, only the wording named a key: rewrite it in code
+            key = own  # the fact was fine, only the wording was not: rewrite it in code
         else:
             key = next((k for k in comparative_keys(dim, facts) if k not in used), None)
         if key is None:
@@ -143,7 +163,7 @@ def _replace_card_insights(draft: BriefDraft, facts: FactsSheet, bad: list[int])
         used.add(key)
         d.insights[i] = InsightDraft(dimension=dim, fact_key=key, finding=fact_sentence(key, facts))
     d.insights = [ins for i, ins in enumerate(d.insights)
-                  if i not in bad or not (ins.fact_key in CARD_KEYS or leaks_key(ins.finding, facts))]
+                  if i not in bad or insight_problem(ins.fact_key, ins.finding, facts) is None]
     return d
 
 
@@ -295,9 +315,9 @@ def write_brief(state: ScoutState) -> dict:
             if violations:
                 draft = _repair(draft, facts, violations, reason)
                 errors.append(f"Number guard: replaced prose with code-generated sentences in {sorted(violations)}.")
-        bad = card_violations(draft, facts)
+        bad = insight_problems(draft, facts)
         if bad:
-            offending = [draft.insights[i].fact_key for i in bad]
+            offending = [{"fact_key": draft.insights[i].fact_key, "problem": why} for i, why in bad.items()]
             msgs += [
                 AIMessage(draft.model_dump_json()),
                 HumanMessage(prompts.WRITE_BRIEF_INSIGHTS_FIX.format(offending=json.dumps(offending))),
@@ -305,11 +325,11 @@ def write_brief(state: ScoutState) -> dict:
             fixed = structured_call(BriefDraft, msgs, purpose="write_brief_insights")
             if check_draft(fixed, facts):
                 fixed = draft  # the rewrite invented numbers: keep the checked draft and fix it in code
-            bad = card_violations(fixed, facts)
+            bad = insight_problems(fixed, facts)
             if bad:
-                fixed = _replace_card_insights(fixed, facts, bad)
-                errors.append("Insights: replaced ones that restated headline figures or named fact keys "
-                              "with code-generated insights.")
+                fixed = _replace_insights(fixed, facts, list(bad))
+                errors.append("Insights: replaced ones that restated headline figures, named fact keys or left "
+                              "out their figure with code-generated insights.")
             draft = fixed
     except LLMStructuredOutputError as e:
         draft = template_draft(state, facts, label, reason)

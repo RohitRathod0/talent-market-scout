@@ -182,7 +182,7 @@ def test_pay_note_when_too_few_disclose(fake_models):
 
 
 def test_card_figures_in_insights_are_reasked_then_replaced(state_with_facts, fake_models):
-    from scout.nodes.brief import CARD_KEYS, _replace_card_insights, card_violations
+    from scout.nodes.brief import CARD_KEYS, _replace_insights, insight_problems
 
     primary, _ = fake_models
     s = state_with_facts
@@ -198,8 +198,8 @@ def test_card_figures_in_insights_are_reasked_then_replaced(state_with_facts, fa
     assert not any(f["comp.median"] in i.finding or "relevant postings were found" in i.finding
                    for i in brief.insights)
     assert any("headline figures" in e for e in brief.run_notes.errors)
-    fixed = _replace_card_insights(bad, s["facts"], card_violations(bad, s["facts"]))
-    assert card_violations(fixed, s["facts"]) == []
+    fixed = _replace_insights(bad, s["facts"], list(insight_problems(bad, s["facts"])))
+    assert insight_problems(fixed, s["facts"]) == {}
     assert not any(i.fact_key in CARD_KEYS for i in fixed.insights)
     assert check(prose_sections(s["brief_markdown"]), s["facts"]) == []
 
@@ -214,12 +214,14 @@ def test_clean_insights_are_not_reasked(state_with_facts, fake_models):
 
 
 def test_template_insights_avoid_card_keys(state_with_facts):
-    from scout.nodes.brief import CARD_KEYS, card_violations, template_draft
+    from scout.nodes.brief import CARD_KEYS, insight_problems, template_draft
 
     s = state_with_facts
     draft = template_draft(s, s["facts"], "Competitive", "reason")
     assert not any(i.fact_key in CARD_KEYS for i in draft.insights)
-    assert card_violations(draft, s["facts"]) == []
+    assert insight_problems(draft, s["facts"]) == {}
+    for ins in draft.insights:  # every template insight states its own figure
+        assert s["facts"].formatted[ins.fact_key] in ins.finding
     assert s["facts"].formatted["demand.n_relevant"] in draft.summary  # the summary may use headline figures
 
 
@@ -272,3 +274,45 @@ def test_leaks_key_ignores_ordinary_tokens(state_with_facts):
     assert leaks_key("Pay starts at a comp.min of the market.", facts)
     assert leaks_key("a fresh_share_14d of most listings", facts)
     assert not leaks_key("Node.js, .NET and Vue.js appear; pay is ₹7.5 LPA.", facts)
+
+
+def test_insight_without_its_figure_is_reasked_then_templated(state_with_facts, fake_models):
+    from scout.nodes.brief import fact_sentence
+
+    primary, _ = fake_models
+    s = state_with_facts
+    f = s["facts"].formatted
+    bad = good_draft(f)
+    bad.insights[0].finding = "A notable portion of demand is concentrated among the top employers."
+    primary.queue(BriefDraft, bad, bad.model_copy(deep=True))  # the rewrite still leaves the figure out
+    brief = run_brief(s)["brief"]
+    assert primary.count("BriefDraft") == 2
+    assert brief.insights[0].finding == fact_sentence("demand.top5_share", s["facts"])
+    assert f["demand.top5_share"] in brief.insights[0].finding
+    assert any("left out their figure" in e for e in brief.run_notes.errors)
+
+
+def test_insight_figure_fixed_on_reask_keeps_model_wording(state_with_facts, fake_models):
+    primary, _ = fake_models
+    s = state_with_facts
+    f = s["facts"].formatted
+    bad = good_draft(f)
+    bad.insights[0].finding = "A notable portion of demand sits with the top employers."
+    fixed = good_draft(f)
+    fixed.insights[0].finding = f"The five busiest employers post {f['demand.top5_share']} of the roles."
+    primary.queue(BriefDraft, bad, fixed)
+    brief = run_brief(s)["brief"]
+    assert brief.insights[0].finding == fixed.insights[0].finding
+    assert not any("left out their figure" in e for e in brief.run_notes.errors)
+
+
+def test_insight_problem_reasons(state_with_facts):
+    from scout.nodes.brief import insight_problem
+
+    facts = state_with_facts["facts"]
+    f = facts.formatted
+    assert insight_problem("demand.top5_share", f"Top five hold {f['demand.top5_share']}.", facts) is None
+    assert "figure" in insight_problem("demand.top5_share", "Top five hold a lot.", facts)
+    assert "headline" in insight_problem("demand.n_relevant", f"{f['demand.n_relevant']} postings.", facts)
+    assert "key name" in insight_problem("demand.top5_share", f"top5_share is {f['demand.top5_share']}.", facts)
+    assert insight_problem("skills.top.99", "Made-up key.", facts) is None  # finalize drops unknown keys

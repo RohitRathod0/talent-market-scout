@@ -145,7 +145,9 @@ Rules:
 - summary: two or three sentences: demand, pay and the hiring outlook.
 - insights: three to eight, at least one each for demand, compensation and skills. Each cites one
   fact_key from "formatted" that the finding rests on. Cite the key only in fact_key: write findings
-  in plain English and never put key names such as "senior.share" or "comp.min" in the text.
+  in plain English and never put key names such as "senior.share" or "comp.min" in the text. Every
+  finding must state the value of its fact_key exactly as written in "formatted" (for a share, the
+  percentage; for a pay figure, the amount; for a skill pair, the two skills).
 - Insights must not restate the headline figures the dashboard already shows: the number of relevant
   or fetched postings, the number of employers, the overall median pay, the overall middle-half pay
   band, or the share of postings disclosing pay. Do not cite those keys and do not repeat their values.
@@ -165,8 +167,9 @@ Role: {role}. Location: {location}. Data marked insufficient: {insufficient}.
 Facts sheet (JSON):
 {facts}"""
 
-WRITE_BRIEF_INSIGHTS_FIX = """These insights restate dashboard headline figures or put fact key names in the text:
-{offending}. Write findings in plain English with the key only in fact_key.
+WRITE_BRIEF_INSIGHTS_FIX = """These insights break the insight rules: {offending}.
+Write findings in plain English with the key only in fact_key, and state the value of each fact_key
+exactly as written in "formatted".
 Replace them with insights about comparison or concentration (top-employer share, seniority mix, pay by
 seniority, pay range, skill pairs, freshness), citing those fact keys. Keep every other rule."""
 
